@@ -1,0 +1,63 @@
+%=====================================================================
+\section{Numerical checks}\label{sec:num}
+All programs were written for this work.
+
+\subsection{The ideal wheel: direct simulation of $R(m)$}
+For each $y$, I draw once and for all a uniform residue for each prime $5\le p\le y$; I then sieve $T=3\cdot10^8$ consecutive values of $t$, i.e.\ $6\cdot10^8$ consecutive elements $6t+1$, $6t+5$ of $B$; I record the parities of $\sigma$ between consecutive survivors and form $\Delta=\E(-1)^\sigma$, with a standard error computed over $20$ blocks of the same realisation (it does not account for the variability due to the draw of the residues of the largest primes). Then $R=\Delta(2m+1)$, $m=1/\rho_y-1$ and $F(m)=\frac13\ln m+\frac13\ln2\pi$.
+\begin{table}[h]
+\centering\footnotesize
+\caption{Ideal wheel: measured $R(m)$ against $F(m)$; $e=R-F$.}\label{tab:mc}
+\begin{tabular}{rrrrrrrr}
+\toprule $y$ & $m$ & survivors & $\Delta$ & $R$ & $F(m)$ & $e$ & $e\,m/\ln m$\\\midrule
+$10^3$ & $3.1170$ & $1.46\cdot10^8$ & $0.160569\pm0.000062$ & $1.1616\pm0.0005$ & $0.9916$ & $0.1700$ & $0.466$\\
+$10^4$ & $4.4748$ & $1.10\cdot10^8$ & $0.127050\pm0.000073$ & $1.2641\pm0.0007$ & $1.1121$ & $0.1520$ & $0.454$\\
+$10^5$ & $5.8372$ & $8.78\cdot10^7$ & $0.105669\pm0.000123$ & $1.3393\pm0.0016$ & $1.2007$ & $0.1386$ & $0.459$\\
+$10^6$ & $7.2025$ & $7.31\cdot10^7$ & $0.090662\pm0.000150$ & $1.3966\pm0.0023$ & $1.2708$ & $0.1259$ & $0.459$\\
+$10^7$ & $8.5693$ & $6.27\cdot10^7$ & $0.079826\pm0.000082$ & $1.4479\pm0.0015$ & $1.3287$ & $0.1192$ & $0.476$\\
+$10^8$ & $9.9362$ & $5.49\cdot10^7$ & $0.071450\pm0.000105$ & $1.4913\pm0.0022$ & $1.3780$ & $0.1133$ & $0.490$\\\bottomrule
+\end{tabular}
+\end{table}
+
+Reading: the gap $e$ decreases from $0.170$ to $0.113$; on this range it is $0.46$ to $0.49$ times $\ln m/m$, but this ratio is not constant (Remark~\ref{rem:plafond}). If the constant were $\frac13\ln2\pi+\kappa$ with $\kappa\ne0$, $e(m)$ would tend to $-\kappa$; the data are compatible with $\kappa=0$ but, for $m\le10$, do not prove it. They confirm the term $\frac13\ln m$.
+
+\subsection{Proposition S}
+$T(X)$ was recomputed \emph{directly} from its definition ($C=0.880215754$, $F$ obtained by sieving) and compared with $-\frac16[\ln X+\gamma+\ln2\pi-4]$:
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Difference $T(X)-T_{\rm pred}(X)$ (Proposition~\ref{prop:S}).}\label{tab:S}
+\begin{tabular}{rrrrrrr}
+\toprule $X$ & $10^2$ & $10^3$ & $10^4$ & $10^5$ & $10^6$ & $10^7$\\\midrule
+difference & $-8.9\cdot10^{-4}$ & $+1.85\cdot10^{-3}$ & $-2.27\cdot10^{-4}$ & $+5.1\cdot10^{-6}$ & $-2.6\cdot10^{-6}$ & $+6.1\cdot10^{-7}$\\\bottomrule
+\end{tabular}
+\end{table}
+
+At $X=10^7$, $R_{\rm f}-\frac13\ln X=0.471696$ against $c_{\rm f}=0.471698$ predicted. The observed error decreases much faster than the proved bound.
+
+\subsection{Kernel, interpolation and merging lemmas, statement (A)}
+\begin{table}[h]
+\centering\footnotesize
+\caption{Other checks.}\label{tab:autres}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{8.8cm}>{\raggedright\arraybackslash}p{3.3cm}}
+\toprule Object & Test & Result\\\midrule
+Lemma~\ref{lem:K} (three frequencies) & exact kernel, $h\in\{16,64,257,1000\}$, $4\cdot10^4$ draws each (including frequencies close to $0$ and to rationals) & $\max|K|/\bigl(h(E_1E_2+E_2E_3)\bigr)=0.153$ (bound: $8$)\\
+Lemma~\ref{lem:I} & term-by-term inequality on the same draws & $\max\mathrm{left/right}=0.25\le1$\\
+Lemma~\ref{lem:K4} & exact recursion, $h\in\{64,128,512\}$, four families of frequencies ($\sum\alpha_j\in\ZZ$), $2\cdot10^4$ draws each & $\max|K_4|/\mathrm{bound}=0.062$ (bound: $1$)\\
+Lemma~\ref{lem:roue} (wheel kernel) & exact sum over $n_j\equiv c_j\pmod6$, $k=3,4$, all class patterns, $s\in\{61,200,601,1003\}$, $3000$ to $6000$ draws per pattern, five families of frequencies ($\sum\alpha_j\in\ZZ$) & $\max|K_B|/\mathrm{bound}=0.069$ ($k=3$), $0.026$ ($k=4$) (bound: $1$)\\
+Proposition~\ref{prop:K}, step~(d) & exact sum $\sum_aF\,F\,F$ for fixed $gx\ge h$, $h\in\{8,16,64\}$, $41$ pairwise coprime quadruples $(g,x,y,z)$ with solutions, compared with $h\ln h\,g^2xyz$ & $\max$ ratio $=5.64$\\
+Merging (Lemma~\ref{lem:fusion}) & exact rational arithmetic, primes $\{5,7,11,13\}$, $5005$ values of $\delta$ & relative difference $=0$\\
+Statement (A), $z=349$ & $8.56\cdot10^7$ survivors, $d(K)=(v_K-v_{\rm fen}(K/\rho))/\rho$ & $0.0859$ ($K=10$), $0.0375$ (40), $0.0194$ (80), $0.0065$ (150), $0.0057$ (300), $0.0008$ (600), $-0.0007$ (1000); noise $\approx10^{-3}$\\\bottomrule
+\end{tabular}
+\end{table}
+These tests check \emph{inequalities} and \emph{identities}; none of them proves an asymptotic statement. In particular, the growth in $h$ of the dual sums (Proposition~\ref{prop:K}) cannot be tested at fixed $q$: the sums saturate.
+
+%=====================================================================
+\section{Points to be confirmed}\label{sec:reste}
+\begin{enumerate}
+\item \textbf{Proposition~\ref{prop:K}: checked by reading Lemma~2.15 and the covering of \cite{K1} (Section~\ref{sec:outils}).} A confirmation by the author would still be useful; precise question: \emph{``In the proof of Lemma 2.15, the bound for the inner sum over $(a_1,a_2,a_3)$ depends only on $(g,x,y,z)$; hence any weight depending only on $(g,x,y,z)$, e.g.\ $3^{\omega(gxyz)}$, can be inserted in $T_1$, and $T_2,T_3$ are supported on $g,x,y,z<h$. Is that correct, and is the covering of Section~2 compatible with such a symmetric weight?''}
+\item \textbf{(MV): checked, original still not read.} The statement of Montgomery--Vaughan is reported concordantly by two independent sources: for every fixed integer $k\ge1$, $M_k(q,h)=\sum_{n=1}^{q}\bigl(\#\{n\le m<n+h:\gcd(m,q)=1\}-\frac{\varphi(q)}qh\bigr)^k\ll_k q\bigl(x+x^{k/2}\bigr)$ with $x=\frac{\varphi(q)}qh$, uniformly in $q$ \cite{BK}; and $m_k(q;h)=q(\varphi(q)/q)^kV_k(q;h)$ (Lemma~2 of \cite{MV}) with $V_k\ll_k(hq/\varphi(q))^{k/2}$ up to a factor $1+O(h^{-1/(7k)}(q/\varphi(q))^{2^k+k/2})$ \cite{MS}. \emph{Transfer to $B$.} Let $q=6P_z$, $P_z=\prod_{5\le p\le z}p$. By the Chinese remainder theorem, the ideal wheel of level $z$ is the law of $n$ uniform modulo $q$, conditioned on $n\in B$; an element of $B$ survives if and only if it is prime to $q$, and $\rho_z=3\varphi(q)/q$. For a start $b\in B$ of class $r\in\{1,5\}$ modulo $6$, the $\ell$ consecutive elements of $B$ from $b$ are exactly the integers prime to $6$ of an interval $[b,b+h_r)$, where $h_r$ depends only on $r$ and $\ell$, with $|h_r-3\ell|\le2$. Hence $N_\ell=\#\{m\in[b,b+h_r):\gcd(m,q)=1\}$. The starts in $B$ form a third of the $n$ modulo $q$ and the terms are positive ($k$ even), so $\E\bigl[|N_\ell-\frac{\varphi(q)}qh_r|^k\bigr]\le3\,M_k(q,h_r)/q\ll_k x+x^{k/2}$, where $x=\frac{\varphi(q)}qh_r=\rho_z\ell+O(\rho_z)$. Finally $|\rho_z\ell-\frac{\varphi(q)}qh_r|\le\rho_z\le\rho_z\ell$, and $(a+b)^k\le2^{k-1}(a^k+b^k)$ gives (MV) for $k=4$ and $8$, with an absolute constant. What remains: the original \cite{MV} has not been read; the statement used is that of the two sources cited.
+\item \textbf{External refereeing of Sections~\ref{sec:amincissement}, \ref{sec:S}, \ref{sec:A}, \ref{sec:compo} and~\ref{sec:v3}.} These are computations, all redone here; Propositions~S and~S$'$ and the identities of Lemma~\ref{lem:ident} are what a referee will check first.
+\item \textbf{Section~\ref{sec:Tchi}.} The transposition to an arbitrary modulus is only sketched here; the merging configurations modulo $M\ge10$ are the point to check.
+\item \textbf{What I can claim today.} (T) for the ideal wheel is proved \emph{on paper}, from published results, by a chain that nobody else has checked. Nothing is said about the primes themselves. ``Complete proof subject to refereeing'' is the exact statement.
+\end{enumerate}
+\textbf{Why elementary routes do not suffice.} The term that resists is $\sum_j(-1)^jV_jx^j$: the alternating sum is of size $o(J'^{\,m-2})$ while each of its terms is up to $J'^{\,m-2}$. The ordered kernel loses a factor $h$ if I bound the middle frequency by $h$, and the trivial bound for the four-fraction dual sum loses exactly one power of $\ln$ because of the diagonal; the required gain is only by powers of $\ln\ln y$, but it is arithmetic in nature (a character modulo $3$ against a singular series) and requires absolute three-fraction dual bounds, hence the recourse to \cite{K1}.

@@ -1,0 +1,173 @@
+\section*{Statut de l'article, en clair}
+\begin{statut}[Ce que cet article établit, et ce qu'il n'établit pas]
+\textbf{Résultat.} Pour la roue idéale $\{5\le p\le y\}$ (résidus indépendants et uniformes), quand $y\to\infty$,
+\[R(m)=\Delta_y(2m+1)=\tfrac13\ln m+\tfrac13\ln(2\pi)+O\bigl(1/(\ln\ln y)^{2}\bigr),\]
+c'est-à-dire la conjecture (T) (définition~\ref{def:T}), avec une erreur lente mais explicite ; le §\,\ref{sec:v3} ramène ensuite l'erreur à $O_\varepsilon(m^{-1/2+\varepsilon})$ et le §\,\ref{sec:Tchi} esquisse l'extension à un module quelconque. La démonstration est écrite en entier, maillon par maillon, en deux temps : le théorème~\ref{thm:principal} (§\,\ref{sec:cadre}) la démontre \emph{sous trois hypothèses} (L2), (L3), (MV) portant sur la série singulière privée des premiers $2$ et $3$ et sur le comptage des survivants ; les §\,\ref{sec:outils} à \ref{sec:L3} démontrent (L2) et (L3) à partir de résultats publiés de Kuperberg \cite{K1} ; (MV) est un énoncé publié de Montgomery--Vaughan.
+
+\textbf{Ce que je ne dis pas.} (i) Rien n'est établi sur les nombres premiers eux-mêmes : (T) est un énoncé sur la roue idéale. (ii) La chaîne est de moi et \emph{personne d'autre ne l'a relue} : chaque étape a été refaite à la main et la plupart sont testées numériquement (§\,\ref{sec:num}), mais « démontré sur le papier, non relu par un tiers » est l'énoncé exact. (iii) Elle s'appuie sur des énoncés publiés dont je n'ai pas relu toutes les démonstrations : lemmes~2.8 à 2.11 et~2.14 et fins des preuves de~2.13, 2.16, 2.17 de \cite{K1} (lus sur la v3 d'arXiv pour l'essentiel ; trois imprécisions d'écriture sans effet, §\,\ref{sec:outils}) ; l'original de Montgomery--Vaughan (énoncé confirmé par deux sources concordantes, Bloom--Kuperberg et Montgomery--Soundararajan ; la transposition à $B$ est démontrée au §\,\ref{sec:reste}) ; l'association négative de Joag-Dev--Proschan (§\,\ref{sec:amincissement} ; énoncés vérifiés, article non lu en entier). (iv) La version \emph{pondérée} (poids $3^{\omega}$) de la borne de Kuperberg est ma lecture de la preuve de son lemme~2.15 (proposition~\ref{prop:K}, étape~(d)) ; je l'ai vérifiée en relisant ce lemme et le recouvrement, mais une confirmation par l'autrice resterait utile. (v) Je n'ai pas trouvé de source qui démontre (T) pour les roues, mais ma recherche était limitée.
+
+\textbf{Contrôles faits pour ce document} (§\,\ref{sec:num}) : simulation indépendante de la roue idéale ($5{,}5\cdot10^{7}$ à $1{,}5\cdot10^{8}$ survivants par valeur de $y$), calcul de la série alternée de la proposition~S jusqu'à $X=10^{7}$, test des lemmes de noyaux et d'interpolation sur plus de $4\cdot10^{5}$ tirages, de la fusion en arithmétique exacte, du noyau de la roue pour tous les motifs de classes, et de l'énoncé~(A) ($z=349$, $8{,}6\cdot10^{7}$ survivants).
+\end{statut}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Les maillons de la démonstration et leur statut.}\label{tab:maillons}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{6.7cm}>{\raggedright\arraybackslash}p{5.9cm}}
+\toprule Maillon & Contenu & Statut\\\midrule
+§\,\ref{sec:classes} & parité de $\sigma$ $\Leftrightarrow$ classes modulo $3$ & démontré, élémentaire\\
+§\,\ref{sec:paires} & corrélations de paires (CRT), lemme de variance (V) & démontré, élémentaire\\
+§\,\ref{sec:rang} & variance en rang $v_K$, identité d'Abel & démontré, exact\\
+§\,\ref{sec:amincissement} & échangeabilité, formule d'amincissement avec reste & démontré ; cite Le Cam et l'association négative (Joag-Dev--Proschan, énoncés vérifiés sur le résumé de l'éditeur)\\
+§\,\ref{sec:S} & proposition~S : $R_{\rm f}(X)=\frac13\ln X+\frac{\gamma+\ln2\pi-1}3+O(X^{-1/4})$ & démontré (contour, résidu double, convexité) ; vérifié numériquement à $10^{-6}$\\
+§\,\ref{sec:A} & énoncé (A) : variance en rang $\approx$ variance de fenêtre & démontré \emph{sous (L2), (L3), (MV)} ; identités exactes redémontrées, estimations refaites\\
+§\,\ref{sec:compo} & composition des constantes, preuve du théorème & démontré sous (A)\\
+§\,\ref{sec:outils} & développement dual exact ; proposition~\ref{prop:K} (borne absolue à trois fractions, poids $3^{\omega}$) ; noyaux ordonnés ; interpolation & démontré à partir de \cite{K1} ; poids $3^\omega$ = ma lecture de la preuve du lemme~2.15 (relue) ; lemmes de noyaux testés\\
+§\,\ref{sec:L2} & (L2) $\Leftarrow$ proposition~\ref{prop:K} & démontrée\\
+§\,\ref{sec:L3} & (L3) $\Leftarrow$ proposition~\ref{prop:K} + fusion exacte & démontrée ; dépend de la lecture pondérée de \cite{K1}\\
+§\,\ref{sec:v3} & erreur $O_\varepsilon(m^{-1/2+\varepsilon})$ : somme de Fejér élémentaire, proposition~S d'exposant $\frac12$, seuil $j_1$ rééquilibré & démontré sous (L2), (L3), (MV)\\
+§\,\ref{sec:Tchi} & (T$_\chi$) pour un module quelconque ; comparaison avec \cite{LOS} & esquissé ; ($\star$) démontrée pour $q$ premier\\\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Cadre, énoncé et théorème principal}\label{sec:cadre}
+
+\subsection{La roue idéale}
+Pour $y\ge5$ je pose $\mathcal P_y=\{p\ \text{premier}:5\le p\le y\}$, $\Pi_y=\prod_{p\in\mathcal P_y}p$, $N_y=6\Pi_y$ et
+\[\rho_y=\prod_{p\in\mathcal P_y}\Bigl(1-\frac1p\Bigr).\]
+Soit $B=\{n\in\ZZ:\gcd(n,6)=1\}$, numéroté dans l'ordre croissant par $b_{2t}=6t+1$, $b_{2t+1}=6t+5$ ($t\in\ZZ$). Soit $\chi=(\cdot/3)$ le symbole de Legendre ; alors
+\begin{equation}\label{eq:chib}
+\chi(b_j)=(-1)^j\qquad(j\in\ZZ).
+\end{equation}
+Les \emph{survivants} de niveau $y$ sont les $b\in B$ non divisibles par les $p\in\mathcal P_y$ ; ils forment un ensemble $S_y$ périodique de période $N_y$. Je les numérote $\dots<w_{-1}<w_0<w_1<\dots$ et je pose $\sigma_i=\#\bigl(B\cap\,]w_i,w_{i+1}[\bigr)$. Dans tout le document, $\E$ désigne la moyenne sur les survivants d'une période. Comme $B$ compte $N_y/3$ éléments par période et que $\varphi(N_y)=\frac13\rho_yN_y$, la densité des survivants dans $B$ est exactement $\rho_y$ ; donc
+\begin{equation}\label{eq:m}
+m:=\E[\sigma]=\frac1{\rho_y}-1,\qquad \Delta_y:=\E\bigl[(-1)^{\sigma}\bigr],\qquad R:=\Delta_y\,(2m+1).
+\end{equation}
+
+\textbf{Modèle des résidus aléatoires.} Si $n$ est uniforme dans $\ZZ/N_y\ZZ$, les résidus $n\bmod 6$ et $n\bmod p$ ($p\in\mathcal P_y$) sont indépendants et uniformes (théorème chinois). Toute moyenne sur une période de la roue est donc une espérance dans le modèle où je tire des résidus $r_p$ indépendants et uniformes et où $x\in B$ \emph{survit} si $x\not\equiv r_p\pmod p$ pour tout $p$. Ce modèle est invariant par translation de $6$ ; la loi de la configuration vue depuis un élément $x\in B$ ne dépend donc que de $x\bmod 6\in\{1,5\}$, et la mesure de Palm (``un survivant typique'') est $\E^0=\frac12(\E^0_{1}+\E^0_{5})$, où $\E^0_c=\E[\,\cdot\mid x\in S]$ pour $x\equiv c$. Les deux classes ont la même densité $\rho_y$. C'est le modèle de crible aléatoire de Banks, Ford et Tao \cite{BFT}, arrêté au niveau $y$ et restreint aux entiers premiers à~$6$.
+
+\subsection{Séries singulières}
+Pour un ensemble fini $J\subset\ZZ$ je note $\nu_p(J)$ le nombre de classes modulo $p$ occupées par $J$ et
+\[\Sing'(J)=\prod_{p\ge5}\Bigl(1-\frac{\nu_p(J)}p\Bigr)\Bigl(1-\frac1p\Bigr)^{-|J|},\qquad \Sing'_0(H)=\sum_{J\subseteq H}(-1)^{|H\bs J|}\Sing'(J).\]
+Pour la roue, $\Pb(x+h\ \text{survit pour tout }h\in H)=\rho_y^{|H|}\,\Sing'_{y}(H)$ si $H\subset B-x$, où $\Sing'_y$ est le produit tronqué à $p\le y$ ; et $\Sing'_0(H)=\E\prod_{h\in H}(\ind_S(h)/\rho-1)$ (cumulant connexe).
+
+\subsection{Énoncé}
+\begin{definition}[la conjecture (T)]\label{def:T}
+Quand $y\to\infty$, $R(m)=\Delta_y(2m+1)=\tfrac13\ln m+\tfrac13\ln(2\pi)+o(1)$, avec $\tfrac13\ln2\pi=0{,}61259\ldots$
+\end{definition}
+C'est la traduction à la roue idéale de la prédiction de Lemke Oliver--Soundararajan \cite{LOS} pour les classes modulo $q=3$ : $\Delta_{\rm LOS}=\frac1{2\ln x}\ln\frac{2\pi\ln x}3$ avec $\ln x\approx3(m+1)$.
+
+\subsection{Hypothèses}
+Les hypothèses portent sur la série singulière de niveau $\infty$ et sur le comptage des survivants. Pour tout $\varepsilon>0$ et tous $c,c'\in\{1,5\}$ :
+\begin{hypothese}[(L2) --- trois points, avec ordre et classes des extrémités]\label{h:L2}
+\[M_3^{c,c'}(s):=\sum_{\substack{1\le n_1<n_2<n_3\le s,\ n_i\in B\\ n_1\equiv c,\ n_3\equiv c'\ (6)}}\Sing'_0(n_1,n_2,n_3)\ \ll_\varepsilon\ s^{3/2+\varepsilon}.\]
+\end{hypothese}
+\begin{hypothese}[(L3) --- quatre points, avec ordre et classes des extrémités]\label{h:L3}
+\[M_4^{c,c'}(s):=\sum_{\substack{1\le n_1<n_2<n_3<n_4\le s,\ n_i\in B\\ n_1\equiv c,\ n_4\equiv c'\ (6)}}\Sing'_0(n_1,n_2,n_3,n_4)\ \ll_\varepsilon\ s^{5/2+\varepsilon}.\]
+\end{hypothese}
+\begin{hypothese}[(MV) --- moments, Montgomery--Vaughan]\label{h:MV}
+Pour $k\in\{4,8\}$, tout $z\ge5$ et tout $\ell\ge1$, le nombre $N_\ell$ de survivants de niveau $z$ parmi $\ell$ éléments consécutifs de $B$ vérifie $\E\bigl[|N_\ell-\rho_z\ell|^k\bigr]\le C_k\bigl(\rho_z\ell+(\rho_z\ell)^{k/2}\bigr)$, avec $C_k$ absolue.
+\end{hypothese}
+\begin{remark}[sur une version sans ordre]
+Une version antérieure de ce travail utilisait aussi (L1), la borne de Kuperberg (arXiv:2301.06095, théorème~1.2) pour la somme à trois points \emph{sans ordre}, et écrit $M_3=T-2U$. Ici (L2) est énoncée directement pour la somme avec ordre et classes des extrémités imposées, et elle est démontrée au §\,\ref{sec:L2} : le noyau ordonné borne toute somme de motifs de classes, de sorte que (L1) n'est pas nécessaire.
+\end{remark}
+
+\begin{theorem}[principal, sous (L2), (L3), (MV)]\label{thm:principal}
+Sous (L2), (L3) et (MV), pour la roue idéale $\mathcal P_y=\{5\le p\le y\}$, quand $y\to\infty$,
+\[R(m)=\tfrac13\ln m+\tfrac13\ln(2\pi)+O\!\Bigl(\frac1{(\ln\ln y)^{2}}\Bigr).\]
+\end{theorem}
+Le reste est dominé par l'étape de couplage de Le Cam (§\,\ref{sec:amincissement}) ; les autres termes sont $O\bigl((\ln y)^{-1/4}(\ln\ln y)^{2}\bigr)$. La démonstration suit le plan : classes modulo $3$ (§\,\ref{sec:classes}) $\to$ amincissement exact d'un niveau $z=(\ln y)^3$ au niveau $y$ (§\,\ref{sec:amincissement}) $\to$ variance de fenêtre exacte (§\,\ref{sec:S}) $\to$ passage fenêtre $\to$ rang (§\,\ref{sec:A}, seul endroit où (L2), (L3), (MV) interviennent) $\to$ composition (§\,\ref{sec:compo}).
+
+%=====================================================================
+\section{La parité est un biais de classes modulo $3$}\label{sec:classes}
+\begin{proposition}\label{prop:classes}
+Pour tout $i$ : $(-1)^{\sigma_i}=-\chi(w_i)\chi(w_{i+1})$. Par conséquent
+\[\Delta_y=-\E\bigl[\chi(w_i)\chi(w_{i+1})\bigr]=\Pb(\text{classes différentes})-\Pb(\text{même classe}),\]
+et $\sigma_i$ est impair si et seulement si $w_i\equiv w_{i+1}\pmod 3$.
+\end{proposition}
+\begin{proof}
+Soit $w_i=b_j$. Les éléments de $B$ strictement compris entre $w_i$ et $w_{i+1}$ sont $b_{j+1},\dots,b_{j+\sigma_i}$ et $w_{i+1}=b_{j+\sigma_i+1}$. Par \eqref{eq:chib}, $\chi(w_i)\chi(w_{i+1})=(-1)^{j}(-1)^{j+\sigma_i+1}=-(-1)^{\sigma_i}$. Les valeurs de $\chi$ sur $B$ sont $\pm1$, donc $\chi(w_i)\chi(w_{i+1})=+1$ si et seulement si $w_i\equiv w_{i+1}\pmod3$, c'est-à-dire si et seulement si $\sigma_i$ est impair. Je prends la moyenne : $\Delta_y=\E[(-1)^\sigma]=1-2\Pb(\sigma\text{ impair})=-\E[\chi(w_i)\chi(w_{i+1})]$.
+\end{proof}
+\begin{remark}
+Démontrer (T) revient donc à démontrer, \emph{pour la famille des roues}, un théorème de type Lemke Oliver--Soundararajan : la corrélation $\E[\chi(w_i)\chi(w_{i+1})]=-\Delta_y<0$ entre les classes de deux résidus réduits consécutifs, avec sa vitesse $\frac{\ln m}{6m}$.
+\end{remark}
+
+\begin{remark}[travaux voisins postérieurs à la première rédaction]
+Lemke Oliver et Soundararajan \cite{LOS2} ont prolongé \cite{LOS} en étudiant la distribution des biais
+eux-mêmes à l'aide de sommes de variables aléatoires en dent de scie. Myung \cite{Myung} obtient, à partir des
+fonctions $L$ de Dirichlet, des biais modulaires pour les séries singulières conditionnées par deux extrémités.
+Dans un travail voisin sur les séries singulières de triplets \cite{ZkikLL}, j'obtiens un autre biais modulo~$3$ issu des mêmes séries
+singulières : sur une roue complète, le reste du premier moment a des moyennes conditionnelles $0,K,-K$ selon la
+classe de $h/2$ modulo~$3$, avec la forme close
+$K_\infty=\frac{\pi}{2\sqrt3}\prod_{p\equiv2\,(3)}\bigl(1-\frac4{(p-1)^2}\bigr)=0{,}6260957\ldots$
+Ce biais porte sur un autre objet que (T) (un premier moment à extrémités fixées, et non les classes de deux
+survivants consécutifs) ; aucun des deux énoncés n'implique l'autre. Enfin, Freiberg \cite{Fre} montre, sous une forme
+uniforme de Hardy--Littlewood, une correction d'ordre $1/H$ à la loi de Poisson des nombres de premiers dans les
+intervalles courts, avec la constante $\log H+\log2\pi+\gamma-1$, et observe que le modèle de crible aléatoire suivi
+d'un amincissement la possède sans hypothèse ; c'est la même combinaison $\gamma+\ln2\pi-1$ que dans la proposition~S,
+mais pour une autre statistique (des comptes dans des intervalles, non des classes de survivants consécutifs).
+\end{remark}
+
+%=====================================================================
+\section{Corrélations de paires et lemme de variance}\label{sec:paires}
+Fixons un niveau $z$ et notons $\rho=\rho_z$.
+\begin{lemma}[paires]\label{lem:paires}
+Pour $x,x+D\in B$, $D\ne0$ (donc $D$ pair) : $\Pb(x\text{ et }x+D\text{ survivent})=\rho^2f(D)$ avec
+\[f(D)=\prod_{\substack{p\in\mathcal P_z\\p\mid D}}\frac p{p-1}\prod_{\substack{p\in\mathcal P_z\\p\nmid D}}\Bigl(1-\frac1{(p-1)^2}\Bigr)=C\,F(D),\quad C=\prod_{p\in\mathcal P_z}\Bigl(1-\frac1{(p-1)^2}\Bigr),\quad F(D)=\prod_{p\mid D}\Bigl(1+\frac1{p-2}\Bigr).\]
+\end{lemma}
+\begin{proof}
+Par le théorème chinois les événements ``$p$ ne tue ni $x$ ni $x+D$'' sont indépendants en $p$ ; si $p\mid D$ les deux éléments sont dans la même classe modulo $p$ et la probabilité est $1-\frac1p$, sinon $1-\frac2p$. Je divise par $\rho^2=\prod(1-\frac1p)^2$ : $\frac{1-1/p}{(1-1/p)^2}=\frac p{p-1}$ et $\frac{1-2/p}{(1-1/p)^2}=1-\frac1{(p-1)^2}$. Enfin $\frac p{p-1}\big/\bigl(1-\frac1{(p-1)^2}\bigr)=1+\frac1{p-2}$.
+\end{proof}
+J'écris $F=1*h$ où $h(e)=\mu^2(e)\prod_{p\mid e}\frac1{p-2}$ ($e$ premier à $6$, produit de premiers de $\mathcal P_z$) ; et je dispose de l'identité locale
+\begin{equation}\label{eq:locale}
+\begin{gathered}
+\Bigl(1-\frac1{(p-1)^2}\Bigr)\Bigl(1+\frac1{p(p-2)}\Bigr)=1,\qquad\text{donc}\qquad C\sum_{e}\frac{h(e)}e=1,\\
+\rho\,C\prod_{p\in\mathcal Q}\Bigl(1+\frac1{p-2}\Bigr)=\prod_{p\in\mathcal P_z\bs\mathcal Q}\Bigl(1-\frac1p\Bigr)\Bigl(1-\frac1{(p-1)^2}\Bigr),
+\end{gathered}
+\end{equation}
+pour tout $\mathcal Q\subseteq\mathcal P_z$ (les deux facteurs de la dernière égalité sont égaux à $1$ sur $\mathcal Q$ parce que $(1-\frac1p)(1+\frac1{p-2})=\frac{(p-1)^2}{p(p-2)}$).
+
+\begin{lemma}[variance, constante explicite]\label{lem:V}
+Pour $\ell\le z/3$ éléments consécutifs de $B$, le nombre $N_\ell$ de survivants de niveau $z$ vérifie $\Var N_\ell\le2\rho\ell$.
+\end{lemma}
+\begin{proof}
+(1) Par le lemme~\ref{lem:paires}, $\Var N_\ell=\rho\ell(1-\rho)+\rho^2\sum_{a\ne b}\bigl(f(b-a)-1\bigr)$, la somme portant sur les couples ordonnés d'éléments distincts de la fenêtre.
+
+(2) Pour $e$ premier à $6$, le nombre de couples ordonnés $a\ne b$ de la fenêtre avec $e\mid b-a$ est $\le\ell^2/e+\ell$ : la fenêtre est réunion de deux progressions de raison $6$, et chaque classe modulo $e$ contient au plus $\ell/e+2$ de ses éléments, d'où $\sum_rn_r^2\le(\ell/e+2)\ell$ et je retire la diagonale ($\ell$ couples). Ce nombre est \emph{nul} si $e\ge3\ell$, car deux éléments de la fenêtre sont à distance $<3\ell$.
+
+(3) Avec $f=CF=C\sum_{e\mid D}h(e)$ :
+\[\sum_{a\ne b}f(b-a)\le C\ell(\ell-1)+C\ell^2\sum_{e>1}\frac{h(e)}e+C\ell H',\qquad H'=\sum_{1<e<3\ell}h(e).\]
+Par \eqref{eq:locale}, $C\sum_{e>1}h(e)/e=1-C$ ; donc $\sum_{a\ne b}(f-1)\le\ell(1-C)+C\ell H'$ et
+\[\Var N_\ell\le\rho\ell\bigl(1-\rho+\rho(1-C)+\rho CH'\bigr)\le\rho\ell(1+\rho CH),\qquad H=1+H'\le\prod_{p\in\mathcal P_z,\,p<3\ell}\Bigl(1+\frac1{p-2}\Bigr).\]
+(4) Par \eqref{eq:locale} avec $\mathcal Q=\{p<3\ell\}\subseteq\mathcal P_z$ (car $3\ell\le z$), $\rho CH\le\prod_{3\ell<p\le z}(1-\frac1p)(1-\frac1{(p-1)^2})\le1$. Donc $\Var N_\ell\le2\rho\ell$.
+\end{proof}
+
+%=====================================================================
+\section{Rang, signes et variance en rang}\label{sec:rang}
+Fixons $z$ et la roue de niveau $z$. Sous la mesure de Palm, je numérote $0=s_0<s_1<s_2<\dots$ les survivants de niveau $z$ à partir de l'origine (un survivant typique), et je pose $\varepsilon_i=\chi(s_i)\in\{\pm1\}$,
+\[C_k=\E^0[\varepsilon_0\varepsilon_k],\qquad v_K=1+2\sum_{k=1}^{K-1}\Bigl(1-\frac kK\Bigr)C_k\quad(K\ge1).\]
+Par stationnarité des signes en l'indice de rang (moyenne cyclique sur une période), $v_K=\E^0\bigl[(\varepsilon_1+\dots+\varepsilon_K)^2\bigr]/K$ ; en particulier
+\begin{equation}\label{eq:vK-borne}
+0\le v_K\le K,\qquad |v_K-1|\le K-1 .
+\end{equation}
+Par \eqref{eq:chib}, $\varepsilon_0\varepsilon_k=(-1)^{J}$ où $J$ est la distance \emph{dans $B$} entre $s_0$ et $s_k$.
+
+\begin{lemma}[identité d'Abel]\label{lem:abel}
+Soit $\theta\in\,]0,1[$ et $P(K)=K\theta^2(1-\theta)^{K-1}$ ($K\ge1$), loi de probabilité sur $\NN^*$. Pour tout réel $\Upsilon\ge0$, en écrivant $\Upsilon=n+u$ ($n\in\NN$, $0\le u<1$),
+\[\E_K\bigl[(1-\Upsilon/K)^+\bigr]=(1-\theta)^n(1-u\theta)=(1-\theta)^{\Upsilon}(1+r),\qquad 0\le r\le\theta^2 .\]
+En particulier, avec $A(\theta)=\sum_{k\ge1}C_k(1-\theta)^k$,
+\begin{equation}\label{eq:abel}
+\E_K[v_K]=1+2A(\theta),\qquad\text{et}\qquad -\sum_{K\ge1}\theta(1-\theta)^{K-1}C_K=\frac{\theta}{2(1-\theta)}\bigl(1-\E_K[v_K]\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Avec $K=n+i$, $i\ge1$ : $\sum_{K>\Upsilon}P(K)(1-\Upsilon/K)=\theta^2\sum_{i\ge1}(i-u)(1-\theta)^{n+i-1}=\theta^2(1-\theta)^n\bigl(\theta^{-2}-u\theta^{-1}\bigr)=(1-\theta)^n(1-u\theta)$. Le logarithme du rapport à $(1-\theta)^{n+u}$ vaut $\ln(1-u\theta)-u\ln(1-\theta)=\tfrac{u-u^2}2\theta^2+O(\theta^3)$ ; plus précisément la fonction $u\mapsto(1-u\theta)(1-\theta)^{-u}$ est $\ge1$ (convexité de $u\mapsto-u\ln(1-\theta)$ contre la corde) et $\le1+\theta^2$. La suite : $\E_K[v_K]=1+2\sum_kC_k\E_K[(1-k/K)^+]=1+2\sum_kC_k(1-\theta)^k$ (convergence absolue car $|C_k|\le1$). Enfin $\sum_K\theta(1-\theta)^{K-1}C_K=\frac\theta{1-\theta}A(\theta)=\frac\theta{2(1-\theta)}(\E_K[v_K]-1)$.
+\end{proof}
+
+\begin{proposition}[règle de somme]\label{prop:somme}
+$\E^0$ étant la moyenne sur une période de la roue de niveau $z$ : $\sum_{i\ \text{période}}\varepsilon_i=0$ ; donc la variance cyclique est nulle et $1+2\sum_{k<M}(1-k/M)C_k=0$ ($M$ = nombre de survivants par période). La somme de Cesàro $\sum_{k}(1-k/n)C_k$ tend vers $-\tfrac12$ quand $n\to\infty$.
+\end{proposition}
+\begin{proof}
+La symétrie $x\mapsto N_z-x$ préserve $S_z$ et échange les classes modulo $3$ (car $3\mid N_z$), donc la période contient autant de survivants de chaque classe : $\sum\varepsilon_i=0$. La suite $(C_k)$ est $M$-périodique et de moyenne nulle ($\frac1M\sum_{k=0}^{M-1}C_k=\E[\varepsilon_0\sum_k\varepsilon_k]/M=0$), ce qui donne la limite de Cesàro $-\frac12$ par la valeur exacte à $n=M$.
+\end{proof}
+Cette règle n'est utilisée que pour situer le problème : elle dit que le spectre de la suite des signes s'annule en $0$ \emph{à l'échelle de la période}, alors que (T) porte sur les échelles intermédiaires $1\ll K\ll M$, où $1-v_K$ croît comme $\ln K$.

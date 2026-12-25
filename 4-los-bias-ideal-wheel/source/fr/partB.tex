@@ -1,0 +1,96 @@
+%=====================================================================
+\section{Échangeabilité et formule d'amincissement}\label{sec:amincissement}
+Soient $5\le z<y$, $\mathcal Q=\{p\ \text{premier}:z<p\le y\}$, et
+\[\theta=\frac{\rho_y}{\rho_z}=\prod_{p\in\mathcal Q}\Bigl(1-\frac1p\Bigr),\qquad g(u)=\prod_{p\in\mathcal Q}\Bigl(1-\frac up\Bigr)\ (0\le u\le z),\qquad \varepsilon_2=\sum_{p>z}\frac1{p^2}\ll\frac1{z\ln z}.\]
+La roue de niveau $y$ s'obtient en \emph{amincissant} celle de niveau $z$ : les résidus $r_p$, $p\in\mathcal Q$, sont indépendants entre eux et de ceux de niveau $z$ (théorème chinois), et un survivant de niveau $z$ est tué par $p$ s'il est $\equiv r_p\pmod p$.
+
+\begin{lemma}[échangeabilité, exact]\label{lem:echg}
+Soit $F$ un ensemble de $n$ entiers contenus dans un intervalle de longueur $<z$. Pour $U\subseteq F$, la probabilité qu'aucun élément de $U$ ne soit tué par les $p\in\mathcal Q$ vaut $g(|U|)$ ; la probabilité que l'ensemble exact des survivants de $F$ soit $T$ ne dépend que de $|T|$.
+\end{lemma}
+\begin{proof}
+Deux éléments distincts de $F$ diffèrent de moins de $z<p$, donc ne sont jamais congrus modulo $p\in\mathcal Q$ : $r_p$ tue au plus un élément de $U$, avec probabilité $|U|/p$. Les $p$ étant indépendants, la probabilité est $\prod(1-|U|/p)=g(|U|)$. L'inclusion--exclusion donne $\Pb(\text{survivants}=T)=\sum_{U\supseteq T}(-1)^{|U|-|T|}g(|U|)$.
+\end{proof}
+
+\begin{lemma}[loi du rang dans une fenêtre]\label{lem:rang}
+Soient $w_0<w_1<\dots<w_n$ des entiers dans un intervalle de longueur $<z$. Alors
+\[q_K:=\Pb\bigl(w_0,w_K\ \text{survivent},\ w_1,\dots,w_{K-1}\ \text{sont tués}\bigr)=\sum_{j=0}^{K-1}(-1)^j\binom{K-1}jg(j+2)\ \ (1\le K\le n),\]
+\[\Omega_n:=\Pb\bigl(w_0\ \text{survit},\ w_1,\dots,w_n\ \text{sont tués}\bigr)=\theta-\sum_{K\le n}q_K\le\theta\,(1-\tilde\theta)^n,\qquad\tilde\theta=\prod_{p\in\mathcal Q}\Bigl(1-\frac1{p-1}\Bigr)\ge\theta(1-2\varepsilon_2).\]
+De même $q_K\le\theta^2(1-\tilde\theta_2)^{K-1}$ avec $\tilde\theta_2=\prod_{p\in\mathcal Q}(1-\frac1{p-2})\ge\theta(1-4\varepsilon_2)$.
+\end{lemma}
+\begin{proof}
+La première formule est l'inclusion--exclusion sur l'ensemble des points du milieu qui survivent, avec le lemme~\ref{lem:echg}. Pour la majoration : \emph{sachant} que $w_0$ survit, chaque $r_p$ est uniforme sur les $p-1$ classes restantes, tue chacun des autres points avec probabilité $\frac1{p-1}$, et au plus un point par premier ; pour $p$ fixé, le vecteur $(\mathbf 1[r_p=c])_c$, $c$ parcourant les $p-1$ classes restantes, suit une loi de permutation de $(1,0,\dots,0)$, donc il est négativement associé \cite{JDP} ; les indicatrices « $w_i$ tué par $p$ » en forment un sous-vecteur (les $w_i$ sont dans des classes distinctes, puisque l'intervalle a une longueur $<z<p$), donc elles sont aussi négativement associées ; les familles sont indépendantes en $p$, et la réunion de familles indépendantes négativement associées l'est encore ; enfin $\{w_i\text{ tué}\}=\{\max_p\mathbf 1[w_i\text{ tué par }p]=1\}$ est une fonction croissante d'un bloc de coordonnées, les blocs étant disjoints en $i$, de sorte que \cite{JDP} s'applique encore. Par récurrence sur la définition (covariance $\le0$ entre $\mathbf 1_{A_1}$ et $\prod_{i\ge2}\mathbf 1_{A_i}$, toutes deux croissantes) : $\Pb(\bigcap_i\{w_i\text{ tué}\})\le\prod_i\Pb(w_i\text{ tué})=(1-\tilde\theta)^n$. Même argument pour $q_K$ en conditionnant sur la survie de $w_0$ et $w_K$ (probabilité $g(2)\le\theta^2$, puis $\frac1{p-2}$ par point).
+\end{proof}
+
+\begin{lemma}[couplage de Le Cam \cite{LeCam}]\label{lem:lecam}
+Soit $\theta_P=\exp\bigl(-\sum_{p\in\mathcal Q}\frac1p\bigr)$. Pour tout $K\ge1$ tel que les $K+1$ points soient dans une fenêtre de diamètre $<z$,
+\[\bigl|q_K-\theta_P^2(1-\theta_P)^{K-1}\bigr|\le4\varepsilon_2,\qquad \theta\le\theta_P\le\theta\,\e^{\varepsilon_2}.\]
+\end{lemma}
+\begin{proof}
+Soit $s=K+1\ge2$ le nombre de points. Pour $p\in\mathcal Q$, soit $V_p\in\{0,e_1,\dots,e_s\}$ le vecteur indiquant le point tué par $p$ : $\Pb(V_p=e_i)=1/p$, $\Pb(V_p=0)=1-s/p$ (au plus un point est tué, lemme~\ref{lem:echg} ; $s<z<p$). Soit $W_p$ un vecteur de $s$ variables de Poisson indépendantes de paramètre $1/p$. Avec $\lambda=s/p$, la distance en variation totale se calcule exactement :
+\[2\,d_{TV}(V_p,W_p)=\bigl(\e^{-\lambda}-1+\lambda\bigr)+\lambda\bigl(1-\e^{-\lambda}\bigr)+\bigl(1-\e^{-\lambda}-\lambda\e^{-\lambda}\bigr)=2\lambda(1-\e^{-\lambda}),\]
+(masse en $0$, masse en $e_1,\dots,e_s$, masse de $W_p$ ailleurs), donc $d_{TV}(V_p,W_p)\le\lambda^2=s^2/p^2$. Les $V_p$ sont indépendants, les $W_p$ aussi, et la variation totale d'un produit est au plus la somme : $d_{TV}\bigl((V_p)_p,(W_p)_p\bigr)\le s^2\varepsilon_2$.
+
+Le point $i$ est tué si et seulement si $\sum_pV_{p,i}\ge1$ ; cette fonction de $(V_p)_p$ transforme la loi des $V$ en la loi vraie des survivants, et celle des $W$ en une loi où les $s$ points survivent indépendamment avec la probabilité $\Pb\bigl(\mathrm{Poisson}(\sum_p\tfrac1p)=0\bigr)=\theta_P$. Le nombre de survivants vaut $2$ avec probabilité $\binom s2q_K$ dans le premier cas (échangeabilité, lemme~\ref{lem:echg}) et $\binom s2\theta_P^2(1-\theta_P)^{s-2}$ dans le second ; l'écart est $\le s^2\varepsilon_2$, d'où $|q_K-\theta_P^2(1-\theta_P)^{K-1}|\le\frac{s^2}{\binom s2}\varepsilon_2=\frac{2s}{s-1}\varepsilon_2\le4\varepsilon_2$. Enfin $\ln(\theta_P/\theta)=\sum_{p\in\mathcal Q}\sum_{r\ge2}\frac1{rp^r}\in[0,\varepsilon_2]$.
+\end{proof}
+
+\begin{proposition}[formule d'amincissement avec reste]\label{prop:amincissement}
+Soient $\rho=\rho_z$, $K_*=\lfloor\rho z/6\rfloor$, $\beta_0=1/(\rho^2z)$. Il existe $C_0$ et $z_0$ absolus tels que, pour $z\ge z_0$, $y>z$, $\theta\le\frac12$,
+\[\Bigl|\Delta_y-\frac{\theta}{2(1-\theta)}\bigl(1-\E_K[v_K]\bigr)\Bigr|\ \le\ C_0\Bigl(\e^{-\theta K_*/2}+\beta_0+\frac{\varepsilon_2\ln(1/\varepsilon_2)}{\theta^2}\Bigr),\]
+où $P(K)=K\theta^2(1-\theta)^{K-1}$ (lemme~\ref{lem:abel}).
+\end{proposition}
+\begin{proof}
+\emph{Étape 1 : formule exacte dans une fenêtre.} Un survivant de niveau $y$ est un survivant de niveau $z$ qui échappe aux $p\in\mathcal Q$ ; cet événement est de probabilité $\theta=g(1)$, indépendant de la configuration de niveau $z$. Donc, \emph{sachant} qu'un point est survivant de niveau $y$, la configuration de niveau $z$ autour de lui suit la loi de Palm de niveau $z$ (moyenne des deux classes) ; notons $s_0=0<s_1<s_2<\dots$ ses survivants de niveau $z$ et $F$ cette configuration. Le survivant suivant de niveau $y$ est $s_K$, où $K$ est le premier indice tel que $s_K$ échappe à $\mathcal Q$. Par la proposition~\ref{prop:classes},
+\[\Delta_y=-\frac1\theta\,\E^0_z\Bigl[\varepsilon_0\sum_{K\ge1}\varepsilon_K\,\Pb(G_K\mid F)\Bigr],\]
+où $G_K=\{s_0\text{ et }s_K\text{ échappent à }\mathcal Q,\ s_1,\dots,s_{K-1}\text{ sont tués}\}$, avec $\sum_K\Pb(G_K\mid F)=\Pb(s_0\text{ échappe à }\mathcal Q)=\theta$.
+
+Soit $\ell_0=\lfloor z/3\rfloor-1$ et $n_F$ le nombre de survivants de niveau $z$ parmi les $\ell_0$ éléments de $B$ qui suivent l'origine ; ils sont à distance entière $\le3\ell_0+1<z$ de l'origine. Posons $n=\min(n_F,K_*)$. Pour $K\le n$ les points $s_0,\dots,s_K$ sont dans une fenêtre de diamètre $<z$ : $\Pb(G_K\mid F)=q_K$ (lemme~\ref{lem:rang}). Le reste de la masse vaut $\sum_{K>n}\Pb(G_K\mid F)=\Omega_n\le\theta(1-\tilde\theta)^{n}$ (lemme~\ref{lem:rang}), et $|\sum_{K>n}\varepsilon_0\varepsilon_K\Pb(G_K\mid F)|\le\Omega_n$. Donc
+\[\Bigl|\Delta_y+\frac1\theta\,\E^0_z\Bigl[\sum_{K\le n}q_K\varepsilon_0\varepsilon_K\Bigr]\Bigr|\le\frac1\theta\E^0_z[\Omega_n]\le(1-\tilde\theta)^{K_*}+\beta,\qquad\beta:=\Pb^0_z(n_F<K_*).\]
+\emph{Étape 2 : remplacer $n$ par $K_*$.} Les nombres $q_K$ et $\Omega_{K_*}$ sont ceux du modèle abstrait à $K_*+1$ points d'une fenêtre ($K_*<z$) ; comme $\sum_{K\le K_*}q_K+\Omega_{K_*}=\theta$, j'ai $\sum_{K\le K_*}q_K\le\theta$. Sur $\{n_F<K_*\}$ le remplacement de $\sum_{K\le n}$ par $\sum_{K\le K_*}$ coûte au plus $\theta$, donc, à $\E^0_z$ près,
+\[\Bigl|\Delta_y+\frac1\theta\sum_{K\le K_*}q_KC_K\Bigr|\le(1-\tilde\theta)^{K_*}+2\beta .\]
+\emph{Étape 3 : estimation de $\beta$.} J'ai $\E N_{\ell_0}=\rho\ell_0$, et $\rho\ell_0-K_*\ge\rho\ell_0/3$ pour $z\ge z_0$. Par Tchebychev et le lemme~\ref{lem:V} ($\ell_0\le z/3$), $\Pb(N_{\ell_0}<K_*)\le\frac{2\rho\ell_0}{(\rho\ell_0/3)^2}=\frac{18}{\rho\ell_0}\le\frac{60}{\rho z}$. L'événement $\{n_F<K_*\}$ est une propriété de la configuration ; sous la mesure de Palm, $\Pb^0(E)=\Pb(E\cap\{0\in S_z\})/\rho\le\Pb(E)/\rho$. Donc $\beta\le60\beta_0$.
+
+\emph{Étape 4 : poids idéaux.} Soit $K_2=\lceil\ln(1/\varepsilon_2)/\theta\rceil$. Pour $K\le\min(K_2,K_*)$, le lemme~\ref{lem:lecam} donne $|q_K-\theta_P^2(1-\theta_P)^{K-1}|\le4\varepsilon_2$. Posons $\phi_K(u)=u^2(1-u)^{K-1}$ ; pour $u\in[\theta,\theta\e^{\varepsilon_2}]$, $|\phi_K'(u)|\le u(1-u)^{K-2}(2+Ku)$, d'où $|\phi_K(\theta_P)-\phi_K(\theta)|\le2\varepsilon_2\,\theta^2(1-\theta)^{K-2}(2+2K\theta)$ et, en sommant sur $K\ge1$, $\sum_K|\phi_K(\theta_P)-\phi_K(\theta)|\le20\,\theta\varepsilon_2$. Pour $K_2<K\le K_*$, je majore $q_K\le\theta^2(1-\tilde\theta_2)^{K-1}$ (lemme~\ref{lem:rang}) et $\phi_K(\theta)=\theta^2(1-\theta)^{K-1}$ ; comme $\tilde\theta_2\ge\theta(1-4\varepsilon_2)\ge\theta/2$, $\e^{-\theta K_2}\le\varepsilon_2$ et $\e^{-\tilde\theta_2K_2}\le\varepsilon_2^{1-4\varepsilon_2}\le2\varepsilon_2$, la somme de ces deux poids sur $K>K_2$ est $\le5\theta\varepsilon_2$. Au total
+\[\frac1\theta\sum_{K\le K_*}\bigl|q_K-\theta^2(1-\theta)^{K-1}\bigr|\le\frac{4\varepsilon_2K_2}{\theta}+25\,\varepsilon_2\le C\,\frac{\varepsilon_2\ln(1/\varepsilon_2)}{\theta^2}.\]
+\emph{Étape 5 : conclusion.} Le reste de la série idéale vaut $\sum_{K>K_*}\theta(1-\theta)^{K-1}|C_K|\le(1-\theta)^{K_*}\le\e^{-\theta K_*}$, et $\Delta^{\rm id}:=-\sum_{K\ge1}\theta(1-\theta)^{K-1}C_K=\frac\theta{2(1-\theta)}(1-\E_K v_K)$ par \eqref{eq:abel}. Comme $\tilde\theta\ge\theta/2$, tous les termes sont dans le membre de droite annoncé.
+\end{proof}
+\begin{remark}[ordres de grandeur pour $z=(\ln y)^3$]\label{rem:ordres}
+Par Mertens, $\rho_y\sim3\e^{-\gamma}/\ln y$, donc $\rho_z\asymp1/\ln\ln y$, $\theta\asymp\ln\ln y/\ln y$, $\varepsilon_2\asymp1/(z\ln z)$ et $\varepsilon_2\ln(1/\varepsilon_2)\asymp(\ln y)^{-3}$. Rapportés à $\rho_y$ (l'erreur sur $R$ est celle sur $\Delta_y$ multipliée par $2m+1\le2/\rho_y$) : $\beta_0/\rho_y=O\bigl((\ln\ln y)^2/(\ln y)^2\bigr)$ ; $\e^{-\theta K_*/2}/\rho_y$ est de la forme $\e^{-c(\ln y)^2}$ ; et $\frac{\varepsilon_2\ln(1/\varepsilon_2)}{\theta^2\rho_y}\asymp\frac{1}{(\ln\ln y)^2}$ : c'est ce terme, venant de la borne uniforme de Le Cam, qui fixe l'exposant du théorème~\ref{thm:principal}. Avec $z=(\ln y)^4$ il deviendrait une puissance négative de $\ln y$. L'erreur \emph{réelle} est bien plus petite (§\,\ref{sec:num}) ; la borne de Le Cam est uniforme en $K$ alors que le vrai écart relatif décroît en $(1+\theta K)^2\varepsilon_2$.
+\end{remark}
+
+%=====================================================================
+\section{Variance de fenêtre exacte : la proposition S}\label{sec:S}
+Pour $X\ge1$ réel et le niveau $z$, la variance de la somme $\sum_{x\in W\cap S_z}\chi(x)$ sur une fenêtre $W$ de $X$ éléments consécutifs de $B$ est, par le lemme~\ref{lem:paires} (et $\Var=\E S^2-(\E S)^2$, d'où l'absence de terme de bord),
+\[\begin{gathered}\Var=\rho X\,v(X;z),\qquad v(X;z)=1-\rho_zR_{\rm f}(X),\qquad R_{\rm f}=1-2T(X),\\ T(X)=\frac12\sum_{\text{départs }1,5}\ \sum_{1\le d<X}\Bigl(1-\frac dX\Bigr)(-1)^d\bigl(f(D_d)-1\bigr),\end{gathered}\]
+où $D_d$ est la différence entière entre deux éléments de $B$ à distance $d$ (§\,\ref{sec:paires}) : $D_d=3d$ si $d$ est pair, $3d\pm1$ si $d$ est impair (départ $1$ : $+1$ ; départ $5$ : $-1$). (Pour $X$ réel je garde la même formule avec $(1-d/X)^+$.)
+
+\begin{proposition}[S]\label{prop:S}
+Pour $X\ge1$ et $z\ge3X$,
+\[R_{\rm f}(X)=\tfrac13\ln X+c_{\rm f}+O\bigl(X^{-1/4}\bigr),\qquad c_{\rm f}=\frac{\gamma+\ln(2\pi)-1}{3}=0{,}471698\ldots,\]
+la constante implicite étant absolue ; de façon équivalente $T(X)=-\frac16\bigl[\ln X+\gamma+\ln2\pi-4\bigr]+O(X^{-1/4})$.
+\end{proposition}
+\begin{proof}
+\emph{(1) Réduction aux différences.} Je pose $Y=3X$ et $f_\infty=C_\infty F$. Pour $d=2n$ pair, $D=6n$ (deux départs) : poids $+1$. Pour $d$ impair, $D=3d+1\equiv4$ (départ $1$) ou $3d-1\equiv2\pmod6$ (départ $5$), chacun de poids $-\frac12$ après la moyenne $\frac12\sum_{\rm départs}$ ; et $1-d/X=(1-D/Y)\pm\frac1Y$. Donc
+\[T(X)=\sum_{D\ \mathrm{pair}}w(D)\bigl(f(D)-1\bigr)\Bigl(1-\frac DY\Bigr)^{\!+}+\varrho,\qquad w(D)=\begin{cases}+1&6\mid D\\-\frac12&D\equiv2,4\ (6)\end{cases}=\tfrac32\ind_{3\mid D}-\tfrac12,\]
+avec $\varrho=\frac1{2Y}\bigl[\sum_{D\equiv2}(f-1)-\sum_{D\equiv4}(f-1)\bigr]+O(\frac{\ln\ln Y}Y)$ (les termes de bord $D\approx Y$ pèsent $O(1/Y)$). Pour $D=2m$ : $F(2m)=F(m)$, et $D\equiv2,4\ (6)\Leftrightarrow m\equiv1,2\ (3)$, donc $\varrho=O(\frac1Y)\bigl|\sum_{m\le Y/2}\chi(m)(CF(m)-1)\bigr|$ ; or $F=1*h$ ($h$ supportée sur les entiers sans facteur carré premiers à $6$, $h(e)=\prod_{p\mid e}\frac1{p-2}$) et $\chi$ est complètement multiplicative, d'où $\sum_{m\le x}\chi(m)F(m)=\sum_eh(e)\chi(e)\sum_{n\le x/e}\chi(n)$, de module $\le c\sum_{e\le x}h(e)\ll\ln x$ puisque $\sum_{n\le u}\chi(n)=O(1)$. Donc $\varrho=O(\ln Y/Y)$.
+
+\emph{(2) Série de Dirichlet.} Avec $\Phi(s)=\prod_{p\ge5}\bigl(1+\frac{p^{-s}}{p-2}\bigr)$ j'ai $\sum_{D\,\mathrm{pair}}F(D)D^{-s}=2^{-s}\zeta(s)\Phi(s)$ et, comme $\{D\ \text{pair},\,3\mid D\}=3\cdot\{D'\ \text{pair}\}$,
+\[W(s):=\sum_{D\ \mathrm{pair}}w(D)\bigl(CF(D)-1\bigr)D^{-s}=\tfrac12\bigl(3^{1-s}-1\bigr)2^{-s}\zeta(s)\bigl[C\Phi(s)-1\bigr].\]
+Par la formule de Perron $\frac1{2\pi i}\int_{(c)}\frac{Y^s}{s(s+1)}ds=(1-1/Y)^+$ ($c>0$) :
+\[\sum_{D\ \mathrm{pair}}w(D)\bigl(CF(D)-1\bigr)\Bigl(1-\frac DY\Bigr)^{\!+}=\frac1{2\pi i}\int_{(2)}W(s)\frac{Y^s}{s(s+1)}ds .\]
+\emph{(3) Développement en $s=0$.} Écrivons $\Phi(s)=\zeta(s+1)(1-2^{-1-s})(1-3^{-1-s})\Psi(s)$, $\Psi(s)=\prod_{p\ge5}\bigl(1+\frac{p^{-s}}{p-2}\bigr)(1-p^{-1-s})$ ; le facteur $p$ de $\Psi$ vaut $1+O(p^{-2-2\sigma})$, donc $\Psi$ est holomorphe pour $\operatorname{Re}s>-\tfrac12$. J'ai $\Psi(0)=\prod\frac{(p-1)^2}{p(p-2)}=1/C$ et, terme à terme, $\frac{\Psi'}\Psi(0)=\sum_p\bigl(-\frac{\ln p}{p-1}+\frac{\ln p}{p-1}\bigr)=0$. Avec $\zeta(s+1)=\frac1s+\gamma+O(s)$, $(1-\frac12)(1-\frac13)=\frac13$ et $\frac{d}{ds}\ln[(1-2^{-1-s})(1-3^{-1-s})]_{s=0}=\ln2+\frac12\ln3$ :
+\[C\Phi(s)=\frac1{3s}+\frac{\gamma+\ln2+\frac12\ln3}3+O(s).\]
+Le préfacteur $P(s)=\frac12(3^{1-s}-1)2^{-s}\zeta(s)$ vérifie $P(0)=\zeta(0)=-\frac12$ et, avec $\zeta'(0)/\zeta(0)=\ln2\pi$, $\frac{P'}P(0)=-\frac32\ln3-\ln2+\ln2\pi=\ln\pi-\frac32\ln3$. En $s=1$, $W$ est régulière : le pôle de $\zeta$ est tué par le zéro de $3^{1-s}-1$, et $C\Phi(1)=C\prod(1+\frac1{p(p-2)})=1$ par \eqref{eq:locale}. Le seul pôle de $W(s)Y^s/(s(s+1))$ dans $-\frac14\le\operatorname{Re}s\le2$ est donc le pôle \emph{double} en $s=0$.
+
+\emph{(4) Résidu.} Avec $W=P\cdot\bigl[\frac1{3s}+c_0'+O(s)\bigr]$, $c_0'=\frac{\gamma+\ln2+\frac12\ln3}3-1$, le résidu de $W(s)Y^s/(s(s+1))$ en $0$ est
+\[P(0)\Bigl[\tfrac13\bigl(\ln Y-1+\tfrac{P'}P(0)\bigr)+c_0'\Bigr]=-\tfrac12\Bigl[\tfrac13\bigl(\ln Y-1+\ln\pi-\tfrac32\ln3\bigr)+\tfrac{\gamma+\ln2+\frac12\ln3}3-1\Bigr]=-\tfrac16\bigl[\ln Y-\ln3+\gamma+\ln2\pi-4\bigr].\]
+Comme $Y=3X$, $\ln Y-\ln3=\ln X$.
+
+\emph{(5) Déplacement de contour.} Sur $\operatorname{Re}s=-\frac14$ : $\zeta(s)\ll|t|^{3/4}$ (équation fonctionnelle), $\zeta(s+1)\ll|t|^{1/8+\varepsilon}$ (convexité sur $\operatorname{Re}=\frac34$), $\Psi,2^{-s},3^{1-s}$ bornés ; donc $W\ll|t|^{7/8+\varepsilon}$ et $W/(s(s+1))\ll|t|^{-9/8+\varepsilon}$, intégrable. Dans la bande $-\frac14\le\operatorname{Re}s\le2$ la convexité donne la même borne $|t|^{7/8+\varepsilon}$, de sorte que les segments horizontaux sont $\ll T^{-9/8+\varepsilon}\to0$. Donc la somme vaut le résidu plus $O(Y^{-1/4})$.
+
+\emph{(6) De $z=\infty$ à $z\ge3X$.} Pour $D\le Y\le z$, aucun premier $p>z$ ne divise $D$ ; donc $f_z(D)=f_\infty(D)/C_{>z}$ avec $C_{>z}=\prod_{p>z}(1-(p-1)^{-2})=1-O(\frac1{z\ln z})$. L'écart sur $T$ est $O\bigl(\frac{1+|T|}{z\ln z}\bigr)$, car $\sum_Dw(D)(1-D/Y)=O(1)$ ($w$ de moyenne nulle et $3$-périodique en $D/2$). Il est $\ll1/X$ pour $z\ge3X$.
+
+Enfin $T=\text{résidu}+O(X^{-1/4})$ donne $T(X)=-\frac16[\ln X+\gamma+\ln2\pi-4]+O(X^{-1/4})$ et $R_{\rm f}=1-2T=\frac13\ln X+\frac{\gamma+\ln2\pi-1}3+O(X^{-1/4})$.
+\end{proof}
+\begin{remark}[contrôle numérique indépendant fait pour ce document]\label{rem:Snum}
+J'ai recalculé $T(X)$ \emph{directement} (somme sur $d$ avec les deux départs, $F$ obtenu par crible jusqu'à $3\cdot10^{7}$, $C=0{,}880215754$) : l'écart à $-\frac16[\ln X+\gamma+\ln2\pi-4]$ vaut $-8{,}9\cdot10^{-4}$ ($X=10^2$), $+1{,}9\cdot10^{-3}$ ($10^3$), $-2{,}3\cdot10^{-4}$ ($10^4$), $+5{,}1\cdot10^{-6}$ ($10^5$), $-2{,}6\cdot10^{-6}$ ($10^6$), $+6{,}1\cdot10^{-7}$ ($10^7$) ; et $R_{\rm f}-\frac13\ln X=0{,}471696$ à $X=10^7$ pour $0{,}471698$ prédit. L'erreur observée décroît donc beaucoup plus vite que la borne $X^{-1/4}$ démontrée.
+\end{remark}

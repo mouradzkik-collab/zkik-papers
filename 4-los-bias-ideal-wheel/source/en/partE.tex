@@ -1,0 +1,90 @@
+%=====================================================================
+\section{The error $m^{-1/2+\varepsilon}$}\label{sec:v3}
+With $z=(\ln y)^3$, three links cap the error: the Le Cam coupling (term $(\ln\ln y)^{-2}$, Remark~\ref{rem:ordres}), Proposition~S (exponent $\frac14$, coming from a contour shift) and the threshold $j_1=\lceil\theta^{-1/2}\rceil$ of Lemma~\ref{lem:E3}. I take $z=(\ln y)^A$ with $A\ge4$, I replace Proposition~S by an elementary route giving the exponent $\frac12$, and I rebalance $j_1$; the rest of the chain is unchanged. The notation is that of Section~\ref{sec:A}.
+
+\subsection{An elementary Fejér sum}
+For $k\ge1$ let $\sigma_{-1}(k)=\sum_{d\mid k}\frac1d$; for real $u>0$,
+\[T(u)=\sum_{1\le k<u}\Bigl(1-\frac ku\Bigr)\sigma_{-1}(k)\qquad(T(u)=0\text{ if }u\le1).\]
+\begin{lemma}[$T(u)$]\label{lem:T}
+There is an absolute $C$ such that, for $u\ge1$,
+\[T(u)=\frac{\zeta(2)}2\,u-\frac12\ln u-\frac12\bigl(\gamma+\ln2\pi-1\bigr)+E(u),\qquad|E(u)|\le C\,u^{-1/2}.\]
+\end{lemma}
+\begin{proof}
+\emph{(1) Reduction.} Writing $k=dn$: $T(u)=\sum_{d<u}\frac1d\,S(u/d)$ with $S(v)=\sum_{1\le n<v}(1-\frac nv)$. Let $N=\lceil v\rceil-1$; $S(v)=N-\frac{N(N+1)}{2v}$, and with $v=N+\eta$, $\eta\in\,]0,1]$, $S(v)=\frac{v-1}2+\frac{\psi(v)}{2v}$, where $\psi(v)=\{v\}(1-\{v\})$; the formula also holds for integer $v$ and for $0<v\le1$. Hence
+\[T(u)=\frac u2\sum_{d<u}\frac1{d^2}-\frac12\sum_{d<u}\frac1d+\frac1{2u}\sum_{d<u}\psi\Bigl(\frac ud\Bigr).\]
+\emph{(2) The first two sums} equal $\frac{\zeta(2)}2u-\frac12+O(\frac1u)$ and $-\frac12(\ln u+\gamma)+O(\frac1u)$.
+
+\emph{(3) $\sum_{d<u}\psi(u/d)=\kappa u+O(\sqrt u)$ with $\kappa=\int_1^\infty\psi(w)w^{-2}\,\mathrm dw$.} The $d\le\sqrt u$ contribute $O(\sqrt u)$ ($0\le\psi\le\frac14$). For $\sqrt u<d<u$ I group by $m=\lfloor u/d\rfloor<\sqrt u$: on each block, $d\mapsto\psi(u/d)$ is unimodal with total variation $\le\frac12$, so the sum equals the integral $u\int_m^{m+1}\psi(w)w^{-2}\,\mathrm dw$ up to $O(1)$; there are at most $\sqrt u$ blocks, and the blocks $m>\sqrt u$ add $O(\sqrt u)$ to the full integral.
+
+\emph{(4) $\kappa=2-\ln2\pi$.} On $[n,n+1]$, $\int_n^{n+1}\psi(w)w^{-2}\mathrm dw=(2n+1)\ln(1+\frac1n)-2$; the sum up to $N$ equals $(2N+1)\ln(N+1)-2\ln N!-2N$, which tends to $2-\ln2\pi$ by Stirling's formula.
+
+\emph{(5)} $-\frac12+\frac\kappa2-\frac\gamma2=-\frac12(\gamma+\ln2\pi-1)$.
+\end{proof}
+\emph{Numerical check} ($\sigma_{-1}$ computed up to $4\cdot10^6$): $|E(u)|\sqrt u\le0.128$ on $200\,000$ random values of $u\in[2,4\cdot10^6[$, the maximum being reached near $u=2$; the partial sum of $\kappa$ with $2\cdot10^6$ terms is $0.16212285$ against $2-\ln2\pi=0.16212293$.
+
+\begin{lemma}[convolution]\label{lem:C}
+Let $b:\NN\to\mathbb C$ and $\delta\in\,]0,\frac14]$ with $N_\delta(b)=\sum_n|b(n)|\,n^{1/2-\delta}<\infty$, and $B(s)=\sum_nb(n)n^{-s}$. For $Y\ge2$,
+\[\sum_{1\le k<Y}\Bigl(1-\frac kY\Bigr)(b*\sigma_{-1})(k)=\frac{\zeta(2)}2B(1)\,Y-\frac12B(0)\bigl[\ln Y+\gamma+\ln2\pi-1\bigr]-\frac12B'(0)+O_\delta\bigl(N_\delta(b)\,Y^{-1/2+2\delta}\bigr).\]
+\end{lemma}
+\begin{proof}
+The sum equals $\sum_{n<Y}b(n)\,T(Y/n)$. I apply Lemma~\ref{lem:T} to each $T(Y/n)$: the total error is $\le CY^{-1/2}\sum_{n<Y}|b(n)|n^{1/2}\le CN_\delta Y^{-1/2+\delta}$. I then complete the sums of the main terms to all $n\ge1$: for $n\ge Y$, $\frac1n\le n^{1/2-\delta}Y^{-3/2+\delta}$ and $\ln n+C\ll n^{1/2-\delta}Y^{-1/2+2\delta}$. Finally $\sum_nb(n)=B(0)$, $\sum_nb(n)/n=B(1)$ and $\sum_nb(n)\ln n=-B'(0)$.
+\end{proof}
+
+\subsection{Proposition~S with exponent $\frac12$}
+\begin{proposition}[S$'$]\label{prop:Sprime}
+For every $\varepsilon>0$, $X\ge1$ and $z\ge3X$: $R_{\rm f}(X)=\frac13\ln X+c_{\rm f}+O_\varepsilon\bigl(X^{-1/2+\varepsilon}\bigr)$.
+\end{proposition}
+\begin{proof}
+I keep steps~(1), (2) and~(6) of the proof of Proposition~\ref{prop:S} and replace (3)--(5). At level $\infty$, with $Y=3X$, I must evaluate $\sum_{D\ \mathrm{even}}w(D)\bigl(CF(D)-1\bigr)(1-D/Y)^+$ up to $O(Y^{-1/2+\varepsilon})$. The Dirichlet series of $D\mapsto w(D)CF(D)$ is
+\[\tfrac12\bigl(3^{1-s}-1\bigr)2^{-s}\zeta(s)\,C\Phi(s)=\zeta(s)\zeta(s+1)B(s),\qquad B(s)=\tfrac12\bigl(3^{1-s}-1\bigr)2^{-s}\bigl(1-2^{-1-s}\bigr)\bigl(1-3^{-1-s}\bigr)C\Psi(s),\]
+by step~(3) of the proof of Proposition~\ref{prop:S}. The local factor of $\Psi$ at $p\ge5$ is $1+\frac{2p^{-s}}{p(p-2)}-\frac{p^{-2s}}{p(p-2)}$, so its coefficients satisfy $\sum|b|\,n^{1/2-\delta}<\infty$ for every $\delta>0$; the other factors are Dirichlet polynomials. Hence $N_\delta(b)<\infty$, and $w\,CF=b*\sigma_{-1}$. The values are $B(1)=0$ (zero of $3^{1-s}-1$), $B(0)=\frac12\cdot2\cdot\frac12\cdot\frac23\cdot C\Psi(0)=\frac13$ (since $C\Psi(0)=1$) and
+\[\frac{B'}B(0)=-\tfrac32\ln3-\ln2+\ln2+\tfrac12\ln3+\frac{\Psi'}\Psi(0)=-\ln3 .\]
+Lemma~\ref{lem:C} gives $\sum_{D<Y}(1-\frac DY)w(D)CF(D)=-\frac16[\ln Y+\gamma+\ln2\pi-1]+\frac16\ln3+O(Y^{-1/2+\varepsilon})=-\frac16[\ln X+\gamma+\ln2\pi-1]+O(X^{-1/2+\varepsilon})$. For the sum without $F$: $w(D)=\frac32\ind_{3\mid D}-\frac12$, $\sum_{D\ \mathrm{even}<Y}(1-\frac DY)=S(\frac Y2)$ and $\sum_{D\ \mathrm{even},\,3\mid D,\,D<Y}(1-\frac DY)=S(\frac Y6)$, with $S(v)=\frac{v-1}2+O(\frac1v)$ (step~(1) of Lemma~\ref{lem:T}); whence $\sum_{D<Y}(1-\frac DY)w(D)=\frac32\bigl(\frac Y{12}-\frac12\bigr)-\frac12\bigl(\frac Y4-\frac12\bigr)+O(\frac1Y)=-\frac12+O(\frac1Y)$. Taking the difference, and with $\varrho=O(\ln Y/Y)$ (step~(1)), $T(X)=-\frac16[\ln X+\gamma+\ln2\pi-4]+O(X^{-1/2+\varepsilon})$, then $R_{\rm f}=1-2T$. The passage to level $z\ge3X$ is step~(6).
+\end{proof}
+The argument uses no bound on $\zeta$: the contour shift of Proposition~\ref{prop:S} is limited to exponent $\frac13$ by convexity, and would not go beyond $\frac12$ even under the Lindelöf hypothesis. The direct computation of Remark~\ref{rem:Snum} shows a decrease much faster than $X^{-1/2}$.
+
+\subsection{The rebalanced term $E_3$ and the final error}
+\begin{lemma}[$E_3$ with free $j_1$]\label{lem:E3v3}
+Under (MV), for $z\ge z_0$ and every integer $j_1\ge1$ with $\rho j_1\ge1$,
+\[|E_3|\ll t^{1/2}\rho^{-7/4}+\rho^{-5}j_1^{-3}+t\,j_1^{3/2}+t^2j_1^2 .\]
+With $j_1=\lceil(\rho^5t)^{-2/9}\rceil$ and $z=(\ln y)^A$: $|E_3|\ll\theta^{1/2}\rho^{-7/4}+\theta^{2/3}\rho^{-5/3}$.
+\end{lemma}
+\begin{proof}
+This is the proof of Lemma~\ref{lem:E3} with $j_1$ kept free. Part~(a) does not depend on $j_1$ (I bound the sum over $j\ge j_1$ by the sum over all $j$); part~(b) gives $\rho^{-5}j_1^{-3}$ (Markov at order $8$, which requires $\rho j_1\ge1$); part~(c) gives $tj_1^{3/2}$ and $t^2j_1^2$. Equating $\rho^{-5}j_1^{-3}=tj_1^{3/2}$ gives $j_1=(\rho^5t)^{-2/9}$ and the value $t^{2/3}\rho^{-5/3}$; the term $t^2j_1^2=t^{14/9}\rho^{-20/9}$ is smaller as soon as $t^{8/5}\le\rho$, which holds since $t\asymp\ln\ln y/\ln y$ and $\rho\asymp1/\ln\ln y$.
+\end{proof}
+In Lemma~\ref{lem:E3}, the threshold $j_1=\lceil\theta^{-1/2}\rceil$ produced the term $\theta^{1/4}\rho^{-1}$ of $\epsilon_1$, which was dominant. The new balance of Proposition~\ref{prop:A} is
+\[\epsilon_1'=\theta^{1/2}\rho^{-11/4}+\theta^{2/3}\rho^{-8/3}+\theta\rho^{-1}\ln\ln y+\rho_y^{1/2-\varepsilon},\]
+the last term coming from $E_1$ and $E_2$ under (L2), (L3). The cut-off $K_0=\lceil\theta^{-1/2}\rceil$ is kept: the ranks $K\le K_0$ cost $\theta^{1/2}\rho^{-1}$, already contained in $\epsilon_1'$.
+
+\begin{theorem}[error $m^{-1/2+\varepsilon}$]\label{thm:v3err}
+Let $z=(\ln y)^A$ with fixed $A\ge4$. Under (L2), (L3), (MV), for every $\varepsilon>0$, as $y\to\infty$,
+\[R(m)=\tfrac13\ln m+\tfrac13\ln2\pi+O_\varepsilon\bigl(m^{-1/2+\varepsilon}\bigr).\]
+\end{theorem}
+\begin{proof}
+I follow the proof of Theorem~\ref{thm:principal}, with $\ell=\ln y$, $L=\ln\ln y$, $\rho_z\asymp1/(AL)$, $\rho_y\asymp1/\ell$, $\theta\asymp AL/\ell$ and $m\asymp\ell$. Four changes.
+(1) \emph{Thinning.} The three terms of Proposition~\ref{prop:amincissement}, multiplied by $2m+1\asymp1/\rho_y$, give an exponentially small term, $A^2L^2\ell^{1-A}$ and $\ell^{3-A}/(A^2L^2)$; it is the choice $A\ge4$ that makes the last one $\le\ell^{-1}$ (for $A=3$ one recovers $L^{-2}$).
+(2) \emph{Window variance.} For $K_0<K\le K_1$, $X=K/\rho\le z/3$ and Proposition~\ref{prop:Sprime} gives an error $O((K/\rho)^{-1/2+\varepsilon})$, with $\E_K[(K/\rho)^{-1/2+\varepsilon}]\ll(\rho\theta)^{1/2-\varepsilon}=\rho_y^{1/2-\varepsilon}$.
+(3) \emph{Window $\to$ rank:} statement~(A) has error $O(\rho\,\epsilon_1')$.
+(4) \emph{Composition:} unchanged; $\gamma$ and the $-1$ cancel exactly. Table~\ref{tab:budget} gives the size of each term; the largest is $(AL)^{13/4}\ell^{-1/2}\ll_\varepsilon m^{-1/2+\varepsilon}$.
+\end{proof}
+\begin{table}[h]
+\centering\footnotesize
+\caption{Error balance for Theorem~\ref{thm:v3err} with $z=\ell^A$, $A\ge4$ ($\ell=\ln y$, $L=\ln\ln y$).}\label{tab:budget}
+\begin{tabular}{>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.2cm}}
+\toprule Term & Size & Origin\\\midrule
+(A) $E_3$, part $\theta^{1/2}\rho^{-11/4}$ & $(AL)^{13/4}\ell^{-1/2}$ & Lemma~\ref{lem:E3v3}(a)\\
+(A) $\theta^{2/3}\rho^{-8/3}$ (rebalanced threshold $j_1$) & $(AL)^{10/3}\ell^{-2/3}$ & Lemma~\ref{lem:E3v3}(b)(c)\\
+(A) $\theta\rho^{-1}\ln\ln y$ ($E_1,E_2$, $K_0$) & $A^2L^3\ell^{-1}$ & unchanged\\
+(A) $J_0^{-1/2+\varepsilon}$ & $\ell^{-1/2+\varepsilon}$ & (L2), (L3)\\
+Proposition~S$'$ & $\rho_y^{1/2-\varepsilon}\asymp\ell^{-1/2+\varepsilon}$ & Proposition~\ref{prop:Sprime}\\
+$\E\ln K$ and factor $\frac{1-\rho_y/2}{1-\theta}$ & $AL^2\ell^{-1}$ & composition\\
+$\ln(1+m)-\ln m$ & $\ell^{-1}$ & composition\\
+Le Cam & $\ell^{3-A}/(A^2L^2)$ & thinning\\
+Chebyshev, $\beta_0/\rho_y$ & $A^2L^2\ell^{1-A}$ & thinning\\
+ranks $K>K_1$; $\e^{-\theta K_*/2}/\rho_y$ & $\e^{-c\ell^{A-1}}$ & tail of the rank law\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[what caps the error at $m^{-1/2}$]\label{rem:plafond}
+The floor $\ell^{-1/2}$ comes from two places: part~(a) of Lemma~\ref{lem:E3} (the term $t^{1/2}\rho^{-7/4}$ comes from the fourth moment of $Y_j$ and has no leverage in $j_1$), and the exponents of (L2), (L3). Going lower requires a finer control of $E_3$ \emph{and} better exponents in (L2), (L3). The actual error is much smaller: measurements on the thinned wheel up to $m=500$ (about $10^{10}$ survivors per value of $m$) give $e(m)=R-F\simeq(0.79\ln m-1.0)/m$ on $40\le m\le500$. The ratio $e\,m/\ln m$, close to $0.46$--$0.49$ for $m\le10$ (Table~\ref{tab:mc}), is therefore not constant: it is $0.564$ at $m=100$ and $0.619$ at $m=500$. This next term is only measured.
+\end{remark}

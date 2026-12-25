@@ -1,0 +1,172 @@
+\section*{Status of the paper, in plain terms}
+\begin{statut}[What this paper establishes, and what it does not]
+\textbf{Result.} For the ideal wheel $\{5\le p\le y\}$ (independent uniform residues), as $y\to\infty$,
+\[R(m)=\Delta_y(2m+1)=\tfrac13\ln m+\tfrac13\ln(2\pi)+O\bigl(1/(\ln\ln y)^{2}\bigr),\]
+that is, conjecture (T) (Definition~\ref{def:T}), with a slow but explicit error; Section~\ref{sec:v3} then brings the error down to $O_\varepsilon(m^{-1/2+\varepsilon})$, and Section~\ref{sec:Tchi} sketches the extension to an arbitrary modulus. The proof is written out in full, link by link, in two stages: Theorem~\ref{thm:principal} (Section~\ref{sec:cadre}) proves it \emph{under three hypotheses} (L2), (L3), (MV) on the singular series with the primes $2$ and $3$ removed and on the count of survivors; Sections~\ref{sec:outils} to~\ref{sec:L3} prove (L2) and (L3) from published results of Kuperberg \cite{K1}; (MV) is a published statement of Montgomery--Vaughan.
+
+\textbf{What I do not claim.} (i) Nothing is established about the primes themselves: (T) is a statement about the ideal wheel. (ii) The chain is mine and \emph{nobody else has read it}: every step was redone by hand and most are tested numerically (Section~\ref{sec:num}), but ``proved on paper, not refereed'' is the exact statement. (iii) It relies on published statements whose proofs I have not all reread: Lemmas~2.8 to 2.11 and~2.14 and the ends of the proofs of~2.13, 2.16, 2.17 of \cite{K1} (read mostly on arXiv v3; three harmless slips of writing, Section~\ref{sec:outils}); the original of Montgomery--Vaughan (statement confirmed by two concordant sources, Bloom--Kuperberg and Montgomery--Soundararajan; the transfer to $B$ is proved in Section~\ref{sec:reste}); the negative association of Joag-Dev--Proschan (Section~\ref{sec:amincissement}; statements checked, paper not read in full). (iv) The \emph{weighted} version (weight $3^{\omega}$) of Kuperberg's bound is my reading of the proof of her Lemma~2.15 (Proposition~\ref{prop:K}, step~(d)); I checked it by rereading that lemma and the covering, but a confirmation by the author would still be useful. (v) I have found no source proving (T) for wheels, but my search was limited.
+
+\textbf{Checks made for this paper} (Section~\ref{sec:num}): an independent simulation of the ideal wheel ($5.5\cdot10^{7}$ to $1.5\cdot10^{8}$ survivors per value of $y$), computation of the alternating series of Proposition~S up to $X=10^{7}$, tests of the kernel and interpolation lemmas on more than $4\cdot10^5$ draws, of the merging lemma in exact arithmetic, of the wheel kernel for all class patterns, and of statement~(A) ($z=349$, $8.6\cdot10^{7}$ survivors).
+\end{statut}
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{The links of the proof and their status.}\label{tab:maillons}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{6.7cm}>{\raggedright\arraybackslash}p{5.9cm}}
+\toprule Link & Content & Status\\\midrule
+Sect.~\ref{sec:classes} & parity of $\sigma$ $\Leftrightarrow$ classes modulo $3$ & proved, elementary\\
+Sect.~\ref{sec:paires} & pair correlations (CRT), variance lemma (V) & proved, elementary\\
+Sect.~\ref{sec:rang} & rank variance $v_K$, Abel identity & proved, exact\\
+Sect.~\ref{sec:amincissement} & exchangeability, thinning formula with remainder & proved; cites Le Cam and negative association (Joag-Dev--Proschan, statements checked on the publisher's abstract)\\
+Sect.~\ref{sec:S} & Proposition~S: $R_{\rm f}(X)=\frac13\ln X+\frac{\gamma+\ln2\pi-1}3+O(X^{-1/4})$ & proved (contour, double residue, convexity); checked numerically to $10^{-6}$\\
+Sect.~\ref{sec:A} & statement (A): rank variance $\approx$ window variance & proved \emph{under (L2), (L3), (MV)}; exact identities reproved, estimates redone\\
+Sect.~\ref{sec:compo} & composition of the constants, proof of the theorem & proved under (A)\\
+Sect.~\ref{sec:outils} & exact dual expansion; Proposition~\ref{prop:K} (absolute three-fraction bound, weight $3^{\omega}$); ordered kernels; interpolation & proved from \cite{K1}; weight $3^\omega$ = my reading of the proof of Lemma~2.15 (reread); kernel lemmas tested\\
+Sect.~\ref{sec:L2} & (L2) $\Leftarrow$ Proposition~\ref{prop:K} & proved\\
+Sect.~\ref{sec:L3} & (L3) $\Leftarrow$ Proposition~\ref{prop:K} + exact merging & proved; depends on the weighted reading of \cite{K1}\\
+Sect.~\ref{sec:v3} & error $O_\varepsilon(m^{-1/2+\varepsilon})$: elementary Fejér sum, Proposition~S with exponent $\frac12$, rebalanced threshold $j_1$ & proved under (L2), (L3), (MV)\\
+Sect.~\ref{sec:Tchi} & (T$_\chi$) for an arbitrary modulus; comparison with \cite{LOS} & sketched; ($\star$) proved for prime $q$\\\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Setting, statement and main theorem}\label{sec:cadre}
+
+\subsection{The ideal wheel}
+For $y\ge5$ I put $\mathcal P_y=\{p\ \text{prime}:5\le p\le y\}$, $\Pi_y=\prod_{p\in\mathcal P_y}p$, $N_y=6\Pi_y$ and
+\[\rho_y=\prod_{p\in\mathcal P_y}\Bigl(1-\frac1p\Bigr).\]
+Let $B=\{n\in\ZZ:\gcd(n,6)=1\}$, numbered in increasing order by $b_{2t}=6t+1$, $b_{2t+1}=6t+5$ ($t\in\ZZ$). Let $\chi=(\cdot/3)$ be the Legendre symbol; then
+\begin{equation}\label{eq:chib}
+\chi(b_j)=(-1)^j\qquad(j\in\ZZ).
+\end{equation}
+The \emph{survivors} of level $y$ are the $b\in B$ not divisible by any $p\in\mathcal P_y$; they form a set $S_y$ of period $N_y$. I number them $\dots<w_{-1}<w_0<w_1<\dots$ and put $\sigma_i=\#\bigl(B\cap\,]w_i,w_{i+1}[\bigr)$. Throughout, $\E$ denotes the mean over the survivors of one period. Since $B$ has $N_y/3$ elements per period and $\varphi(N_y)=\frac13\rho_yN_y$, the density of survivors in $B$ is exactly $\rho_y$; hence
+\begin{equation}\label{eq:m}
+m:=\E[\sigma]=\frac1{\rho_y}-1,\qquad \Delta_y:=\E\bigl[(-1)^{\sigma}\bigr],\qquad R:=\Delta_y\,(2m+1).
+\end{equation}
+
+\textbf{Random residue model.} If $n$ is uniform in $\ZZ/N_y\ZZ$, the residues $n\bmod 6$ and $n\bmod p$ ($p\in\mathcal P_y$) are independent and uniform (Chinese remainder theorem). Any mean over a period of the wheel is therefore an expectation in the model where I draw independent uniform residues $r_p$ and $x\in B$ \emph{survives} if $x\not\equiv r_p\pmod p$ for all $p$. This model is invariant under translation by $6$; the law of the configuration seen from an element $x\in B$ depends only on $x\bmod 6\in\{1,5\}$, and the Palm measure (``a typical survivor'') is $\E^0=\frac12(\E^0_{1}+\E^0_{5})$, where $\E^0_c=\E[\,\cdot\mid x\in S]$ for $x\equiv c$. Both classes have the same density $\rho_y$. This is the random sieve model of Banks, Ford and Tao \cite{BFT}, stopped at level $y$ and restricted to the integers prime to~$6$.
+
+\subsection{Singular series}
+For a finite set $J\subset\ZZ$ I write $\nu_p(J)$ for the number of classes modulo $p$ occupied by $J$ and
+\[\Sing'(J)=\prod_{p\ge5}\Bigl(1-\frac{\nu_p(J)}p\Bigr)\Bigl(1-\frac1p\Bigr)^{-|J|},\qquad \Sing'_0(H)=\sum_{J\subseteq H}(-1)^{|H\bs J|}\Sing'(J).\]
+For the wheel, $\Pb(x+h\ \text{survives for all }h\in H)=\rho_y^{|H|}\,\Sing'_{y}(H)$ if $H\subset B-x$, where $\Sing'_y$ is the product truncated at $p\le y$; and $\Sing'_0(H)=\E\prod_{h\in H}(\ind_S(h)/\rho-1)$ (connected cumulant).
+
+\subsection{Statement}
+\begin{definition}[conjecture (T)]\label{def:T}
+As $y\to\infty$, $R(m)=\Delta_y(2m+1)=\tfrac13\ln m+\tfrac13\ln(2\pi)+o(1)$, with $\tfrac13\ln2\pi=0.61259\ldots$
+\end{definition}
+This is the translation to the ideal wheel of the prediction of Lemke Oliver--Soundararajan \cite{LOS} for the classes modulo $q=3$: $\Delta_{\rm LOS}=\frac1{2\ln x}\ln\frac{2\pi\ln x}3$ with $\ln x\approx3(m+1)$.
+
+\subsection{Hypotheses}
+The hypotheses concern the singular series of level $\infty$ and the count of survivors. For all $\varepsilon>0$ and all $c,c'\in\{1,5\}$:
+\begin{hypothese}[(L2) --- three points, with order and classes of the endpoints]\label{h:L2}
+\[M_3^{c,c'}(s):=\sum_{\substack{1\le n_1<n_2<n_3\le s,\ n_i\in B\\ n_1\equiv c,\ n_3\equiv c'\ (6)}}\Sing'_0(n_1,n_2,n_3)\ \ll_\varepsilon\ s^{3/2+\varepsilon}.\]
+\end{hypothese}
+\begin{hypothese}[(L3) --- four points, with order and classes of the endpoints]\label{h:L3}
+\[M_4^{c,c'}(s):=\sum_{\substack{1\le n_1<n_2<n_3<n_4\le s,\ n_i\in B\\ n_1\equiv c,\ n_4\equiv c'\ (6)}}\Sing'_0(n_1,n_2,n_3,n_4)\ \ll_\varepsilon\ s^{5/2+\varepsilon}.\]
+\end{hypothese}
+\begin{hypothese}[(MV) --- moments, Montgomery--Vaughan]\label{h:MV}
+For $k\in\{4,8\}$, every $z\ge5$ and every $\ell\ge1$, the number $N_\ell$ of survivors of level $z$ among $\ell$ consecutive elements of $B$ satisfies $\E\bigl[|N_\ell-\rho_z\ell|^k\bigr]\le C_k\bigl(\rho_z\ell+(\rho_z\ell)^{k/2}\bigr)$, with $C_k$ absolute.
+\end{hypothese}
+\begin{remark}[on an unordered version]
+An earlier version of this work also used (L1), Kuperberg's bound (arXiv:2301.06095, Theorem~1.2) for the \emph{unordered} three-point sum, writing $M_3=T-2U$. Here (L2) is stated directly for the sum with order and prescribed endpoint classes, and it is proved in Section~\ref{sec:L2}: the ordered kernel bounds every sum over class patterns, so (L1) is not needed.
+\end{remark}
+
+\begin{theorem}[main, under (L2), (L3), (MV)]\label{thm:principal}
+Under (L2), (L3) and (MV), for the ideal wheel $\mathcal P_y=\{5\le p\le y\}$, as $y\to\infty$,
+\[R(m)=\tfrac13\ln m+\tfrac13\ln(2\pi)+O\!\Bigl(\frac1{(\ln\ln y)^{2}}\Bigr).\]
+\end{theorem}
+The error is dominated by the Le Cam coupling step (Section~\ref{sec:amincissement}); the other terms are $O\bigl((\ln y)^{-1/4}(\ln\ln y)^{2}\bigr)$. The proof follows the plan: classes modulo $3$ (Section~\ref{sec:classes}) $\to$ exact thinning from a level $z=(\ln y)^3$ to the level $y$ (Section~\ref{sec:amincissement}) $\to$ exact window variance (Section~\ref{sec:S}) $\to$ passage from window to rank (Section~\ref{sec:A}, the only place where (L2), (L3), (MV) enter) $\to$ composition (Section~\ref{sec:compo}).
+
+%=====================================================================
+\section{Parity is a bias between classes modulo $3$}\label{sec:classes}
+\begin{proposition}\label{prop:classes}
+For every $i$: $(-1)^{\sigma_i}=-\chi(w_i)\chi(w_{i+1})$. Consequently
+\[\Delta_y=-\E\bigl[\chi(w_i)\chi(w_{i+1})\bigr]=\Pb(\text{different classes})-\Pb(\text{same class}),\]
+and $\sigma_i$ is odd if and only if $w_i\equiv w_{i+1}\pmod 3$.
+\end{proposition}
+\begin{proof}
+Let $w_i=b_j$. The elements of $B$ strictly between $w_i$ and $w_{i+1}$ are $b_{j+1},\dots,b_{j+\sigma_i}$ and $w_{i+1}=b_{j+\sigma_i+1}$. By \eqref{eq:chib}, $\chi(w_i)\chi(w_{i+1})=(-1)^{j}(-1)^{j+\sigma_i+1}=-(-1)^{\sigma_i}$. The values of $\chi$ on $B$ are $\pm1$, so $\chi(w_i)\chi(w_{i+1})=+1$ if and only if $w_i\equiv w_{i+1}\pmod3$, that is, if and only if $\sigma_i$ is odd. Taking the mean: $\Delta_y=\E[(-1)^\sigma]=1-2\Pb(\sigma\text{ odd})=-\E[\chi(w_i)\chi(w_{i+1})]$.
+\end{proof}
+\begin{remark}
+Proving (T) thus amounts to proving, \emph{for the family of wheels}, a theorem of Lemke Oliver--Soundararajan type: the correlation $\E[\chi(w_i)\chi(w_{i+1})]=-\Delta_y<0$ between the classes of two consecutive reduced residues, with its rate $\frac{\ln m}{6m}$.
+\end{remark}
+
+\begin{remark}[related later work]
+Lemke Oliver and Soundararajan \cite{LOS2} extended \cite{LOS} by studying the distribution of the biases
+themselves by means of sums of sawtooth random variables. Myung \cite{Myung} obtains, from Dirichlet $L$-functions,
+modular biases for singular series conditioned on two endpoints. In related work on triple singular series
+\cite{ZkikLL}, I obtain another bias modulo~$3$ coming from the same singular series: on a complete wheel, the
+remainder of the first moment has conditional means $0,K,-K$ according to the class of $h/2$ modulo~$3$, with the
+closed form $K_\infty=\frac{\pi}{2\sqrt3}\prod_{p\equiv2\,(3)}\bigl(1-\frac4{(p-1)^2}\bigr)=0.6260957\ldots$
+That bias concerns another object than (T) (a fixed-endpoint first moment, not the classes of two
+consecutive survivors); neither statement implies the other. Finally, Freiberg \cite{Fre} proves, under a uniform form of Hardy--Littlewood,
+a correction of order $1/H$ to the Poisson law of prime counts in short intervals, with the constant
+$\log H+\log2\pi+\gamma-1$, and observes that the random sieve model followed by thinning has it unconditionally;
+this is the same combination $\gamma+\ln2\pi-1$ as in Proposition~S, but for another statistic (counts in
+intervals, not classes of consecutive survivors).
+\end{remark}
+
+%=====================================================================
+\section{Pair correlations and the variance lemma}\label{sec:paires}
+Fix a level $z$ and write $\rho=\rho_z$.
+\begin{lemma}[pairs]\label{lem:paires}
+For $x,x+D\in B$, $D\ne0$ (hence $D$ even): $\Pb(x\text{ and }x+D\text{ survive})=\rho^2f(D)$ with
+\[f(D)=\prod_{\substack{p\in\mathcal P_z\\p\mid D}}\frac p{p-1}\prod_{\substack{p\in\mathcal P_z\\p\nmid D}}\Bigl(1-\frac1{(p-1)^2}\Bigr)=C\,F(D),\quad C=\prod_{p\in\mathcal P_z}\Bigl(1-\frac1{(p-1)^2}\Bigr),\quad F(D)=\prod_{p\mid D}\Bigl(1+\frac1{p-2}\Bigr).\]
+\end{lemma}
+\begin{proof}
+By the Chinese remainder theorem the events ``$p$ kills neither $x$ nor $x+D$'' are independent in $p$; if $p\mid D$ both elements lie in the same class modulo $p$ and the probability is $1-\frac1p$, otherwise $1-\frac2p$. Dividing by $\rho^2=\prod(1-\frac1p)^2$: $\frac{1-1/p}{(1-1/p)^2}=\frac p{p-1}$ and $\frac{1-2/p}{(1-1/p)^2}=1-\frac1{(p-1)^2}$. Finally $\frac p{p-1}\big/\bigl(1-\frac1{(p-1)^2}\bigr)=1+\frac1{p-2}$.
+\end{proof}
+I write $F=1*h$ where $h(e)=\mu^2(e)\prod_{p\mid e}\frac1{p-2}$ ($e$ prime to $6$, a product of primes of $\mathcal P_z$), and I use the local identity
+\begin{equation}\label{eq:locale}
+\begin{gathered}
+\Bigl(1-\frac1{(p-1)^2}\Bigr)\Bigl(1+\frac1{p(p-2)}\Bigr)=1,\qquad\text{hence}\qquad C\sum_{e}\frac{h(e)}e=1,\\
+\rho\,C\prod_{p\in\mathcal Q}\Bigl(1+\frac1{p-2}\Bigr)=\prod_{p\in\mathcal P_z\bs\mathcal Q}\Bigl(1-\frac1p\Bigr)\Bigl(1-\frac1{(p-1)^2}\Bigr),
+\end{gathered}
+\end{equation}
+for every $\mathcal Q\subseteq\mathcal P_z$ (the two factors of the last equality are equal to $1$ on $\mathcal Q$ because $(1-\frac1p)(1+\frac1{p-2})=\frac{(p-1)^2}{p(p-2)}$).
+
+\begin{lemma}[variance, explicit constant]\label{lem:V}
+For $\ell\le z/3$ consecutive elements of $B$, the number $N_\ell$ of survivors of level $z$ satisfies $\Var N_\ell\le2\rho\ell$.
+\end{lemma}
+\begin{proof}
+(1) By Lemma~\ref{lem:paires}, $\Var N_\ell=\rho\ell(1-\rho)+\rho^2\sum_{a\ne b}\bigl(f(b-a)-1\bigr)$, the sum running over ordered pairs of distinct elements of the window.
+
+(2) For $e$ prime to $6$, the number of ordered pairs $a\ne b$ of the window with $e\mid b-a$ is $\le\ell^2/e+\ell$: the window is a union of two progressions of difference $6$, and each class modulo $e$ contains at most $\ell/e+2$ of its elements, whence $\sum_rn_r^2\le(\ell/e+2)\ell$, and I remove the diagonal ($\ell$ pairs). This number is \emph{zero} if $e\ge3\ell$, since two elements of the window are at distance $<3\ell$.
+
+(3) With $f=CF=C\sum_{e\mid D}h(e)$:
+\[\sum_{a\ne b}f(b-a)\le C\ell(\ell-1)+C\ell^2\sum_{e>1}\frac{h(e)}e+C\ell H',\qquad H'=\sum_{1<e<3\ell}h(e).\]
+By \eqref{eq:locale}, $C\sum_{e>1}h(e)/e=1-C$; hence $\sum_{a\ne b}(f-1)\le\ell(1-C)+C\ell H'$ and
+\[\Var N_\ell\le\rho\ell\bigl(1-\rho+\rho(1-C)+\rho CH'\bigr)\le\rho\ell(1+\rho CH),\qquad H=1+H'\le\prod_{p\in\mathcal P_z,\,p<3\ell}\Bigl(1+\frac1{p-2}\Bigr).\]
+(4) By \eqref{eq:locale} with $\mathcal Q=\{p<3\ell\}\subseteq\mathcal P_z$ (since $3\ell\le z$), $\rho CH\le\prod_{3\ell<p\le z}(1-\frac1p)(1-\frac1{(p-1)^2})\le1$. Hence $\Var N_\ell\le2\rho\ell$.
+\end{proof}
+
+%=====================================================================
+\section{Rank, signs and rank variance}\label{sec:rang}
+Fix $z$ and the wheel of level $z$. Under the Palm measure, I number $0=s_0<s_1<s_2<\dots$ the survivors of level $z$ starting from the origin (a typical survivor), and put $\varepsilon_i=\chi(s_i)\in\{\pm1\}$,
+\[C_k=\E^0[\varepsilon_0\varepsilon_k],\qquad v_K=1+2\sum_{k=1}^{K-1}\Bigl(1-\frac kK\Bigr)C_k\quad(K\ge1).\]
+By stationarity of the signs in the rank index (cyclic mean over a period), $v_K=\E^0\bigl[(\varepsilon_1+\dots+\varepsilon_K)^2\bigr]/K$; in particular
+\begin{equation}\label{eq:vK-borne}
+0\le v_K\le K,\qquad |v_K-1|\le K-1 .
+\end{equation}
+By \eqref{eq:chib}, $\varepsilon_0\varepsilon_k=(-1)^{J}$ where $J$ is the distance \emph{within $B$} between $s_0$ and $s_k$.
+
+\begin{lemma}[Abel identity]\label{lem:abel}
+Let $\theta\in\,]0,1[$ and $P(K)=K\theta^2(1-\theta)^{K-1}$ ($K\ge1$), a probability law on $\NN^*$. For every real $\Upsilon\ge0$, writing $\Upsilon=n+u$ ($n\in\NN$, $0\le u<1$),
+\[\E_K\bigl[(1-\Upsilon/K)^+\bigr]=(1-\theta)^n(1-u\theta)=(1-\theta)^{\Upsilon}(1+r),\qquad 0\le r\le\theta^2 .\]
+In particular, with $A(\theta)=\sum_{k\ge1}C_k(1-\theta)^k$,
+\begin{equation}\label{eq:abel}
+\E_K[v_K]=1+2A(\theta),\qquad\text{and}\qquad -\sum_{K\ge1}\theta(1-\theta)^{K-1}C_K=\frac{\theta}{2(1-\theta)}\bigl(1-\E_K[v_K]\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+With $K=n+i$, $i\ge1$: $\sum_{K>\Upsilon}P(K)(1-\Upsilon/K)=\theta^2\sum_{i\ge1}(i-u)(1-\theta)^{n+i-1}=\theta^2(1-\theta)^n\bigl(\theta^{-2}-u\theta^{-1}\bigr)=(1-\theta)^n(1-u\theta)$. The logarithm of the ratio to $(1-\theta)^{n+u}$ is $\ln(1-u\theta)-u\ln(1-\theta)=\tfrac{u-u^2}2\theta^2+O(\theta^3)$; more precisely the function $u\mapsto(1-u\theta)(1-\theta)^{-u}$ is $\ge1$ (convexity of $u\mapsto-u\ln(1-\theta)$ against the chord) and $\le1+\theta^2$. Next, $\E_K[v_K]=1+2\sum_kC_k\E_K[(1-k/K)^+]=1+2\sum_kC_k(1-\theta)^k$ (absolute convergence since $|C_k|\le1$). Finally $\sum_K\theta(1-\theta)^{K-1}C_K=\frac\theta{1-\theta}A(\theta)=\frac\theta{2(1-\theta)}(\E_K[v_K]-1)$.
+\end{proof}
+
+\begin{proposition}[sum rule]\label{prop:somme}
+With $\E^0$ the mean over a period of the wheel of level $z$: $\sum_{i\ \text{period}}\varepsilon_i=0$; hence the cyclic variance vanishes and $1+2\sum_{k<M}(1-k/M)C_k=0$ ($M$ = number of survivors per period). The Cesàro sum $\sum_{k}(1-k/n)C_k$ tends to $-\tfrac12$ as $n\to\infty$.
+\end{proposition}
+\begin{proof}
+The symmetry $x\mapsto N_z-x$ preserves $S_z$ and exchanges the classes modulo $3$ (since $3\mid N_z$), so a period contains as many survivors of each class: $\sum\varepsilon_i=0$. The sequence $(C_k)$ is $M$-periodic with mean zero ($\frac1M\sum_{k=0}^{M-1}C_k=\E[\varepsilon_0\sum_k\varepsilon_k]/M=0$), which gives the Cesàro limit $-\frac12$ through the exact value at $n=M$.
+\end{proof}
+This rule is used only to situate the problem: it says that the spectrum of the sign sequence vanishes at $0$ \emph{at the scale of the period}, whereas (T) concerns the intermediate scales $1\ll K\ll M$, where $1-v_K$ grows like $\ln K$.

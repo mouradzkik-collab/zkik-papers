@@ -1,0 +1,431 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\tolerance=1500 \emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Sing}{\mathfrak{S}}
+\DeclareMathOperator{\Et}{\mathbf{E}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\HS}{\mathrm{HS}}
+
+\begin{document}
+
+\title[Bernoulli traces on wheels]{Bernoulli traces on wheels}
+
+\author{Mourad Zkik}
+\address{Brussels, Belgium}
+\email{mourad.zkik@gmail.com}
+
+\date{25 December 2026}
+
+\subjclass[2020]{11N69, 11L03, 47B10}
+\keywords{Reduced residues, Ramanujan sums, Bernoulli polynomials, trace, Fredholm determinant,
+short intervals}
+
+\begin{abstract}
+For an integer $M\ge2$ let $T_M$ be the matrix indexed by the reduced residues modulo $M$ with entries
+$\varphi(M)^{-1}b_0((u-v)/M)$, where $b_0$ is the centred sawtooth, and let $A_M=T_M^{\top}T_M$. We
+prove the exact formula
+\[
+\Tr A_M=\frac1{12}-\frac1{4\varphi(M)}+\frac{2^{\omega(M)}}{6M\varphi(M)}
+\]
+for every $M$. In the order of the residues, $T_M$ is the grid matrix of the sawtooth plus an
+antisymmetric perturbation of rank two whose Hilbert--Schmidt norm is known exactly; this gives the mean
+square discrepancy of the reduced residues in closed form, and $\det T_M$ in terms of an alternating sum
+of the reduced residues. As $M\to\infty$ along any sequence, the singular values of $T_M$ converge to $1/(2\pi k)$, each
+twice, the moments $\Tr A_M^m$ to $|B_{2m}|/(2m)!$, and $\det(I-zA_M)$ to $(\sin(\sqrt z/2)/(\sqrt
+z/2))^2$, with explicit errors. Finally, the trace is tied by an exact identity to the variance of the
+number of reduced residues in a short interval; for primorial moduli this brings in the
+Montgomery--Soundararajan constant $1-\gamma-\log2\pi$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and results}
+
+Throughout, $M\ge2$ is an integer, $U_M$ is the set of reduced residues $1\le u<M$, $N=\varphi(M)$,
+$\omega(M)$ is the number of prime factors of $M$, and $e(x)=e^{2\pi ix}$. Put
+\[
+b(x)=\{x\}-\tfrac12,\qquad b_0(x)=\begin{cases}b(x),&x\notin\mathbb Z,\\0,&x\in\mathbb Z,\end{cases}
+\qquad B_2(x)=x^2-x+\tfrac16 .
+\]
+The function $b_0$ is odd, and $b_0(x)^2=B_2(\{x\})+\frac1{12}-\frac14\ind_{x\in\mathbb Z}$. Define
+\[
+T_M=\Bigl(\frac1N\,b_0\Bigl(\frac{u-v}M\Bigr)\Bigr)_{u,v\in U_M},\qquad A_M=T_M^{\top}T_M=-T_M^2 .
+\]
+The matrix $T_M$ is real and antisymmetric, $A_M$ is positive semi-definite, and
+$\Tr A_M=N^{-2}\sum_{u,v}b_0((u-v)/M)^2$ is the mean square of the sawtooth over all ordered pairs of
+reduced residues.
+
+\begin{theorem}[exact trace]\label{thm:trace}
+For every integer $M\ge2$,
+\[
+\Tr A_M=\frac1{12}-\frac1{4\varphi(M)}+\frac{2^{\omega(M)}}{6M\varphi(M)} .
+\]
+\end{theorem}
+
+The three terms have distinct origins: $1/12=\int_0^1b^2$ is the continuous energy, $-1/(4N)$ is the
+diagonal, where $b_0$ vanishes while $b^2$ would give $1/4$, and the last term is the Parseval mass of
+the unit measure, computed by an Euler product over Ramanujan sums. On the full grid $\mathbb Z/M\mathbb Z$
+the same computation gives $\frac1{12}-\frac1{4M}+\frac1{6M^2}$ (Remark \ref{rem:grid}).
+
+\begin{corollary}[primorial wheels]\label{cor:prim}
+Let $P_n=p_1\cdots p_n$, $N_n=\varphi(P_n)$, $E_n=\Tr A_{P_n}$ and $r_n=2^n/P_n$. Then
+\[
+E_{n+1}-E_n=\frac{p-2}{(p-1)N_n}\Bigl(\frac14-\frac{r_n(p+1)}{6p}\Bigr)>0\qquad(p=p_{n+1},\ n\ge1),
+\]
+so that $E_n$ increases strictly to $1/12$, and the deficit $d_n=\frac1{12}-E_n$ satisfies
+$N_nd_n=\frac14-\frac{r_n}6\to\frac14$.
+\end{corollary}
+
+\begin{proof}
+By Theorem \ref{thm:trace}, $E_n=\frac1{12}-\frac1{N_n}\bigl(\frac14-\frac{r_n}6\bigr)$. Insert
+$N_{n+1}=(p-1)N_n$ and $r_{n+1}=2r_n/p$ and subtract. For $n\ge1$ we have $r_n\le1$ and $p\ge3$, so
+the bracket is at least $\frac14-\frac4{18}=\frac1{36}$.
+\end{proof}
+
+Order the reduced residues as $a_1<\dots<a_N$, put $x_i=(i-\frac12)/N$ and $d_i=a_i/M-x_i$, and let
+$\mathbf e=(1,\dots,1)$. Let $G_N=(N^{-1}b_0((i-j)/N))_{1\le i,j\le N}$ be the grid matrix: it is circulant,
+with eigenvalues $-i\cot(\pi k/N)/(2N)$, $0\le k<N$ (read as $0$ for $k=0$).
+
+\begin{theorem}[grid decomposition]\label{thm:grid}
+In the order $a_1<\dots<a_N$,
+\[
+T_M=G_N+R_M,\qquad R_M=\frac1N\bigl(d\,\mathbf e^{\top}-\mathbf e\,d^{\top}\bigr).
+\]
+Moreover $\sum_id_i=0$ and
+\[
+\frac1N\sum_{i=1}^N\Bigl(\frac{a_i}M-\frac{i-\frac12}N\Bigr)^2=\frac1{12N}\Bigl(\frac{2^{\omega(M)}}M-\frac1N\Bigr),
+\qquad \|R_M\|_\HS^2=\frac{2^{\omega(M)}}{6M\varphi(M)}-\frac1{6\varphi(M)^2}.
+\]
+\end{theorem}
+
+The first identity is the mean square distance between the normalised reduced residues and the
+midpoint grid. Put $\eta_M=(2^{\omega(M)}/6M\varphi(M))^{1/2}$, so that $\|R_M\|_\HS\le\eta_M$. Since
+$2^{\omega(M)}=M^{o(1)}$, $\eta_M\to0$ as $M\to\infty$ along every sequence. Let $T$ be the operator on
+$L^2(\T)$, $\T=\mathbb R/\mathbb Z$, given by $Tf(x)=\int_0^1b(x-y)f(y)\,dy$. Integration by parts gives
+$\widehat b(k)=i/(2\pi k)$ for $k\ne0$ and $\widehat b(0)=0$, so $T$ is normal, with eigenvalues
+$i/(2\pi k)$ on $e(kx)$ and $0$ on the constants; $A=T^*T$ has eigenvalues $1/(4\pi^2k^2)$, each twice.
+
+\begin{theorem}[spectral limit]\label{thm:spec}
+Let $s_1\ge s_2\ge\cdots$ denote the singular values of $T_M$, completed by zeros, and $N=\varphi(M)$.
+There is an absolute constant $C$ such that:
+\begin{enumerate}
+\item for $1\le k<N/2$, both $|s_{2k-1}-\frac1{2\pi k}|$ and $|s_{2k}-\frac1{2\pi k}|$ are at most
+$\eta_M+\frac{2k}{\pi N^2}$;
+\item for every $m\ge2$,
+\[
+\Bigl|\Tr A_M^m-\frac{|B_{2m}|}{(2m)!}\Bigr|\le4^m\eta_M^2+\frac{Cm}{N^2};
+\]
+\item for every complex $z$,
+\[
+\Bigl|\det(I-zA_M)-\Bigl(\frac{\sin(\sqrt z/2)}{\sqrt z/2}\Bigr)^2\Bigr|\le C|z|e^{|z|/6}\Bigl(\eta_M+\frac1N\Bigr);
+\]
+\item for every Lipschitz function $f$ on $[0,\infty)$ with constant $L$ and $f(0)=0$,
+$\bigl|\Tr f(A_M)-2\sum_{k\ge1}f(1/(4\pi^2k^2))\bigr|\le CL(\eta_M+1/N)$.
+\end{enumerate}
+\end{theorem}
+
+For $m=1$ the exact value is Theorem \ref{thm:trace}. The first moments are
+$\frac1{12},\frac1{720},\frac1{30240},\frac1{1209600},\frac1{47900160}$. In (2), the grid alone gives
+$\Tr A_{G_N}^2=(N^4-20N^2+45N-26)/(720N^4)$, so its correction is $-1/(36N^2)+O(N^{-3})$; numerically the
+error for $A_M$ is about $0.78$ times this grid correction (Table \ref{tab:spec}). We have no exact formula for
+this correction on squarefree moduli.
+
+The trace is also tied to arithmetic in short intervals. Let
+\[
+F_M(t)=\frac1N\sum_{u\in U_M}b\Bigl(t-\frac uM\Bigr),\qquad C_M(z)=\int_0^1F_M(t)F_M(t+z)\,dt,
+\]
+and for an integer $s\ge1$ let $D_s(a)$ be the number of reduced residues modulo $M$ in $(a,a+s]$.
+
+\begin{theorem}[trace and short intervals]\label{thm:var}
+Let $a$ be uniform modulo $M$ and $d=M/\varphi(M)$. Then $C_M(0)=2^{\omega(M)}/(12M\varphi(M))$, so that
+$\Tr A_M=\frac1{12}-\frac1{4\varphi(M)}+2C_M(0)$, and
+\[
+d^2\Var D_s=M^2\bigl(2C_M(0)-2C_M(s/M)\bigr)=\frac{M^2}{\pi^2}\sum_{k\ge1}
+\Bigl(\frac{c_M(k)}{\varphi(M)}\Bigr)^2\frac{1-\cos(2\pi ks/M)}{k^2},
+\]
+where $c_M$ is the Ramanujan sum. Consequently, for $M=\prod_{p\le y}p$ with $y\ge s^4$ and
+$B=1-\gamma-\log2\pi$,
+\[
+\frac{M^2}{s}\Bigl(\Tr A_M-\frac1{12}+\frac1{4\varphi(M)}-2C_M\Bigl(\frac sM\Bigr)\Bigr)
+=d-\log s+B+O_\varepsilon(s^{-1/2+\varepsilon}).
+\]
+\end{theorem}
+
+The constant $B$ is the one of Montgomery and Soundararajan \cite{MS}.
+
+\emph{A pair law.} Let $M=2T$ with $T$ odd and squarefree. For two independent uniform units
+$u,v$ modulo $2T$, the half-difference $n=(u-v)/2$ modulo $T$ has the law $\mu$ with, at each $p\mid T$, mass $1/(p-1)$ at
+$0$ and $(p-2)/(p-1)^2$ at each unit; this is the law induced by the weight $\Sing(\{0,2n\})$ on even
+gaps \cite{ZkikLL}. Since $(u-v)/(2T)=n/T$, Theorem \ref{thm:trace} reads
+\[
+\Et_\mu\bigl[b_0(n/T)^2\bigr]=\frac1{12}-\frac1{4\varphi(T)}+\frac{2^{\omega(T)}}{6T\varphi(T)} .
+\]
+
+Sections 2 to 5 prove the theorems; Section~\ref{sec:num} gives the numerical checks.
+
+\section{Ramanujan sums and the unit measure}
+
+Let $\nu_M=N^{-1}\sum_{u\in U_M}\delta_{u/M}$ on $\T$, with Fourier coefficients
+$\widehat\nu_M(k)=N^{-1}\sum_{u}e(-ku/M)=c_M(k)/N$, a real even function of $k$.
+
+\begin{lemma}\label{lem:fourier}
+Write $M=DP$ with $P=\rad M$. Then
+\[
+\widehat\nu_M(k)=\ind_{D\mid k}\prod_{p\mid P,\ p\nmid k/D}\frac{-1}{p-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+By Hölder's formula $c_M(k)=\mu(M/g)\varphi(M)/\varphi(M/g)$ with $g=(M,k)$. The factor $\mu(M/g)$ is
+nonzero exactly when $M/g$ is squarefree, that is when $p^{a-1}\mid k$ for every $p^a\Vert M$, i.e.
+$D\mid k$. Then the primes of $M/g$ are those $p\mid P$ with $p^a\nmid k$, i.e. $p\nmid k/D$, and
+$\mu(M/g)/\varphi(M/g)=\prod(-1/(p-1))$ over them.
+\end{proof}
+
+\begin{lemma}\label{lem:parseval}
+$\displaystyle\sum_{k\ge1}\frac{\widehat\nu_M(k)^2}{k^2}=\zeta(2)\,\frac{2^{\omega(M)}}{M\varphi(M)}$.
+\end{lemma}
+
+\begin{proof}
+First let $M=P$ be squarefree. The summand depends on $k$ only through the set of $p\mid P$ dividing
+$k$, so the series factors as $\zeta(2)\prod_{p\mid P}\bigl[p^{-2}+(1-p^{-2})(p-1)^{-2}\bigr]$. Each
+bracket equals $\frac{(p-1)+(p+1)}{p^2(p-1)}=\frac2{p(p-1)}$, and the product is $2^{\omega(P)}/(P\varphi(P))$.
+For general $M=DP$, Lemma \ref{lem:fourier} gives $\widehat\nu_M(Dk')=\widehat\nu_P(k')$ and zero
+elsewhere, so the series is $D^{-2}$ times the squarefree one. Finally $D^2P\varphi(P)=M\varphi(M)$,
+since $\varphi(M)=D\varphi(P)$, and $\omega(M)=\omega(P)$.
+\end{proof}
+
+\section{The exact trace}
+
+\begin{proof}[Proof of Theorem \ref{thm:trace}]
+By $b_0^2=B_2(\{\cdot\})+\frac1{12}-\frac14\ind_{\mathbb Z}$, and since $u-v\equiv0\pmod M$ only on the
+diagonal,
+\[
+\Tr A_M=\frac1{12}-\frac1{4N}+\frac1{N^2}\sum_{u,v\in U_M}B_2\Bigl(\Bigl\{\frac{u-v}M\Bigr\}\Bigr).
+\]
+The Fourier series $B_2(\{x\})=\pi^{-2}\sum_{k\ge1}k^{-2}\cos(2\pi kx)$ converges absolutely, and
+$\sum_{u,v}e(k(u-v)/M)=N^2\widehat\nu_M(k)^2$. Hence the last term is
+$\pi^{-2}\sum_{k\ge1}\widehat\nu_M(k)^2/k^2$, which equals $2^{\omega(M)}/(6M\varphi(M))$ by Lemma
+\ref{lem:parseval}.
+\end{proof}
+
+\begin{remark}[the grid]\label{rem:grid}
+For the matrix $(M^{-1}b_0((i-j)/M))_{i,j\in\mathbb Z/M\mathbb Z}$ on all residues, the same proof with
+$\widehat\nu(k)=\ind_{M\mid k}$ gives the trace $\frac1{12}-\frac1{4M}+\frac1{6M^2}$. The wheel replaces
+the grid term $1/(6M^2)$ by $2^{\omega(M)}/(6M\varphi(M))$, which is larger by the factor
+$2^{\omega(M)}M/\varphi(M)$.
+\end{remark}
+
+\section{The grid decomposition and the spectral limit}
+
+\begin{proof}[Proof of Theorem \ref{thm:grid}]
+For $i>j$ both $(a_i-a_j)/M$ and $(i-j)/N$ lie in $(0,1)$, where $b_0(y)=y-\frac12$; for $i<j$ both
+lie in $(-1,0)$, where $b_0(y)=y+\frac12$. In either case
+$N(T_M)_{ij}-N(G_N)_{ij}=(a_i-a_j)/M-(i-j)/N=d_i-d_j$, and both diagonals vanish. The reflection
+$a_{N+1-i}=M-a_i$ gives $d_{N+1-i}=-d_i$, so $\sum d_i=0$.
+
+The rows of $G_N$ sum to $N^{-1}\sum_{s=1}^{N-1}(s/N-\frac12)=0$, so $G_N\mathbf e=0$, and
+$G_N^{\top}=-G_N$. Hence
+$\langle G_N,R_M\rangle_\HS=N^{-1}(d^{\top}G_N\mathbf e-\mathbf e^{\top}G_Nd)=0$, and
+$\|R_M\|_\HS^2=N^{-2}\sum_{i,j}(d_i-d_j)^2=2N^{-1}\sum d_i^2$. Remark \ref{rem:grid} with $M$ replaced by
+$N$ gives $\|G_N\|_\HS^2=\frac1{12}-\frac1{4N}+\frac1{6N^2}$. Comparing
+$\Tr A_M=\|G_N\|_\HS^2+\|R_M\|_\HS^2$ with Theorem \ref{thm:trace} gives both formulas. The eigenvalues
+of $G_N$ follow from $\sum_{s=1}^{N-1}s\,e(sk/N)=N/(e(k/N)-1)$ for $k\not\equiv0$.
+\end{proof}
+
+\begin{proposition}[determinant]\label{prop:det}
+Let $M\ge3$ and $\alpha_M=\bigl|N^{-1}\sum_{j=1}^N(-1)^jd_j\bigr|=|2\sum_j(-1)^ja_j-M|/(2MN)$. Then
+\[
+\det T_M=\alpha_M^2\,(2N)^{-(N-2)}.
+\]
+In particular $T_M$ is invertible whenever $4\nmid M$: if $M$ is odd, $2\sum_j(-1)^ja_j-M$ is odd; if
+$M\equiv2\pmod4$, all $a_j$ are odd, the gaps are even, and $2\sum_j(-1)^ja_j\equiv0\not\equiv M\pmod4$.
+\end{proposition}
+
+\begin{proof}
+Let $\phi_k(j)=N^{-1/2}e(jk/N)$ and $c_k=\langle d,\phi_k\rangle$, so $c_0=0$ and
+$|c_{N/2}|^2/N=\alpha_M^2$. In this unitary basis $G_N=\mathrm{diag}(\lambda_k)$ with
+$\lambda_k=-i\cot(\pi k/N)/(2N)$, and $R_M$ has nonzero entries only in row and column $0$:
+$(R_M)_{k0}=c_k/\sqrt N$, $(R_M)_{0k}=-\overline{c_k}/\sqrt N$. The matrix is an arrowhead with zero corner,
+so $\det T_M=\sum_{k\ne0}(|c_k|^2/N)\prod_{l\ne0,k}\lambda_l$. Since $\lambda_{N/2}=0$, only $k=N/2$
+survives. Pairing $l$ with $N-l$ gives $\lambda_l\lambda_{N-l}=\cot^2(\pi l/N)/(4N^2)$, and
+$\prod_{1\le l<N/2}\cot(\pi l/N)=1$ by pairing $l$ with $N/2-l$. Finally
+$\sum_j(-1)^jx_j=\frac12$ for even $N$, which gives the second expression of $\alpha_M$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:spec}]
+Write $G=G_N$, $R=R_M$ and $g_k=\cot(\pi k/N)/(2N)$. The singular values of $G$ are $g_k$ for
+$1\le k<N/2$, each twice, followed by two zeros ($k=0$ and $k=N/2$; $N$ is even for $M\ge3$). The
+function $x\mapsto(1/x-\cot x)/x$ increases from $1/3$ to $4/\pi^2$ on $(0,\pi/2]$, so
+\[
+0\le\frac1{2\pi k}-g_k\le\frac{2k}{\pi N^2}\qquad(1\le k<N/2).
+\]
+
+(1) Weyl's inequality gives $|s_j(T_M)-s_j(G)|\le\|R\|\le\|R\|_\HS\le\eta_M$.
+
+(2) Since $A_M=-T_M^2$ and $A_G:=G^{\top}G=-G^2$, we have
+$\Tr A_M^m-\Tr A_G^m=(-1)^m(\Tr(G+R)^{2m}-\Tr G^{2m})$. Expand into words in $G$ and $R$. A word with
+exactly one $R$ has trace $\Tr(G^{2m-1}R)$ by cyclicity, and this vanishes because
+$\mathbf e^{\top}G^{2m-1}=0$ and $G^{2m-1}\mathbf e=0$. A word with $j\ge2$ letters $R$ has trace at most
+$\|R\|_\HS^2\|R\|^{j-2}\|G\|^{2m-j}\le\eta_M^2$, since $\|G\|=g_1\le1/(2\pi)$ and $\|R\|\le\eta_M\le1$. There
+are fewer than $4^m$ words. For the grid,
+$\frac{|B_{2m}|}{(2m)!}-\Tr A_G^m=2\sum_{k<N/2}\bigl((2\pi k)^{-2m}-g_k^{2m}\bigr)+2\sum_{k\ge N/2}(2\pi k)^{-2m}$.
+The first sum is at most $\sum_k2m(2\pi k)^{1-2m}\cdot2k/(\pi N^2)\ll m/N^2$, since $m\ge2$, and the
+second is $O(N^{-3})$.
+
+(3) Both $A_M$ and $A_G$ are $N\times N$, and
+$\|A_M-A_G\|_1=\|GR+RG+R^2\|_1\le2\|G\|_\HS\|R\|_\HS+\|R\|_\HS^2\le2\eta_M$. For trace-class $X,Y$ one has
+$|\det(I+X)-\det(I+Y)|\le\|X-Y\|_1e^{1+\|X\|_1+\|Y\|_1}$ \cite[Thm.~3.4]{Simon}, with
+$\|zA_M\|_1,\|zA_G\|_1\le|z|/12$. Next $\det(I-zA_G)=\prod_{k<N/2}(1-zg_k^2)^2$ and
+$\det(I-zA)=\prod_{k\ge1}(1-z/(4\pi^2k^2))^2=(\sin(\sqrt z/2)/(\sqrt z/2))^2$. With
+$|\prod(1+\alpha_k)-\prod(1+\beta_k)|\le\sum|\alpha_k-\beta_k|\,e^{\sum|\alpha_k|+\sum|\beta_k|}$ and
+\[
+\sum_{k<N/2}\Bigl(\frac1{4\pi^2k^2}-g_k^2\Bigr)+\sum_{k\ge N/2}\frac1{4\pi^2k^2}\le\frac C N,
+\]
+the difference of the two products is $O(|z|e^{|z|/12}/N)$; squaring costs a factor $2e^{|z|/24}$.
+
+(4) For Hermitian matrices, the Lidskii--Mirsky inequality
+$\sum_j|\lambda_j^\downarrow(X)-\lambda_j^\downarrow(Y)|\le\|X-Y\|_1$ gives
+$|\Tr f(A_M)-\Tr f(A_G)|\le2L\eta_M$, and
+$|\Tr f(A_G)-2\sum_kf((2\pi k)^{-2})|\le2L\bigl(\sum_{k<N/2}((2\pi k)^{-2}-g_k^2)+\sum_{k\ge N/2}(2\pi k)^{-2}\bigr)\le CL/N$;
+the condition $f(0)=0$ disposes of the zero eigenvalues.
+\end{proof}
+
+\begin{remark}
+Taking $f(t)=\sqrt{1+gt}-1$ with $g\ge0$ in Theorem \ref{thm:spec}(4) gives
+$\Tr(\sqrt{I+gA_M}-I)\to2\sum_{k\ge1}(\sqrt{1+g/(4\pi^2k^2)}-1)$, an absolutely convergent series. For
+$|g|<4\pi^2$ it equals $\sum_{m\ge1}\binom{1/2}m g^m|B_{2m}|/(2m)!=\frac g{24}-\frac{g^2}{5760}+\cdots$. No
+zeta regularisation is involved.
+\end{remark}
+
+\section{Short intervals}
+
+\begin{proof}[Proof of Theorem \ref{thm:var}]
+The Fourier coefficients of $F_M=b*\nu_M$ are $\widehat b(k)\widehat\nu_M(k)=i\widehat\nu_M(k)/(2\pi k)$
+for $k\ne0$, so by Parseval
+\[
+C_M(z)=\sum_{k\ne0}\frac{\widehat\nu_M(k)^2}{4\pi^2k^2}e(kz),\qquad C_M(0)=\frac1{2\pi^2}\sum_{k\ge1}\frac{\widehat\nu_M(k)^2}{k^2}
+=\frac{2^{\omega(M)}}{12M\varphi(M)}
+\]
+by Lemma \ref{lem:parseval}; comparison with Theorem \ref{thm:trace} gives the first identity.
+
+For every real $y$, $\lfloor y\rfloor=y-\frac12-b(y)$. Hence the number of $x\in(a,a+s]$ with
+$x\equiv u\pmod M$ is $s/M-b((a+s-u)/M)+b((a-u)/M)$, and summing over $u\in U_M$,
+\[
+D_s(a)=\frac sd+N\bigl(F_M(a/M)-F_M((a+s)/M)\bigr).
+\]
+The function $g(t)=F_M(t)-F_M(t+s/M)$ has slope $0$ and all its jumps on the grid $M^{-1}\mathbb Z$, so it is
+constant on each $[j/M,(j+1)/M)$. Therefore the uniform average over integers $a$ of any function of
+$g(a/M)$ equals its integral over $\T$. Since $\int g=0$ and $\int g^2=2C_M(0)-2C_M(s/M)$ (the function
+$C_M$ is even), $\Var D_s=N^2(2C_M(0)-2C_M(s/M))$; multiply by $d^2=M^2/N^2$. The series form follows
+from the Fourier expansion of $C_M$.
+
+For the asymptotic, let $M=\prod_{p\le y}p$ and $\Sing$ the singular series. For distinct
+$1\le i,j\le s$ the probability that $a+i,a+j$ are both reduced residues is
+$\rho^2\prod_{p\le y}(1-\nu_p/p)(1-1/p)^{-2}$, $\rho=1/d$, and for $y\ge s^4$ the omitted factors have
+product $1+O(1/y)$. Hence $d^2\Et(D_s)_2=F_2(s)(1+O(s^{-4}))$, where $(D)_2=D(D-1)$ and
+$F_2(s)=\sum_{i\ne j}\Sing(\{i,j\})$. Montgomery and Soundararajan \cite[(17)]{MS} give
+$F_2(s)=s^2+s(B-\log s)+O_\varepsilon(s^{1/2+\varepsilon})$. With $\Et D_s=s/d$,
+\[
+d^2\Var D_s=d^2\Et(D_s)_2+d\,s-s^2=s(d+B-\log s)+O_\varepsilon(s^{1/2+\varepsilon}).
+\]
+Insert the exact identity and divide by $s$.
+\end{proof}
+
+\begin{remark}
+The asymptotic uses the trace together with the shifted correlation $C_M(s/M)$; neither alone
+determines $B$. The series expression for $d^2\Var D_s$ is of the type studied by Hausman and Shapiro
+\cite{HS}.
+\end{remark}
+
+\section{Numerical checks}\label{sec:num}
+
+Theorem \ref{thm:trace} was verified in exact rational arithmetic for $2\le M\le12$ and
+$M\in\{18,24,27,30,36,45,60,105,210\}$, including non-squarefree moduli; the identity of Theorem
+\ref{thm:var} for $M=30,210$ and $s=1,2,5,7,11$; the discrepancy identity of Theorem \ref{thm:grid} for
+$M\in\{3,5,7,8,9,12,30,36,45,105,210,2310,30030\}$; Proposition \ref{prop:det} for
+$M\in\{12,30,36,45,210,2310\}$ by comparing log-determinants; and Corollary \ref{cor:prim} for $n\le11$.
+Table \ref{tab:trace} lists exact values.
+
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrcc}
+\toprule
+$P_n$ & $N_n$ & $\Tr A_{P_n}$ & $N_n(\frac1{12}-\Tr A_{P_n})$\\
+\midrule
+6 & 2 & 0.013888888889 & 0.138889\\
+30 & 8 & 0.057638888889 & 0.205556\\
+210 & 48 & 0.078389550265 & 0.237302\\
+2310 & 480 & 0.082817310005 & 0.247691\\
+30030 & 5760 & 0.083289992222 & 0.249645\\
+510510 & 92160 & 0.083330621113 & 0.249958\\
+9699690 & 1658880 & 0.083333182632 & 0.249996\\
+223092870 & 36495360 & 0.083333326483 & 0.250000\\
+\bottomrule
+\end{tabular}
+\caption{Exact traces on primorial wheels (Theorem \ref{thm:trace}).}\label{tab:trace}
+\end{table}
+
+Table \ref{tab:spec} comes from the full eigendecomposition of $A_M$ in double precision.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrcccc}
+\toprule
+$M$ & $N$ & $2\pi s_1$ & $2\pi\cdot3\,s_5$ & $\Tr A_M^2-\frac1{720}$ & $\Tr A_M^3-\frac1{30240}$\\
+\midrule
+210 & 48 & 0.99901 & 0.98869 & $-8.94\cdot10^{-6}$ & $-2.14\cdot10^{-7}$\\
+2310 & 480 & 0.99999 & 0.99989 & $-9.38\cdot10^{-8}$ & $-2.15\cdot10^{-9}$\\
+30030 & 5760 & 1.00000 & 1.00000 & $-6.55\cdot10^{-10}$ & $-1.49\cdot10^{-11}$\\
+\bottomrule
+\end{tabular}
+\caption{Spectrum of $A_M$. The moment errors scale like $N^{-2}$; for $m=2$ they equal $0.777$,
+$0.782$, $0.782$ times the grid correction $\Tr A_{G_N}^2-\frac1{720}$.}\label{tab:spec}
+\end{table}
+
+\section{Related work}
+
+Ramanujan sums and the distribution of reduced residues in short intervals go back to Hausman and
+Shapiro \cite{HS} for the variance and to Montgomery and Vaughan \cite{MV} for the moments of gaps.
+The constant $B$ is that of Montgomery and Soundararajan \cite{MS}. We have not found Theorem
+\ref{thm:trace} stated in this form; it is a short consequence of the classical evaluation of Ramanujan
+sums. The operator facts used are standard \cite{Simon}. No priority claim is made, and the results are
+proposed for independent review.
+
+\section*{Acknowledgements}
+Research, computation and writing were carried out with the assistance of AI tools (ChatGPT, OpenAI;
+Claude, Anthropic).
+
+\begin{thebibliography}{99}
+\bibitem{HS} M.~Hausman and H.~N. Shapiro, \emph{On the mean square distribution of primitive roots of
+unity}, Comm. Pure Appl. Math. \textbf{26} (1973), 539--547.
+\bibitem{MS} H.~L. Montgomery and K.~Soundararajan, \emph{Primes in short intervals}, Comm. Math. Phys.
+\textbf{252} (2004), 589--617.
+\bibitem{MV} H.~L. Montgomery and R.~C. Vaughan, \emph{On the distribution of reduced residues}, Ann. of
+Math. \textbf{123} (1986), 311--333.
+\bibitem{Simon} B.~Simon, \emph{Trace ideals and their applications}, 2nd ed., Mathematical Surveys and
+Monographs 120, Amer. Math. Soc., 2005.
+\bibitem{ZkikLL} M.~Zkik, \emph{A limiting law for fixed-endpoint triple singular series: wheels,
+intervals and non-Gaussianity}, preprint, 2026.
+\end{thebibliography}
+
+\end{document}

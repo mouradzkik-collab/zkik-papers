@@ -1,0 +1,201 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\tolerance=1500 \emergencystretch=2em
+
+\newtheorem{theorem}{Théorème}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemme}
+\newtheorem{corollary}[theorem]{Corollaire}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remarque}
+
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Sing}{\mathfrak{S}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\cN}{\mathcal N}
+
+\begin{document}
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\abstractname}{Résumé}
+\renewcommand{\refname}{Références}
+\renewcommand{\keywordsname}{Mots-cl\'es}
+
+\title[Biais des classes d'entiers rugueux consécutifs]{Biais des classes d'entiers rugueux consécutifs}
+
+\author{Mourad Zkik}
+\address{Bruxelles, Belgique}
+\email{mourad.zkik@gmail.com}
+\date{25 décembre 2026}
+
+\subjclass[2020]{11N25, 11N35, 11N36, 11N05}
+\keywords{Entiers rugueux, lemme fondamental du crible, premiers consécutifs, biais de Lemke Oliver--Soundararajan, roue primorielle}
+
+\begin{abstract}
+Soit $\cN_y(x)$ l'ensemble des entiers de $]x,2x]$ sans facteur premier $\le y$. Je montre que, si $\ln x\ge C_0\ln\ln y\cdot\ln y$, les corrélations à $k\le C\ln\ln y$ points de $\cN_y(x)$ dans les progressions modulo un entier fixé sont celles de la roue idéale de niveau $y$, avec une erreur relative $(\ln y)^{-B}$ ; c'est une conséquence directe du lemme fondamental du crible. J'en déduis, à l'aide d'une borne de type Poisson sur les queues de la roue (grand crible, dépendance négative et le théorème de Montgomery--Vaughan sur les moments des résidus réduits), que la corrélation des classes de deux éléments consécutifs de $\cN_y(x)$ modulo $q$ est celle de la roue à $O((\ln y)^{-2}\ln\ln y)$ près. Combiné avec le biais de Lemke Oliver--Soundararajan pour la roue idéale, démontré dans un travail voisin, cela donne pour $q=3$ le biais $\frac13\ln m+\frac13\ln2\pi+O(m^{-1/2+\varepsilon})$, $m\asymp\ln y$, pour de vrais entiers et sans hypothèse sur les nombres premiers. Je discute pourquoi la condition $u=\ln x/\ln y\gg\ln\ln y$ ne peut pas être ramenée à $u$ fixé par ces méthodes : pour $u<2$ les rugueux sont exactement les premiers.
+\end{abstract}
+
+\maketitle
+
+\section{Énoncés}\label{sec:enonces}
+
+Je fixe $q\ge3$, un caractère non principal $\chi$ modulo $q$ de conducteur $f$, $M=\operatorname{ppcm}(2,q)$, $B=\{n:\gcd(n,M)=1\}$ et $q'=M/\varphi(M)$. Pour $x\ge y\ge2$,
+\[\cN_y(x)=\{n\in\,]x,2x]:\ p\nmid n\ \text{pour tout premier }p\le y\}.\]
+Dès que $y$ dépasse les facteurs premiers de $M$, $\cN_y(x)\subset B$. Je note $\rho_y=\prod_{p\le y,\,p\nmid M}(1-\frac1p)$, $L=1/\rho_y$ et $m=L-1$ ; par Mertens, $m\sim\e^\gamma\ln y/q'$. Pour un ensemble fini $H$ d'entiers, $\nu_p(H)$ est le nombre de classes modulo $p$ qu'il occupe.
+
+La \emph{roue idéale de niveau $y$} est le modèle où l'on tire, pour chaque premier $p\le y$, $p\nmid M$, un résidu $r_p$ uniforme, indépendamment, et où $n\in B$ \emph{survit} s'il évite toutes les classes $r_p$. Par le théorème chinois, la probabilité que $n+H$ survive entièrement, pour $n+H\subset B$, vaut
+\[\prod_{p\le y,\,p\nmid M}\Bigl(1-\frac{\nu_p(H)}p\Bigr).\]
+Pour un ensemble $X\subset B$ (les rugueux, ou les survivants de la roue) et deux éléments consécutifs $n<n^+$ de $X$, je pose
+\[C_1^X=\operatorname{moy}_{n\in X}\operatorname{Re}\bigl[\chi(n)\overline{\chi(n^+)}\bigr],\qquad R^X_\chi=-C_1^X\,(2m+1),\]
+la moyenne portant sur $n\in\,]x,2x]$ pour les rugueux et sur une période (mesure de Palm) pour la roue. Pour $q=3$, $-C_1$ est la probabilité que deux éléments consécutifs soient dans des classes différentes modulo~$3$, moins celle qu'ils soient dans la même.
+
+\begin{theorem}[Hardy--Littlewood pour les rugueux]\label{thm:HL}
+Pour tous $B_1,C\ge1$ il existe $C_0=C_0(B_1,C,M)$ tel que, si $y\ge y_0$ et $\ln x\ge C_0\ln\ln y\cdot\ln y$, alors pour toute classe $a\bmod M$, tout $k\le C\ln\ln y$ et tout $H=\{h_1,\dots,h_k\}\subset[0,x]$ avec $a+H\subset B$,
+\[\#\{n\in\,]x,2x]:\ n\equiv a\ (M),\ n+H\subset\cN_y\}=\frac xM\prod_{\substack{p\le y\\p\nmid M}}\Bigl(1-\frac{\nu_p(H)}p\Bigr)\bigl(1+O((\ln y)^{-B_1})\bigr),\]
+où « $n+H\subset\cN_y$ » signifie qu'aucun $n+h_i$ n'a de facteur premier $\le y$.
+\end{theorem}
+
+\begin{theorem}[transfert]\label{thm:transfert}
+Il existe $C_0=C_0(q)$ tel que, si $\ln x\ge C_0\ln\ln y\cdot\ln y$ et $y\to\infty$,
+\[C_1^{\cN_y(x)}=C_1^{\rm roue}(y)+O\bigl((\ln y)^{-2}\ln\ln y\bigr),\qquad\text{donc}\qquad R_\chi^{\cN_y(x)}=R_\chi^{\rm roue}(y)+O\Bigl(\frac{\ln m}m\Bigr).\]
+\end{theorem}
+
+Ce théorème n'utilise, en plus du crible, que l'énoncé de Montgomery--Vaughan \cite{MV} sur les moments des résidus réduits dans les intervalles courts (voir la remarque~\ref{rem:MV}). Combiné avec le biais de la roue idéale démontré dans \cite{ZkikT}, il donne :
+
+\begin{corollary}[biais des rugueux consécutifs]\label{cor:biais}
+Pour $q=3$, sous les entrées utilisées dans \cite{ZkikT} (une lecture pondérée d'un lemme de Kuperberg \cite{K1} et l'énoncé de \cite{MV}), si $\ln x\ge C_0\ln\ln y\cdot\ln y$,
+\[R^{\cN_y(x)}=\tfrac13\ln m+\tfrac13\ln2\pi+O_\varepsilon\bigl(m^{-1/2+\varepsilon}\bigr),\qquad m=\frac1{\rho_y}-1\sim\frac{\e^\gamma}3\ln y .\]
+Pour $q$ quelconque, la même conclusion avec $\frac1{q'}\bigl[\ln m+\ln\frac{2\pi q'}f\bigr]$ découle de la version de \cite{ZkikT} pour un module quelconque, qui n'y est qu'esquissée.
+\end{corollary}
+
+C'est un énoncé sur de \emph{vrais entiers}, sans aucune hypothèse sur les nombres premiers. Il couvre $y$ jusqu'à $\exp(\ln x/(C_0\ln\ln x))$, c'est-à-dire des ensembles de densité $\asymp\ln\ln x/\ln x$ : un facteur $\ln\ln x$ seulement au-dessus de la densité des premiers. La constante $\frac13\ln2\pi$ est celle que prédit la conjecture de Lemke Oliver et Soundararajan \cite{LOS} pour les premiers consécutifs. Ces auteurs notaient d'ailleurs qu'il « devrait être possible » de démontrer des analogues inconditionnels de leur conjecture principale pour les entiers sans petit facteur premier \cite[§1]{LOS} ; le corollaire~\ref{cor:biais} en est un, dans la plage $u\gg\ln\ln y$. La roue idéale est le modèle de crible aléatoire de Banks, Ford et Tao \cite{BFT}, arrêté au niveau~$y$.
+
+\section{Les corrélations des rugueux : démonstration du théorème~\ref{thm:HL}}
+
+\begin{lemma}[lemme fondamental du crible, {\cite[lemme~6.8 et théorème~6.9]{FIop}}]\label{lem:fund}
+Soient $\kappa\ge1$, $z\ge2$, $D=z^s$ avec $s\ge9\kappa+1$, $\mathcal P$ un ensemble de premiers $<z$, $P(z)$ leur produit, et $g$ multiplicative avec $0\le g(p)<1$ et
+\[\prod_{\substack{w\le p<z\\p\in\mathcal P}}(1-g(p))^{-1}\le K\Bigl(\frac{\ln z}{\ln w}\Bigr)^\kappa\qquad(2\le w<z).\]
+Si $\#\{n\in\mathcal A:d\mid n\}=g(d)X+r_d$ pour $d\mid P(z)$, alors
+\[\#\{n\in\mathcal A:(n,P(z))=1\}=X\prod_{p\in\mathcal P}(1-g(p))\bigl(1+O(\e^{9\kappa-s}K^{10})\bigr)+O\Bigl(\sum_{d\mid P(z),\,d<D}|r_d|\Bigr),\]
+avec des constantes absolues.
+\end{lemma}
+J'utilise cet énoncé tel que le citent Matomäki--Teräväinen (arXiv:2301.07679, lemme~9.1) et Helfgott--Radziwiłł (arXiv:2103.06853, lemme~3.4), qui l'appliquent aussi avec une dimension $\kappa$ croissante. Je n'ai pas relu la preuve dans \cite{FIop}.
+
+\begin{lemma}[condition de dimension pour les $k$-uplets]\label{lem:dimk}
+Soit $H$ de cardinal $k$ avec $a+H\subset B$, et $g(p)=\nu_p(H)/p$ pour $p\nmid M$. Il existe une constante absolue $c_0$ telle que la condition du lemme~\ref{lem:fund} vaut avec $\kappa=k$ et $K=\e^{c_0k}$.
+\end{lemma}
+\begin{proof}
+Pour $p\le2k$ : $\nu_p\le p-1$ (sinon le produit sur $p$ est nul et il n'y a rien à démontrer), donc $(1-g(p))^{-1}\le p$, et $\prod_{p\le2k}p\le\e^{2{,}1k}$ (Tchebychev). Pour $p>2k$ : $\nu_p\le k\le p/2$, et $-\ln(1-\frac kp)\le\frac kp+\frac{k^2}{p^2}\le-k\ln(1-\frac1p)+\frac{k^2}{p^2}$, avec $\sum_{p>2k}k^2/p^2\le k/2$. Enfin, par Mertens, $\prod_{w\le p<z}(1-\frac1p)^{-1}\le\e^{c}\frac{\ln z}{\ln w}$ pour une constante absolue $c$, ce qui donne le facteur $(\ln z/\ln w)^k$ à $\e^{ck}$ près.
+\end{proof}
+
+\begin{proof}[Démonstration du théorème~\ref{thm:HL}]
+Je crible $\mathcal A=\{n\in\,]x,2x]:n\equiv a\ (M)\}$ par les premiers $p\le y$, $p\nmid M$, appliqués au produit $\prod_i(n+h_i)$ : par le théorème chinois, $g(d)=\nu(d)/d$ avec $\nu(d)=\prod_{p\mid d}\nu_p(H)$, $X=x/M$ et $|r_d|\le\nu(d)\le k^{\omega(d)}$. Les premiers $p\mid M$ sont exclus d'office par $a+H\subset B$. Si $H$ n'est pas admissible ($\nu_p=p$ pour un $p\le y$), les deux membres sont nuls pour $x>y$. Sinon, j'applique les lemmes~\ref{lem:fund} et~\ref{lem:dimk} avec $\kappa=k$, $z=y+1$ et $s=(9+10c_0)k+B_1\ln\ln y$ : le facteur $\e^{9k-s}K^{10}$ vaut $(\ln y)^{-B_1}$. Le reste est au plus $\sum_{d<D}k^{\omega(d)}\le D\prod_{p\le y}(1+\frac kp)\le y^s(2\ln y)^k$, et le terme principal est au moins $\frac xM\e^{-c_0k}(\ln2/\ln y)^k$ (même lemme avec $w=2$). Leur rapport est $\le x^{-1/2}$ dès que $s\ln y+O(k\ln\ln y)\le\frac12\ln x$, ce qu'assure $\ln x\ge C_0\ln\ln y\cdot\ln y$ puisque $k\le C\ln\ln y$.
+\end{proof}
+
+\begin{remark}
+Le crible pur de Brun, qui tronque l'inclusion--exclusion au même rang $r\asymp(\ln\ln y)^2$ pour tous les premiers, donne le même énoncé sous la condition plus forte $\ln x\ge C_0(\ln\ln y)^2\ln y$, par un argument entièrement élémentaire.
+\end{remark}
+
+\section{Les queues de la roue}\label{sec:W}
+
+Dans cette section, la roue est celle de niveau $y$ et de module $M$, et $\rho_w=\prod_{p\le w,\,p\nmid M}(1-\frac1p)$. Soit $x\in B$, $T$ la fenêtre des $\ell$ éléments de $B$ qui suivent $x$, $b$ l'élément de $B$ qui suit $T$ (ou $b=\emptyset$, avec $\xi_\emptyset=1$), $\xi_n$ l'indicatrice de survie, $N_T$ le nombre de survivants dans $T$, $X\le q'\ell+M$ le nombre d'entiers de l'intervalle qui contient $T$ et $\Delta=X+2M$. Par Mertens, il existe $c_0>0$ avec $\rho_w\ge c_0q'/\ln w$ dès que $w$ dépasse les premiers de $M$. Je suppose $\Delta<y$.
+
+\textbf{Les grands premiers} $p\in\,]\Delta,y]$ : deux points de $\{x\}\cup T\cup\{b\}$ ne sont jamais congrus modulo $p$. Sachant que $x$ (et $b$) survivent à $p$, $r_p$ est uniforme sur les $p-1$ (resp.\ $p-2$) autres classes ; un élément de $T$ est éliminé par $p$ avec la probabilité $1/(p-1)$ (resp.\ $1/(p-2)$), et deux éléments ne le sont jamais par le même $p$. Je note $\pi_e=\prod_{\Delta<p\le y}(1-\frac1{p-e})$ ($e=1,2$) ; on a $\pi_e\le\rho_y/\rho_\Delta$ et, si $\Delta\ge4$, $\pi_e\ge c_1\rho_y/\rho_\Delta$ avec $c_1=\prod_{p\ge5}\bigl(1-\frac2{(p-1)(p-2)}\bigr)>0$.
+
+\begin{lemma}[grand crible]\label{lem:LS}
+Soit $\mathcal I$ un intervalle de $X\ge4$ entiers, et, pour chaque premier $p\le\sqrt X$, une classe $a_p\bmod p$. Le nombre d'entiers de $\mathcal I$ qui évitent toutes les classes $a_p$ est au plus $4X/\ln X$.
+\end{lemma}
+\begin{proof}
+L'inégalité du grand crible (forme de Montgomery, constante $X+Q^2$) avec $Q=\sqrt X$ et une classe ôtée par premier donne la borne $(X+Q^2)/J$ avec $J=\sum_{q\le Q}\mu^2(q)/\varphi(q)\ge\sum_{n\le Q}\frac1n\ge\ln Q$. Donc $\le2X/\ln\sqrt X=4X/\ln X$.
+\end{proof}
+
+\begin{lemma}[urnes : dépendance négative]\label{lem:occup}
+Soient des boules indépendantes ; la boule $p$ tombe dans l'urne $t\in\mathcal U$ avec la probabilité $a_{p,t}$ ($\sum_ta_{p,t}\le1$, et elle ne tombe nulle part avec la probabilité restante). Pour toute partie $S\subseteq\mathcal U$, $\Pb(\text{toutes les urnes de }S\text{ sont occupées})\le\prod_{t\in S}\Pb(t\text{ occupée})$.
+\end{lemma}
+\begin{proof}
+Récurrence sur $|S|$. Soit $t_0\in S$ et $A$ l'événement « toutes les urnes de $S\setminus\{t_0\}$ sont occupées », croissant en l'occupation des urnes $\ne t_0$. Sachant $t_0$ vide, les boules restent indépendantes et la boule $p$ tombe en $t\ne t_0$ avec la probabilité $a_{p,t}/(1-a_{p,t_0})\ge a_{p,t}$. Couplage : je tire chaque boule selon la loi initiale ; si elle tombe en $t_0$, je la relance selon la loi conditionnelle. Le résultat suit la loi conditionnelle, et l'ensemble des urnes $\ne t_0$ occupées contient celui du tirage initial ; donc $\Pb(A\mid t_0\text{ vide})\ge\Pb(A)$, c'est-à-dire $\Pb(A\cap\{t_0\text{ occupée}\})\le\Pb(A)\Pb(t_0\text{ occupée})$. La récurrence conclut.
+\end{proof}
+
+\begin{proposition}[moments]\label{prop:W1}
+Il existe $C_W=C_W(M)$ tel que, pour tous $x$, $T$, $b$ et tout $j\ge0$, $\E\bigl[\xi_x\xi_b\binom{N_T}j\bigr]\le\E[\xi_x\xi_b]\,(C_W\rho_y\ell)^j/j!$. En particulier $\E[\xi_x\xi_b2^{N_T}]\le\E[\xi_x\xi_b]\e^{C_W\rho_y\ell}$.
+\end{proposition}
+\begin{proof}
+Soit $T'\subseteq T$ l'ensemble des éléments qui évitent les classes $r_p$ des petits premiers $p\le\sqrt X$ ; j'oublie les premiers de $]\sqrt X,\Delta]$, ce qui ne fait qu'augmenter $N_T$. Alors $N_T\le\sum_{t\in T'}\xi^{\rm g}_t$, où $\xi^{\rm g}$ est la survie aux grands premiers. Sachant les petits résidus et la survie de $x$ et $b$, pour $J\subseteq T'$ de taille $j$, $\Pb(J\text{ survit aux grands premiers})=\prod_{\Delta<p\le y}(1-\frac j{p-2})\le\pi_2^{\,j}$ (Bernoulli), donc $\E[\binom{N_T}j\mid\cdots]\le\binom{|T'|}j\pi_2^{\,j}\le(|T'|\pi_2)^j/j!$. Par le lemme~\ref{lem:LS}, $|T'|\le\min(\ell,4X/\ln X)$ pour \emph{tous} les résidus. Si $X\ge X_0(M)$ : $|T'|\pi_2\le\frac{4X}{\ln X}\cdot\frac{\rho_y\ln\Delta}{c_0q'}\le\frac{16}{c_0}\rho_y\ell$ ; sinon $|T'|\pi_2\le\ell\rho_y/\rho_\Delta\le C(M)\rho_y\ell$. J'intègre sur les petits résidus et je multiplie par $\E[\xi_x\xi_b]$.
+\end{proof}
+
+\begin{proposition}[queue]\label{prop:W2}
+Avec $b=\emptyset$, $\ell\ge1$ et $\rho_\Delta\ell\ge1$, sous l'énoncé de Montgomery--Vaughan (remarque~\ref{rem:MV}),
+\[\Pb(\xi_x=1,\ N_T=0)\le\rho_y\Bigl[\e^{-c_1\rho_y\ell/2}+\frac{2^9C_8}{\rho_\Delta(\rho_\Delta\ell)^{4}}\Bigr].\]
+\end{proposition}
+\begin{proof}
+Cette fois les petits premiers sont tous ceux de $[3,\Delta]$ ; soit $T'$ les éléments de $T$ qui leur survivent, $N'=|T'|$, $\E N'=\rho_\Delta\ell$. On a $\xi_x=\xi_x^{\rm p}\xi_x^{\rm g}$, facteurs indépendants, $\E\xi_x^{\rm g}=\rho_y/\rho_\Delta$. \emph{Si $N'<\frac12\rho_\Delta\ell$} : par l'inégalité de moment d'ordre $8$, $\Pb(N'<\frac12\rho_\Delta\ell)\le2^9C_8(\rho_\Delta\ell)^{-4}$ ; je majore $\xi_x^{\rm p}\le1$ et je multiplie par $\rho_y/\rho_\Delta$. \emph{Si $N'\ge\frac12\rho_\Delta\ell$} : sachant les petits résidus et $\xi^{\rm g}_x=1$, les grands premiers forment le modèle des urnes (urnes $=T'$, probabilités $1/(p-1)$) ; $N_T=0$ signifie que toutes les urnes de $T'$ sont occupées, et le lemme~\ref{lem:occup} donne $\Pb\le(1-\pi_1)^{N'}\le\e^{-c_1\rho_y\ell/2}$. La contribution est $\le\E[\xi^{\rm p}_x]\cdot\frac{\rho_y}{\rho_\Delta}\e^{-c_1\rho_y\ell/2}=\rho_y\e^{-c_1\rho_y\ell/2}$.
+\end{proof}
+
+\begin{remark}[l'énoncé de Montgomery--Vaughan]\label{rem:MV}
+J'utilise la forme suivante : pour $k\in\{4,8\}$, tout $w$ et tout $\ell\ge1$, le nombre $N_\ell$ de survivants de niveau $w$ parmi $\ell$ éléments consécutifs de $B$ vérifie $\E|N_\ell-\rho_w\ell|^k\le C_k(\rho_w\ell+(\rho_w\ell)^{k/2})$. Elle découle de la borne $M_k(Q,h)\ll_kQ(x+x^{k/2})$, $x=h\varphi(Q)/Q$, de \cite{MV}, telle que la rapportent Bloom--Kuperberg \cite{BK} et Montgomery--Soundararajan \cite{MS}, par la transposition à $B$ décrite dans \cite{ZkikT} ; je n'ai pas relu l'original.
+\end{remark}
+
+\section{Le transfert : démonstration du théorème~\ref{thm:transfert}}
+
+Je pose $\rho=\rho_y$, $L=1/\rho$, $\lambda_0=A_1\ln L$ avec $A_1=6/c_1$, $D=\lceil\lambda_0/\rho\rceil$ (un nombre d'éléments de $B$), $K=\lceil\e^2C_W\lambda_0\rceil$ (pair), et $B_1\ge C_WA_1+3$. Les $k$-uplets qui interviennent ont $k\le K+3\ll\ln\ln y$ et un diamètre $\le q'D+M\ll\ln y\ln\ln y\le x$ ; le théorème~\ref{thm:HL} s'applique donc à tous, avec le reste relatif $L^{-B_1}$. Je note $\xi_n$ l'indicatrice de $\cN_y(x)$ et $\xi^{\rm r}_n$ celle des survivants de la roue.
+
+\emph{(1) Écriture.} Pour $n\in B$, soit $b_k$ le $k$-ième élément de $B$ après $n$ et $T_k=\{b_1,\dots,b_{k-1}\}$. Alors
+\[\xi_n\operatorname{Re}[\chi(n)\overline{\chi(n^+)}]=\sum_{k=1}^Dg_k(n)\,\xi_n\xi_{b_k}\prod_{t\in T_k}(1-\xi_t)+\tau(n),\qquad|\tau(n)|\le\xi_n\prod_{t\in T_{D+1}}(1-\xi_t),\]
+où $g_k(n)=\operatorname{Re}[\chi(n)\overline{\chi(b_k)}]$ ne dépend que de $(n\bmod M,k)$ ; même écriture pour la roue.
+
+\emph{(2) Bonferroni.} Pour des indicatrices, $\bigl|\prod_{t\in T}(1-\xi_t)-\sum_{J\subseteq T,|J|\le K}(-1)^{|J|}\xi_J\bigr|\le\sum_{|J|=K+1}\xi_J$, et $\prod_{t\in T}(1-\xi_t)\le\sum_{|J|\le K}(-1)^{|J|}\xi_J$ puisque $K$ est pair.
+
+\emph{(3) Termes principaux.} Après sommation sur $n\in\,]x,2x]$ (rugueux) ou espérance (roue), les termes $\sum_{k\le D}\sum_{|J|\le K}(-1)^{|J|}g_k\,\xi_n\xi_{b_k}\xi_J$ sont des sommes de corrélations à au plus $K+2$ points. Par le théorème~\ref{thm:HL}, chacune vaut, pour les rugueux, $x/M$ fois celle de la roue à un facteur $1+O(L^{-B_1})$ près. L'écart total est donc, par élément de $B$, au plus
+\[L^{-B_1}\sum_{k\le D}\sum_{j\le K}\E\Bigl[\xi^{\rm r}_n\xi^{\rm r}_{b_k}\binom{N_{T_k}}j\Bigr]\le L^{-B_1}\sum_{k\le D}\E[\xi^{\rm r}_n\xi^{\rm r}_{b_k}]\,\e^{C_W\rho k}\ll L^{-B_1}\rho\lambda_0L^{C_WA_1},\]
+par la proposition~\ref{prop:W1} et $\sum_{k\le D}\E[\xi^{\rm r}_n\xi^{\rm r}_{b_k}]\ll\rho^2D\ll\rho\lambda_0$. (Cette dernière borne : $\E[\xi^{\rm r}_n\xi^{\rm r}_{n+h}]=\rho^2f(h)$ avec $f(h)=C\prod_{p\mid h,\,p\nmid M}(1+\frac1{p-2})$, $C\le1$, et $f=C(1*\gamma)$ avec $\gamma(d)=\mu^2(d)\prod_{p\mid d}\frac1{p-2}$ donne $\sum_{h\le H}f(h)\le H\sum_d\gamma(d)/d\ll H$.)
+
+\emph{(4) Restes de Bonferroni.} Pour la roue, par la proposition~\ref{prop:W1}, $\sum_{k\le D}\E[\xi_n\xi_{b_k}\binom{N_{T_k}}{K+1}]\ll\rho\lambda_0\bigl(\frac{\e C_W\lambda_0}{K+1}\bigr)^{K+1}\le\rho\lambda_0\e^{-K}\le\rho\lambda_0L^{-\e^2C_WA_1}$. Pour les rugueux, le même reste est une somme de corrélations à $K+3$ points, égale à celle de la roue à un facteur $1+O(L^{-B_1})$ près.
+
+\emph{(5) Queue.} Pour la roue, la proposition~\ref{prop:W2} avec $\ell=D$ et $\Delta\asymp D$ (donc $\rho_\Delta\asymp1/\ln\ln y$ et $\rho_\Delta D\gg\ln y$) donne $\E|\tau|\le\rho(L^{-3}+O((\ln\ln y)^5L^{-4}))$. Pour les rugueux, la majoration de Bonferroni d'ordre pair $K$ de $\prod_{t\in T_{D+1}}(1-\xi_t)$ ramène $\sum_n|\tau(n)|$ à une somme de corrélations à au plus $K+1$ points, égale à celle de la roue, qui vaut $\Pb(\xi^{\rm r}_n=1,N_{T_{D+1}}=0)$ plus un reste de Bonferroni borné comme en~(4), à $O(L^{-B_1}\rho L^{C_WA_1})$ près.
+
+\emph{Bord.} Pour $n$ à distance $\le q'D+M$ de $2x$, l'élément $n^+$ peut dépasser $2x$ ; ces $n$ sont en nombre $O(D)$, soit une proportion $O(D/(\rho x))$, négligeable.
+
+\emph{(6) Normalisation.} Le nombre de rugueux de $]x,2x]$ est $x\,\rho\,\varphi(M)M^{-1}(1+O(L^{-B_1}))$ (théorème~\ref{thm:HL} avec $k=1$), et la roue a la densité $\rho$ dans $B$. En divisant (3)--(5) par $\rho$, l'écart entre les deux valeurs de $C_1$ est $O(\lambda_0[L^{C_WA_1-B_1}+L^{-\e^2C_WA_1}]+L^{-3})=O(L^{-2}\ln L)$. Comme $2m+1\asymp L\asymp\ln y$, l'écart sur $R_\chi$ est $O(\ln m/m)$. \qed
+
+\section{Mesures, et pourquoi $u$ ne peut pas être fixé}
+
+\textbf{Mesures.} Pour $q=3$, j'ai calculé $R$ pour les rugueux de $T=10^9$ entiers consécutifs à partir de $x\in\{10^9,10^{12},10^{15},10^{18}\}$, avec $y\in\{10^3,\dots,10^6\}$, et l'erreur type sur $10$ blocs. La référence est $R$ pour la roue de niveau $y$, mesurée directement dans \cite{ZkikT}.
+\begin{table}[h]
+\centering\footnotesize
+\caption{Biais $R$ des entiers $y$-rugueux consécutifs ($q=3$) contre la roue de niveau $y$.}\label{tab:rough}
+\input{t_rough_fr.tex}
+\end{table}
+Pour $u=\ln x/\ln y\ge3{,}6$, l'accord est à $1{,}2\,\sigma$ près. À $u=3$ apparaissent des écarts de $0{,}004$ à $0{,}01$ (de $3$ à $5\,\sigma$), et pour $u\le2{,}5$ les écarts deviennent nets, jusqu'à $u=2$ ($x=10^{12}$, $y=10^6$, presque les premiers), où la densité vaut $0{,}8906\approx\e^\gamma/2$ fois celle de la roue et $R=1{,}271$ au lieu de $1{,}397$. La condition $u\gg\ln\ln y$ du théorème est donc bien plus forte que ce que suggèrent les mesures à ces hauteurs.
+
+\textbf{À $u$ fixé, la formule de la roue est fausse.} Par le théorème de Buchstab, $\#\cN_y(x)\sim\e^\gamma\omega(u)\rho_yx$, où $\omega$ est la fonction de Buchstab, et $\e^\gamma\omega(u)\ne1$ à $u$ fixé ; dans le tableau, la densité mesurée suit $\e^\gamma\omega(u)$. Heuristiquement, l'écart sur $R$ est de l'ordre de $\ln m\cdot|\omega(u)-\e^{-\gamma}|$, et $|\omega(u)-\e^{-\gamma}|$ décroît comme $u^{-u(1+o(1))}$ ; pour qu'il soit $\ll m^{-1/2}$, il faut environ $u\ln u\gg\ln\ln y$. La condition démontrée serait donc optimale à un facteur $\ln u$ près. Gorodetsky \cite{Gor24} obtient, pour la variance des rugueux dans les intervalles courts, une plage de validité qui correspond à la même échelle ; son énoncé ne porte pas sur les classes de rugueux consécutifs.
+
+\textbf{Pour $u<2$, les rugueux sont les premiers.} Si $y^2\ge2x$ (c'est-à-dire $u\le2-\ln2/\ln y$), un entier de $]x,2x]$ sans facteur premier $\le y$ est premier, car un entier composé aurait deux facteurs premiers $>y$, donc serait $>2x$. Toute asymptotique du biais des rugueux consécutifs à $u$ fixé dans $]1,2[$ \emph{est} donc la conjecture de \cite{LOS} pour les premiers, et toute asymptotique de leurs corrélations contient la conjecture des premiers jumeaux. C'est pourquoi le corollaire~\ref{cor:biais} ne peut pas descendre à $u$ fixé par des méthodes de crible ; pour $2\le u<3$, les corrélations font intervenir des produits de deux grands premiers, avec la même barrière de parité.
+
+\textbf{Travaux voisins.} Gafni et Tao \cite{GaTa}, prolongés par Uğurdoğan \cite{Ugu}, étudient les entiers rugueux (au sens d'Erdős) dans les écarts entre premiers consécutifs. Le biais de Lemke Oliver--Soundararajan a été étudié pour d'autres suites, par exemple les sommes de deux carrés \cite{DDNS}. Je n'ai pas trouvé l'énoncé du corollaire~\ref{cor:biais} dans la littérature, mais ma recherche était limitée.
+
+\section*{Remerciements}
+La recherche, les calculs et la rédaction ont été menés avec l'aide d'outils d'IA (ChatGPT, OpenAI ; Claude, Anthropic). Ce texte n'a pas encore été relu par un spécialiste.
+
+\begin{thebibliography}{99}
+\bibitem{BK} T.\,F.\ Bloom, V.\ Kuperberg, \emph{Odd moments and adding fractions}, arXiv:2312.09021v2 ; Proc.\ London Math.\ Soc.\ 131 (2025), e70068.
+\bibitem{BFT} W.\ Banks, K.\ Ford, T.\ Tao, \emph{Large prime gaps and probabilistic models}, Invent.\ Math.\ (2023), doi:10.1007/s00222-023-01199-0.
+\bibitem{DDNS} C.\ David, L.\ Devin, J.\ Nam, J.\ Schlitt, \emph{Lemke Oliver and Soundararajan bias for consecutive sums of two squares}, arXiv:2105.05048.
+\bibitem{FIop} J.\ Friedlander, H.\ Iwaniec, \emph{Opera de Cribro}, Amer.\ Math.\ Soc.\ Colloquium Publ.\ 57, 2010.
+\bibitem{GaTa} A.\ Gafni, T.\ Tao, \emph{Rough numbers between consecutive primes}, arXiv:2508.06463 (2025).
+\bibitem{Gor24} O.\ Gorodetsky, \emph{The variance of integers without small prime factors in short intervals}, arXiv:2111.00853.
+\bibitem{K1} V.\ Kuperberg, \emph{Odd moments in the distribution of primes}, Algebra Number Theory 19 (2025), no.~4, 617--666.
+\bibitem{LOS} R.\,J.\ Lemke Oliver, K.\ Soundararajan, \emph{Unexpected biases in the distribution of consecutive primes}, Proc.\ Natl.\ Acad.\ Sci.\ USA 113 (2016), E4446--E4454.
+\bibitem{MS} H.\,L.\ Montgomery, K.\ Soundararajan, \emph{Primes in short intervals}, Comm.\ Math.\ Phys.\ 252 (2004), 589--617.
+\bibitem{MV} H.\,L.\ Montgomery, R.\,C.\ Vaughan, \emph{On the distribution of reduced residues}, Ann.\ of Math.\ (2) 123 (1986), 311--333.
+\bibitem{Ugu} B.\ Uğurdoğan, \emph{Multiplicity constants for rough numbers in prime gaps}, arXiv:2610.10582.
+\bibitem{ZkikT} M.\ Zkik, \emph{Le biais de Lemke Oliver--Soundararajan pour la roue idéale}, prépublication, 2026.
+\end{thebibliography}
+\end{document}

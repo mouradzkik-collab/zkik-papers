@@ -1,0 +1,91 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}[Scale=0.88]
+\setmonofont{Latin Modern Mono}[Scale=0.92]
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,longtable}
+\usepackage[most]{tcolorbox}
+\usepackage{polyglossia}
+\setmainlanguage{french}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue!50!black,citecolor=black}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist{itemsep=1pt,topsep=2pt}
+\emergencystretch=6em \relpenalty=50 \binoppenalty=50 \allowdisplaybreaks
+\titleformat{\section}{\rmfamily\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\rmfamily\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\providecommand{\og}{«\nobreakspace}\providecommand{\fg}{\nobreakspace»}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0.4pt}
+\fancyfoot[C]{\rmfamily\small\thepage}
+\fancyhead[L]{\rmfamily\small M.~Zkik --- Le biais de Lemke Oliver--Soundararajan pour la roue idéale}
+\newtcolorbox{statut}[1][Statut]{breakable,enhanced jigsaw,colback=red!3,colframe=red!45!black,boxrule=0.4pt,arc=0pt,left=6pt,right=6pt,top=2pt,bottom=2pt,title={#1},fonttitle=\bfseries\small,coltitle=black,colbacktitle=red!6}
+\newtcolorbox{attention}[1][À retenir]{breakable,enhanced jigsaw,colback=orange!5,colframe=orange!50!black,boxrule=0.4pt,arc=0pt,left=6pt,right=6pt,top=2pt,bottom=2pt,title={#1},fonttitle=\bfseries\small,coltitle=black,colbacktitle=orange!8}
+\newtcolorbox{idee}[1][En une phrase]{breakable,enhanced jigsaw,colback=blue!4,colframe=blue!40!black,boxrule=0.4pt,arc=0pt,left=6pt,right=6pt,top=2pt,bottom=2pt,title={#1},fonttitle=\bfseries\small,coltitle=black,colbacktitle=blue!4}
+\theoremstyle{plain}
+\newtheorem{theorem}{Théorème}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemme}
+\newtheorem{corollary}[theorem]{Corollaire}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Définition}
+\newtheorem{hypothese}[theorem]{Hypothèse}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remarque}
+\renewcommand{\proofname}{Démonstration}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\Sing}{\mathfrak S}
+\newcommand{\bs}{\mathbin{\smallsetminus}}
+\newcommand{\lnln}{\ln\ln}
+\begin{document}
+\begin{center}
+{\rmfamily\Large\bfseries Le biais de Lemke Oliver--Soundararajan\\[2pt] pour la roue idéale}\\[8pt]
+{\rmfamily\large Mourad Zkik}\\[2pt]
+{\rmfamily\small Bruxelles, Belgique --- \texttt{mourad.zkik@gmail.com}}\\[2pt]
+{\rmfamily\small 25 décembre 2026}
+\end{center}
+
+\begin{quote}\small
+\textbf{Résumé.} Je considère la roue idéale : les entiers premiers à $6$, criblés par des résidus indépendants et uniformes modulo chaque premier $5\le p\le y$. Soit $\sigma$ le nombre d'éléments de cet ensemble strictement compris entre deux survivants consécutifs, $m=\E\sigma$ et $\Delta_y=\E(-1)^\sigma$. Je démontre sur le papier, à partir d'énoncés publiés de Kuperberg et de Montgomery--Vaughan et sous réserve d'une lecture d'un lemme de Kuperberg signalée dans le texte, que
+\[R(m)=\Delta_y\,(2m+1)=\tfrac13\ln m+\tfrac13\ln(2\pi)+O_\varepsilon\bigl(m^{-1/2+\varepsilon}\bigr)\qquad(y\to\infty).\]
+Comme $(-1)^{\sigma}=-\chi(w_i)\chi(w_{i+1})$ pour le caractère $\chi$ modulo $3$, c'est l'analogue pour la roue du biais de Lemke Oliver--Soundararajan entre les classes de deux premiers consécutifs, avec la constante de leur conjecture. La preuve combine un amincissement exact d'un niveau $z=(\ln y)^A$ au niveau $y$, une variance de fenêtre exacte où la constante d'Euler disparaît, et une comparaison entre rang et fenêtre qui repose sur des bornes de sommes de séries singulières à trois et quatre points. J'esquisse l'extension à tout module $q$ et tout caractère non principal de conducteur $f$, avec la constante $\frac1{q'}\ln\frac{2\pi q'}f$, négative dès $q=17$ premier, et je la compare terme à terme aux constantes de Lemke Oliver--Soundararajan. Rien n'est affirmé sur les nombres premiers eux-mêmes, et la démonstration n'a pas encore été relue par un tiers.
+
+\textbf{Classification MSC 2020 :} 11N05, 11N35, 11N36, 60G55.\quad \textbf{Mots-clés :} roue primorielle, premiers consécutifs, biais de Lemke Oliver--Soundararajan, séries singulières, amincissement.
+\end{quote}
+
+\input{partA}
+\input{partB}
+\input{partC}
+\input{partD1}
+\input{partE}
+\input{partF}
+\input{partD2}
+
+\section*{Remerciements}
+La recherche, les calculs et la rédaction ont été menés avec l'aide d'outils d'IA (ChatGPT, OpenAI ; Claude, Anthropic). Les programmes de vérification sont disponibles sur demande.
+
+\begin{thebibliography}{99}
+\bibitem{LOS} R.\,J.\ Lemke Oliver, K.\ Soundararajan, \emph{Unexpected biases in the distribution of consecutive primes}, Proc.\ Natl.\ Acad.\ Sci.\ USA 113 (2016), no.~31, E4446--E4454 ; arXiv:1603.03720.
+\bibitem{MS} H.\,L.\ Montgomery, K.\ Soundararajan, \emph{Primes in short intervals}, Comm.\ Math.\ Phys.\ 252 (2004), 589--617.
+\bibitem{MV} H.\,L.\ Montgomery, R.\,C.\ Vaughan, \emph{On the distribution of reduced residues}, Ann.\ of Math.\ (2) 123 (1986), 311--333 (énoncé vérifié chez Bloom--Kuperberg \cite{BK} et Montgomery--Soundararajan \cite{MS} ; original non relu).
+\bibitem{K1} V.\ Kuperberg, \emph{Odd moments in the distribution of primes}, Algebra Number Theory 19 (2025), no.~4, 617--666 ; arXiv:2109.03767v3.
+\bibitem{K2} V.\ Kuperberg, \emph{Sums of singular series along arithmetic progressions and with smooth weights}, arXiv:2301.06095v1 (15 janvier 2023).
+\bibitem{BK} T.\,F.\ Bloom, V.\ Kuperberg, \emph{Odd moments and adding fractions}, arXiv:2312.09021v2 ; Proc.\ London Math.\ Soc.\ 131 (2025), e70068 (référence de publication non revérifiée).
+\bibitem{JDP} K.\ Joag-Dev, F.\ Proschan, \emph{Negative association of random variables with applications}, Ann.\ Statist.\ 11 (1983), no.~1, 286--295 (résumé de l'éditeur vérifié : les fonctions croissantes de sous-ensembles disjoints de variables négativement associées le sont encore, et les lois de permutation sont négativement associées ; la stabilité par réunion de familles indépendantes est la propriété usuelle attribuée à cet article ; article non lu en entier).
+\bibitem{LeCam} L.\ Le Cam, \emph{An approximation theorem for the Poisson binomial distribution}, Pacific J.\ Math.\ 10 (1960) (cité de mémoire ; la borne utilisée est redémontrée au lemme~\ref{lem:lecam}).
+\bibitem{LOS2} R.\,J.\ Lemke Oliver, K.\ Soundararajan, \emph{The distribution of consecutive prime biases and sums of sawtooth random variables}, Math.\ Proc.\ Cambridge Philos.\ Soc.\ 168 (2020), no.~1, 149--169.
+\bibitem{Myung} W.\ Myung, \emph{Dirichlet $L$-function asymptotics and modular biases for conditional singular series}, prépublication, Zenodo, 2 décembre 2026, doi:10.5281/zenodo.24746542.
+\bibitem{BFT} W.\ Banks, K.\ Ford, T.\ Tao, \emph{Large prime gaps and probabilistic models}, Invent.\ Math.\ (2023), doi:10.1007/s00222-023-01199-0 ; arXiv:1908.08613.
+\bibitem{Fre} T.\ Freiberg, \emph{Biases in the distribution of primes in short intervals}, arXiv:2609.33692 (2026).
+\bibitem{ZkikLL} M.\ Zkik, \emph{Une loi limite pour les séries singulières de triplets à extrémités fixées : roues, intervalles et non-gaussianité}, prépublication, 2026.
+\end{thebibliography}
+
+\end{document}

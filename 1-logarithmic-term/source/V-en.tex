@@ -1,0 +1,534 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\tolerance=1500 \emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\fS}{\mathfrak S}
+
+\begin{document}
+
+\title[The logarithmic term of fixed-endpoint triple singular series]
+      {The logarithmic term of fixed-endpoint\\
+       triple singular series: the exponent $(1+4/\pi)/3$}
+
+\author{Mourad Zkik}
+\address{Brussels, Belgium}
+\email{mourad.zkik@gmail.com}
+
+\date{25 December 2026}
+
+\subjclass[2020]{11N05, 11L07, 11N37}
+\keywords{Hardy--Littlewood singular series, prime gaps, exponential sums, Kloosterman sums,
+Vinogradov--Korobov method}
+
+\begin{abstract}
+For a finite set $D$ of integers let $\fS(D)$ be the Hardy--Littlewood singular series, and put $M(2n)=\sum_{0<j<2n}\fS(\{0,j,2n\})/\fS(\{0,2n\})$. We propose a proof that
+\[
+M(2n)=2n-\log(2n)+O\bigl(L^{\alpha}\ell^{2\alpha}\bigr),\qquad \alpha=\frac{1+4/\pi}3,\ L=\log n,\ \ell=\log L,
+\]
+for every $n$. The exponent $\alpha=0.757746\ldots$ improves the exponent $8/9$ obtained by Myung for every even gap. The argument follows the product grouping and two-prime method of Uğurdoğan, allows all divisors of the small-prime part of a product, moves the endpoints at an explicit cost and factors the phase prime by prime; averaging each local absolute value produces the constant $4/\pi$. We also obtain $O_A(\ell^4)$ outside $O_A(X/(\log X)^A)$ exceptions on $(X,2X]$. Finally we analyse the limits of the method: its exponent has the form $\kappa(1+\gamma(\lambda-1)/2)$ in three parameters, which matches Myung's conditional exponent $\frac23(1+\kappa_M)$ with $\kappa_M=\gamma(\lambda-1)/2$. We determine what each parameter must reach for the exponent $3/4$ and relate the first one to the Vinogradov--Korobov barrier for short exponential sums. Appendix~A lists the steps that should be checked first, together with the numerical checks performed.
+\end{abstract}
+
+\maketitle
+
+
+\section{Statement and context}
+
+Write $\nu_p(D)$ for the number of residue classes modulo $p$ occupied by a finite set $D\subset\mathbb Z$, and
+\[
+\fS(D)=\prod_p\frac{1-\nu_p(D)/p}{(1-1/p)^{|D|}},\qquad
+M(2n)=\sum_{0<j<2n}\frac{\fS(\{0,j,2n\})}{\fS(\{0,2n\})}.
+\]
+
+\begin{theorem}[proposed]\label{thm:main}
+As $n\to\infty$, with $L=\log n$ and $\ell=\log L$,
+\[
+M(2n)=2n-\log(2n)+O\bigl(L^{\alpha}\ell^{2\alpha}\bigr),\qquad \alpha=\frac{1+4/\pi}{3}=0.757746\ldots
+\]
+\end{theorem}
+
+\begin{corollary}
+$(M(2n)-2n)/\log(2n)\to-1$ for every sequence of even gaps $2n\to\infty$.
+\end{corollary}
+
+No primality condition is imposed on the endpoints, and nothing is asserted about actual prime counts: the statement concerns the singular-series model only.
+
+\paragraph{Prior work.} Uğurdoğan \cite{Ug} introduced the method we follow and proved the analogous asymptotic along the dyadic family $2n=6\cdot2^j$ with exponent $8/9+\varepsilon$. Myung \cite{My} extended it to every even $h\ge4$ and proved $\Sigma_3(h)=h-\log h+O((\log 3h)^{8/9}(1+\log\log 3h)^B)$, which already implies the corollary. The contribution of the present paper is therefore the exponent: $0.7577$ instead of $0.8889$. Myung lists the improvement of his pointwise exponent below $8/9$ as an open problem \cite[Sect.~11]{My}. We make no claim of priority beyond this. A preliminary version of this work, dated 24 December 2026, obtained the exponent $8/9$ independently of \cite{My}.
+
+\paragraph{Structure.} Sections~\ref{sec:reduction}--\ref{sec:summation} prove Theorem~\ref{thm:main}; the main new step is in Sections~\ref{sec:endpoints}--\ref{sec:cofactor}. Section~\ref{sec:exceptional} proves the exceptional-set bounds. Section~\ref{sec:limits} analyses the limits of the method and Section~\ref{sec:threequarter} records what is known about the target $L^{3/4}$. Appendix~\ref{app:check} lists the steps to be checked first.
+
+\paragraph{Conventions.} $e(x)=\exp(2\pi ix)$, $e_t(x)=e(x/t)$, $\rho(x)=1-2\{x\}$ for $x\notin\mathbb Z$ and $\rho=0$ on $\mathbb Z$. A bar denotes an inverse modulo the indicated denominator, taken as $0$ modulo $1$. $P^+(k)$ and $P^-(k)$ are the largest and smallest prime factors of $k$, with $P^+(1)=1$, $P^-(1)=\infty$. The letter $C$ may increase by an absolute amount at each occurrence. All estimates are for $n$ sufficiently large. We set throughout
+\[
+\lambda=\frac4\pi=\int_0^1|1+e(x)|\,dx,\qquad V=L^{1/3},\quad Y=\e^{V},\quad R=C_0L^{2/3}\ell^{1/3},
+\]
+with $C_0$ a sufficiently large absolute constant.
+
+\section{Reduction to a weighted tooth sum}\label{sec:reduction}
+
+Only $j=2i$ contributes, with a factor $2$ at the prime $2$. At an odd prime $p$ the local ratio equals
+\[
+\begin{cases}(p-3)\lambda_p+\lambda_p(\ind_{p\mid i}+\ind_{p\mid n-i}), & p\nmid n,\\ v_p+\eta_p\ind_{p\mid i}, & p\mid n,\end{cases}
+\]
+where $\lambda_p=p/((p-1)(p-2))$, $v_p=1-(p-1)^{-2}$ and $\eta_p=p/(p-1)^2$,
+as one sees by counting occupied classes before and after inserting $2i$. Expanding the product, the indicators select three pairwise coprime odd squarefree divisors $k,t,h$ with $h\mid n$, $(kt,n)=1$, and $3\mid kt$ if $3\nmid n$. Put $m=n/h$. The coefficient on this support is
+\[
+W=C_n\,r(k)r(t)g(h),\qquad C_n=c_3\prod_{p>3,\,p\nmid n}(p-3)\lambda_p\prod_{p>3,\,p\mid n}v_p\ll1,
+\]
+where $c_3=3/2$ if $3\nmid n$ and $3/4$ otherwise; $r,g$ are multiplicative, supported on odd squarefree integers, with $r(3)=1$, $r(p)=1/(p-3)$ for $p>3$, and $g(p)=1/(p-2)$; $W=0$ elsewhere.
+
+The number $N$ of positive solutions of $kx+ty=m$ satisfies
+\[
+2N=\frac{2m}{kt}+\rho(m\bar k/t)+\rho(m\bar t/k)-\ind_{k=1}-\ind_{t=1}.
+\]
+Indeed the least nonnegative residues for $x,y$ give the nonnegative count $1+m/(kt)-\{m\bar k/t\}-\{m\bar t/k\}$, and the axes are removed using $(m,kt)=1$. Locally $(p-3)\lambda_p+2\lambda_p/p=v_p+\eta_p/p=1$, so $\sum W/(hkt)=1$ by absolute convergence. Since $N=0$ when $\max(k,t)>n$, symmetry gives
+\begin{equation}\label{eq:decomp}
+M(2n)=2n-2A_n+2S_n-E_n,\qquad E_n=2n\!\!\sum_{\max(k,t)>n}\!\frac W{hkt},
+\end{equation}
+\[
+A_n=\sum_{t\le n,\,h}W(1,t,h),\qquad S_n=\sum_{k,t\le n,\,h}W(k,t,h)\,\rho(m\bar k/t).
+\]
+The product expansion is justified first at a finite cutoff: only divisors at most $n$ contribute to the count, and the remaining free factors converge.
+
+\section{Uniform elementary estimates}\label{sec:elementary}
+
+For $a\le n^2$ expand $b\,r(b)\ind_{(b,a)=1}=(1*\beta)(b)$, optionally inserting $\ind_{3\mid b}$ on the left. Then
+\begin{equation}\label{eq:beta}
+\sum_i|\beta_i|\,i^{-3/4}\ll\exp(CL^{1/4}),\qquad \sum_i|\beta_i|\,i^{-1+1/\ell}\ll\ell^C.
+\end{equation}
+The local polynomial is $(1-z)(1+pr(p)z)$ at $p>3$, $p\nmid a$, and $1-z$ at primes of $a$; the factors at $2$ and $3$ have bounded coefficients. The unrestricted absolute product converges at exponent $3/4$. For primes of $a$ up to $L$ use $\sum_{j\le L}j^{-3/4}\ll L^{1/4}$ or $p^{1/\ell}\le\e$ with Mertens' estimate; there are $O(L/\ell)$ larger prime factors. For $a=1$ the first norm is bounded. Summing $1/b$ over multiples of $i$ on dyadic blocks gives
+\[
+\sum_{x<b\le2x}r(b)\ll1,\qquad\sum_{b\le x}r(b)\ll\log(2x),\qquad\sum_{b>x}r(b)/b\ll1/x.
+\]
+Hence $E_n\ll1$ since $\sum g(h)/h<\infty$; the same prime split gives $\sum_{h\mid n}g(h)\ll\ell^C$ and $\sum_{h\mid n}g(h)h^{1/4}\ll\exp(CL^{1/4})$.
+
+\paragraph{The coefficient on the axis.} Expand $t\sum_hW(1,t,h)=(1*\beta')(t)$. The local polynomials are $1-z$ at $2$, $(1-z)p/(p-1)$ at odd $p\mid n$, and $(1-z)\lambda_p(p-3+pz)$ elsewhere, so \eqref{eq:beta} holds for $\beta'$ (the extra factors at $p\mid n$ cost $\ell^C$). At $z=1/p$ every odd factor equals one. Therefore
+\[
+A_n=\sum_{i\le n}\frac{\beta'_i}i\sum_{j\le n/i}\frac1j=\tfrac12\log n+O(\ell^C),
+\]
+the tail being controlled by $\sum|\beta'_i|(1+\log i)/i\ll\ell^C$. It remains to estimate $S_n$. Dropping $h>n^{0.01}$ costs $\ll L^2n^{-1/400}\exp(CL^{1/4})=o(1)$, so $m\ge n^{0.99}$.
+
+\section{Short moduli and completion}\label{sec:short}
+
+For $t\le Y^{10}$, the range $k\le t$ costs $O(V^2\ell^C)$ absolutely. For $k>t$ expand $k=ij$ by \eqref{eq:beta} with $a=nt$, keeping $(ij,t)=1$. On $t/i<j\le t$ the harmonic cost is $O(1+\log i)$; above $t$ each complete period cancels by reflection, giving $O(1)$ by partial summation. The total is $O(V\ell^C)$. The tooth at $t=1$ vanishes. In every expansion we impose $3\mid kt$ when required, by restricting the expanded variable if the other is prime to $3$.
+
+\begin{lemma}\label{lem:K4}
+For a prime $p$ let $K_p(a,b)=\sum_{x\not\equiv0}e_p(ax+b\bar x)$. Then $\sum_{a,b\bmod p}|K_p(a,b)|^4\le3p^4$. Consequently, for squarefree $t$, $|K_t(a,b)|\ll_\varepsilon t^{3/4+\varepsilon}(a,b,t)^{1/4}$, and for $(A,t)=1$ and any interval $J$,
+\[
+\sum_{j\in J,\,(j,t)=1}\rho(A\bar j/t)\ll_\varepsilon t^{3/4+\varepsilon}.
+\]
+\end{lemma}
+
+\begin{proof}
+By orthogonality the fourth moment counts pairs with equal sums and equal reciprocal sums. For nonzero sum the products agree, leaving at most two choices for the second pair; for zero sum there are $(p-1)^2$ possibilities. If $ab\ne0$, scaling gives $p-1$ equal values with the same product; if exactly one coefficient vanishes the sum is $-1$. The bound for squarefree $t$ follows by the Chinese remainder theorem, absorbing the constant per prime into $t^\varepsilon$. For the last claim remove complete periods; the normalized Fourier coefficients of the remaining interval and of the tooth are $O(1/|l|)$ at nonzero centred frequencies, the constant coefficient of the tooth vanishes, and the constant interval term cancels by reflection. Sum using $\sum_{1\le l\le t}(l,t)^{1/4}/l\ll\log(2t)\sum_{d\mid t}d^{-3/4}$.
+\end{proof}
+
+\section{Removing large variables}\label{sec:large}
+
+Partition $Y^{10}<t\le n$ into blocks $I_B\subset(B,2B]$, restarting at $\e^R$, at $n^{0.51}$ and at each boundary of Section~\ref{sec:partition}, and put $K=B^{0.85}$. For $k>K$ repeat the expansion of Section~\ref{sec:short}. With $H_\beta=\sum|\beta_i|i^{-3/4}$, the part $i>B^{0.02}$ costs $O(LB^{-0.005}H_\beta)$. Otherwise Lemma~\ref{lem:K4} and partial summation from $K/i$ against $1/(ij)$ give $\ll_\varepsilon B^{3/4+\varepsilon}K^{-1}\sum_{i\le B^{0.02}}|\beta_i|\ll_\varepsilon B^{-0.085+\varepsilon}H_\beta$. Both errors sum to $o(1)$ by \eqref{eq:beta}, since $\log B\ge10V$.
+
+\begin{lemma}[shifted reciprocal sums; cf.\ {\cite[Lemma 3.2]{Ug}}]\label{lem:recip}
+For $P\ge2^{24}$, $F\ge4$, $0\le\theta<1$ and an interval $I\subset(P,2P]$,
+\[
+\sum_{x\in\mathbb Z,\ x+\theta\in I}e\bigl(F/(x+\theta)\bigr)\ll P\exp\bigl(-c\log^3P/\log^2F\bigr)+P^2/F .
+\]
+\end{lemma}
+
+\begin{proof}
+For $F<P^{3/2}$ use the first-derivative test \cite[Lemma 2]{Su} with parameter $F/(8P^2)$; the derivative has modulus between $F/(4P^2)$ and $F/P^2$. Otherwise let $a=\log F/\log P$ and $J=\lfloor24a\rfloor$. On $[P-\theta,2P-\theta]$ the normalized $j$-th derivative has modulus $D_j=F/(x+\theta)^{j+1}$, and
+\[
+D_{J+1}\le P^{-23(J+1)/24},\qquad P^{-17j/18}\le D_j\le P^{-j/3}\quad(3a/2<j\le3a),
+\]
+because $2P\le P^{25/24}$ and $a-25/24\ge7j/72$ for these $j$. Their number is at least $1.5a-1\ge J/32$. Karatsuba's lemma \cite[Lemma 1]{Su} with constants $1/32,23/24,17/18,1/3$ gives $O(P^{1-\gamma_0/J^2})$ for an absolute $\gamma_0>0$, uniformly in the order and the shift.
+\end{proof}
+
+\begin{remark}[a self-contained intermediate range]
+In the range of amplitudes not covered by the first-derivative test, Karatsuba's lemma may be
+replaced by a fixed number of van der Corput differences. With $H=10^4L^{2/3}\ell^{1/3}$, for
+$\e^{H/2}\le N\le3X$, $D=|Y|/N\in[\e^{H/2},N^4)$, $0\le\beta\le1$ and $I\subset[N,2N]$, sixteen
+differences with steps $\theta P\le h_i\le P$, $P=N(\e^{H/8}/D)^{1/16}$, $\theta=\e^{-H/1024}$, give
+$N^{-1}\sum_{j\in I}e(Y/(j+\beta))\ll\exp(-H/2^{26})$ with an absolute constant: the sixteenth
+derivative of the phase lies between $17!\,\e^{7H/64}/(4^{18}N)$ and $2\cdot17!\,\e^{H/8}/N$, so the
+increments stay in $(0,1/2)$ and partial summation applies, and the descending recursion
+$S_i^2\le C(P^{-1}+\theta+S_{i+1})$ closes at $S_0\ll\theta^{1/2^{16}}$. The bound is $o(L^{-100})$ only
+for $L>5.5\cdot10^8\ell$; like every statement here it is purely asymptotic.
+\end{remark}
+
+\section{Summing the long moduli}\label{sec:long}
+
+For $k\le K$ expand $t=ij$ by \eqref{eq:beta} with $a=nk$. For $(i,k)=1$ write $j=b+kx$ in a unit class. Reciprocity gives $m\bar k/t\equiv m/(kt)-m\bar t/k\pmod1$, and the second term is constant within the progression (for $k=1$ take $b=0$).
+
+\paragraph{Blocks with $\e^R\le B<n^{0.51}$.} Discard $i>B^{0.02}$ as before. At frequency $1\le l\le L^{10}$ take
+\[
+P=B/(ik)\ge B^{0.13},\qquad F=lm/(ik^2),\qquad P/F\le n^{-0.0465},\qquad\log F\le2L.
+\]
+Choose $C_0$ so that $c(0.13C_0)^3/4>15$; Lemma~\ref{lem:recip} gives $O(PL^{-12})$ per frequency. Erdős--Turán and bounded variation give $O(PL^{-9})$ on each partial progression for the tooth; weighting by $1/t$ over at most $k$ classes costs $O(L^{-9}/i)$; summing over coefficients, $k$, $h$ and blocks gives $o(1)$.
+
+\paragraph{Blocks with $B\ge n^{0.51}$.} Use all $i$ and replace each progression by its integral with density $1/(ik)$. For $z=mib\bmod k$ the variation of $x^{-1}\rho((m/x-z)/k)$ on the block is $O((1+m/(kB))/B)$, so the error over classes is $\ll\min(1/i,k/B+m/B^2)\le i^{-3/4}(k/B+m/B^2)^{1/4}$, of total cost $O(H_\beta n^{-0.005})$. The shifts permute the units; Möbius inversion and $\sum_{z\bmod q}\rho((u-z)/q)=\rho(u)$ give the main term
+\[
+\sum_{(i,k)=1}\frac{\beta_i}{i}\,\frac1k\sum_{b\mid k}\mu(b)\int_{I_B}\rho\Bigl(\frac m{bx}\Bigr)\frac{dx}x,
+\]
+and the substitution $u=m/(bx)$ with the bounded primitive $\{u\}(1-\{u\})$ shows that each integral is $O(\min(1,bB/m))$. Summing over $k,h$ and blocks gives $O(\ell^C)$.
+
+\section{Partition of the middle range}\label{sec:partition}
+
+In $10V<\log t\le R$ take ranges $T<\log t\le T'=\min(2T,R)$, starting at $10V$ and doubling $T$. Dyadic $t$-blocks restart at each boundary, with $B<t\le2B$, $w=\log B$ and $k\le K=B^{0.85}$. Define
+\[
+H=\lceil\sqrt{T\ell^3}\,\rceil,\qquad J=\lceil T/20\rceil,\qquad D=\lceil21\ell^3\rceil ,
+\]
+so that eventually $D<H<J$. For the two largest prime factors $p>q$ of $k$ write $u=\lfloor\log p\rfloor$, $v=\lfloor\log q\rfloor$ (zero for missing entries), and $k=dpq$ with $q>P^+(d)$.
+
+\begin{itemize}[leftmargin=*]
+\item If $v\ge H$, or if $u\ge J$ and $v\ge D$, then $uv\ge T\ell^3$ and Section~\ref{sec:bilinear} applies: these tests depend only on the two classes, $uv/w\ge\ell^3/2$, and both primes exceed $3$. The total cost is $o(1)$.
+\item If $u\ge J$ and $v<D$, remove the largest prime. The remaining factors are below $\e^D$ and have total $r$-mass $O(D)$; the removed prime costs $O(\ell)$ in harmonic mass up to $\e^{2T}$. Overall this costs $O(R\ell^C)$.
+\item The remaining $k$ have $u<J$, $v<H$, hence a unique representation $k=Pb$ with $P=1$ or $P$ prime in $[\e^H,\e^J)$, and every prime factor of $b$ below $\e^H$. Every divisor formed from the small primes is allowed, subject to $k\le K$; this last restriction is removed in Section~\ref{sec:endpoints}.
+\end{itemize}
+
+\section{Growing orders and bilinear sums}\label{sec:bilinear}
+
+For $w=\log B\in[T,2T]$ the classes of the first case satisfy $\ell^3/2\le v\le u\le0.85w$ and $uv/w\ge\ell^3/2$. For each class $u$ use the primes in $[\e^u,\e^{u+1})$ and let $N_u=\lceil C\e^u/u\rceil$ bound their number. Take $j=\lceil3w/(4u)\rceil$. For $B<t\le2B$ let $J_u(t)$ be the number of ordered pairs of $j$-tuples of class primes coprime to $t$ with equal sums of inverses modulo $t$, divided by $N_u^{2j}$.
+
+\begin{lemma}\label{lem:Ju}
+Uniformly for $\ell^3/2\le u\le0.85w$, $B^{-1}\sum_{B<t\le2B}J_u(t)\le\exp((-3/4+o(1))w)$. Consequently all but $O(B\e^{-0.08w})$ moduli $t\in(B,2B]$ satisfy $J_u(t)\le\e^{-0.65w}$ for every class $u$.
+\end{lemma}
+
+\begin{proof}
+For equal rational sums of reciprocals, clear the distinct primes and reduce modulo each; multiplicities agree since $\e^u>j$, and the contribution is $O(j!N_u^{-j})$ with $j\log(2ju)=o(w)$. Otherwise clearing denominators gives a nonzero integer of size at most $2j\exp(2j(u+1))=\exp(O(w))$, which every eligible $t$ divides; the divisor bound gives $\exp(o(w))$ choices, so these terms contribute $\exp((-1+o(1))w)$. Markov's inequality and a union over $O(w)$ classes conclude. Bad moduli cost $o(1)$ since $r(t)\ll w^C/B$ and all other masses are polynomial in $L$.
+\end{proof}
+
+\begin{lemma}\label{lem:bilinear}
+Fix $d,h$ and a good modulus $t$ with $(md,t)=1$, put $s=\lceil3w/(4v)\rceil$, $f=lm\bar d\bmod t$ with $1\le l\le L^{30}$, and for coefficients bounded by one let
+\[
+Z=(N_uN_v)^{-1}\sum_{p,q}\alpha_p\beta_q\,e_t(f\bar p\bar q).
+\]
+Then $|Z|\le\e^{-0.02uv/w}$, which is smaller than any fixed power of $L^{-1}$ when $uv/w\ge\ell^3/2$.
+\end{lemma}
+
+\begin{proof}
+Let $\mu_u(x)$ count differences of two $j$-term sums of inverses equal to $x$ modulo $t$, normalized by $N_u^{2j}$, and define $\mu_v$ using $s$. These measures have mass at most one, and Cauchy's inequality gives $\mu_u(x)\le\mu_u(0)=J_u(t)$. Take the $2j$-th power by Hölder in $q$ (dropping $\beta_q$) and sum over $q$ before taking absolute values. With $G(x)=N_v^{-1}\sum_qe_t(fx\bar q)$,
+\[
+|Z|^{2j}\le\sum_x\mu_u(x)|G(x)|,\qquad |Z|^{4js}\le J_u(t)\sum_x|G(x)|^{2s}=t\,J_u(t)\!\!\sum_{fy\equiv0\ (t)}\!\!\mu_v(y),
+\]
+by Hölder with the measure $\mu_u$ and orthogonality. Since $(f,t)=(l,t)$ the last expression is at most $tL^{30}J_u(t)J_v(t)\le\e^{-0.28w}$. As $js\le2.56w^2/(uv)$, we get $|Z|\le\e^{-0.28w/(4\cdot2.56w^2/(uv))}\le\e^{-0.02uv/w}$.
+\end{proof}
+
+\paragraph{Moving boundary.} Restrict to rectangles of primes. The conditions involving $n,t,d$, the prime thresholds and $q>P^+(d)$ separate. Scale $r(p),r(q)$ by their bounds $O(\e^{-u}),O(\e^{-v})$; weighted Erdős--Turán at order $\lfloor L^{30}\rfloor$ gives a tooth sum $O(L^{-30}/(uv))$ on every rectangle. For fixed $p$ the admissible $q$ satisfy $q<p$ and $dpq\le K$; on each monotone piece split the ordered $p$ into at most $G_0=\lceil L^{12}\rceil$ groups and freeze each prefix at one row per group. The rectangles cost $O(G_0L^{-30}/(uv))$ and the changes of prefix cost $O((N_u/G_0+1)N_v\e^{-u-v})\ll L^{-12}/(uv)$. Summing over $d\le K$ (mass $O(L)$), classes ($\sum_{u,v\le R}1/(uv)\ll\ell^2$), $O(R)$ blocks and $h\mid n$, the moving-boundary contribution is $O(RL^{-11}\ell^C)=o(1)$.
+
+\section{Moving the endpoints before regrouping}\label{sec:endpoints}
+
+Fix $h\mid n$, $m=n/h$, and $P$ as in Section~\ref{sec:partition} with $(P,n)=1$; all sums run over odd squarefree products. Put $E=\e^T$, $E'=\e^{T'}$. For any fixed $a_0>0$,
+\[
+\sum_{\substack{b>\e^{a_0T}\\ P^+(b)<\e^H}}r(b)\le\e^{-a_0T/H}\prod_{p<\e^H}\bigl(1+r(p)p^{1/H}\bigr)\ll\e^{-a_0T/H}H^C,
+\]
+which is negligible against every fixed power of $L^{-1}$ since $T/H\gg\sqrt T/\ell^{3/2}$. For $b\le\e^{T/20}$ we have $Pb\le\e^{T/10+1}<K$, so the restriction $k\le K$ may be dropped at negligible cost.
+
+Now replace $E<t\le E'$ by $E<bt\le E'$. For fixed $b$ the symmetric difference lies in $(E/b,E]\cup(E'/b,E']$, of $r$-mass $O(1+\log b)$. The absolute error for fixed $P,h$ is therefore
+\[
+\ll\sum_{P^+(b)<\e^H}r(b)(1+\log b)\ll H\Bigl(1+\sum_{p<\e^H}r(p)\log p\Bigr)\ll H^2 .
+\]
+The tooth is bounded by one, so this cost is paid once, before any Fourier analysis. Summing $r(P)$ and $g(h)$ costs $\ell^C$, and summing $H^2$ over geometric ranges costs $O(R\ell^3)$.
+
+Set $y=bt$; let $a$ be the product of the primes of $y$ below $\e^H$ and $s=y/a$. The remaining restrictions ($(y,nP)=1$, squarefree, odd, $3\mid Py$ if $3\nmid n$) do not depend on $b\mid a$, and $r(b)r(t)=r(y)$.
+
+\section{Exact factorization and absolute mass}\label{sec:factor}
+
+At frequency $l\ge1$ the phase is $e_t(lm\overline{Pb})$. Put $z=Py$. By reciprocity and the Chinese remainder theorem,
+\[
+e_t(lm\overline{Pb})=e(lm/z)\,e_P(-lm\bar y)\prod_{p\mid b}e_p\bigl(-lm\,\overline{z/p}\bigr),
+\]
+with the factor at $P=1$ equal to one. Summing over all $b\mid a$ gives the product of the factors $1+e_p(-lm\,\overline{z/p})$: this uses a complete divisor sum, not an independence assumption. For each $a$ define the nonnegative periodic function
+\[
+G_a(s)=\ind_{(s,a)=1}\prod_{p\mid a}\bigl|1+e_p\bigl(-lm\,\overline{P(a/p)s}\bigr)\bigr| .
+\]
+The absolute value of the frequency sum, with $r(P)$ and $C_ng(h)$ removed, is at most
+\[
+\sum_ar(a)\sum_{\substack{E/a<s\le E'/a\\ P^-(s)\ge\e^H}}r(s)G_a(s),
+\]
+where $(a,nP)=1$; restrictions on $s$ are dropped only after taking absolute values. The terms $a>\e^{T/10}$ cost $\ll T\e^{-T/(10H)}H^C$ since $G_a\le2^{\omega(a)}$. For the discrepancy term the original positive mass is $O(TH)$, so at order $\lceil H\rceil$ the mass divided by the order is $O(T)$.
+
+\section{The rough cofactor}\label{sec:cofactor}
+
+\begin{lemma}\label{lem:cofactor}
+Put $Z=\e^H$, $X=E/a$, $Y=E'/a$, $A=2^{\omega(a)}$, and let $\overline G_a$ be the mean of $G_a$ over all residues modulo $a$. For $a\le\e^{T/10}$,
+\[
+\sum_{\substack{X<s\le Y\\ P^-(s)\ge Z}}r(s)G_a(s)=(T'-T)\,\overline G_a\,D_a+O\bigl(A(1+T)\e^{-0.8T/H}H^C\bigr),
+\]
+\[
+D_a=\frac a{\varphi(a)}\prod_{p<Z}\Bigl(1-\frac1p\Bigr)\prod_{p\ge Z}\Bigl(1+\frac2{p(p-3)}\Bigr)\ll\frac a{H\varphi(a)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $s\,r(s)\ind_{P^-(s)\ge Z}=(1*\beta)(s)$. The local polynomial of $\beta$ is $1-z$ below $Z$ (including $2$) and $(1-z)(1+pz/(p-3))$ at $p\ge Z$; with $\delta=1/H$ one has $\sum_d|\beta(d)|d^{-1+\delta}\ll H^C$ (use $p^\delta\le\e$ and Mertens for small primes; the other nonconstant terms are $O(p^{-2+\delta}+p^{-2+2\delta})$). Divisors with $(d,a)>1$ vanish; otherwise multiplication by $d$ permutes the period and
+\[
+\sum_{X/d<j\le Y/d}\frac{G_a(dj)}j=\overline G_a\log(Y/X)+O\bigl(A\min(1+T,ad/X)\bigr),
+\]
+the first bound from the harmonic sum, the second by partial summation since the summatory function differs from its linear mean by $O(aA)$. Multiply by $\beta(d)/d$ and sum over all $d$: the error is $\ll A(1+T)(a^2/E)^\delta H^C\le A(1+T)\e^{-0.8T/H}H^C$. The signed main coefficient is the product at $z=1/p$ omitting primes of $a$, which equals $D_a$ up to a factor $1+O(1/Z)$.
+\end{proof}
+
+\section{Local average and the constant $4/\pi$}\label{sec:local}
+
+As $s$ runs over units modulo $a$, the inverse residues are uniformly distributed on each local unit group by the Chinese remainder theorem. Since $(m,a)=1$,
+\[
+\frac a{\varphi(a)}\,\overline G_a=\prod_{p\mid a}B_p(l),\qquad B_p(l)=\frac1{p-1}\sum_{j=1}^{p-1}|1+e_p(lj)| .
+\]
+For $p\mid l$ the factor is $2$; otherwise the Riemann sum of bounded variation gives
+\[
+B_p(l)=\int_0^12|\cos\pi x|\,dx+O(1/p)=\lambda+O(1/p),\qquad\lambda=\frac4\pi .
+\]
+For $1\le l\le\lceil H\rceil$ the primes of $l$ cost $\ell^C$ by Mertens, hence
+\[
+\sum_ar(a)\prod_{p\mid a}B_p(l)\le\prod_{2<p<\e^H}\bigl(1+r(p)B_p(l)\bigr)\ll H^\lambda\ell^C .
+\]
+With Lemma~\ref{lem:cofactor} this gives the frequency bound $O(TH^{\lambda-1}\ell^C)$. Weighted Erdős--Turán and the mass bound of Section~\ref{sec:factor} preserve it up to powers of $\ell$; restoring $r(P)$, $C_n$, $g(h)$ costs $\ell^C$. Including the endpoint cost, a range costs
+\[
+\ll\ell^C\bigl(H^2+TH^{\lambda-1}\bigr)\ll T^{(1+\lambda)/2}\ell^C .
+\]
+Summing geometrically up to $R$ already gives the weaker bound $O(L^{(1+4/\pi)/3}\ell^C)$ for the middle range.
+
+\section{Adaptive threshold and summation}\label{sec:summation}
+
+We refine Sections~\ref{sec:partition}--\ref{sec:local} to obtain the secondary factor $\ell^{2\alpha}$. Contributions $O(L^{2/3}\ell^C)$ are negligible for every fixed $C$. Let $B_0=10^6$ and
+\[
+H_0=\lceil\sqrt{B_0T\ell}\,\rceil,\qquad J=\lceil T/20\rceil,\qquad D=\lceil21B_0\ell\rceil .
+\]
+Keep the treatment of $u\ge J$ with the new $D$. For $u<H_0$ take $P=1$, $H=H_0$. For $H_0\le u<J$ choose $i\ge0$ with $2^iH_0\le u<2^{i+1}H_0$ and put $H_i^*=\lceil H_0/2^{i+1}\rceil$; if $v\ge H_i^*$ use the two-prime argument, otherwise take $P$ to be the largest prime and $H=H_i^*$. Each prime band has $\sum_Pr(P)\ll1$.
+
+\paragraph{Moving orders.} In both two-prime regions $uv/w\ge B_0\ell/4$, so each class index is at least $B_0\ell/4$. For $j=\lceil3w/(4u)\rceil$ we have $ju\le1.60w$, $\log(2ju)\le2\ell$, hence $\log(j!N_u^{-j})\le-ju+j\log(2ju)\le-0.74w$. The unequal rational sums contribute $\exp((-1+o(1))w)$; Markov at $\e^{-0.65w}$ leaves $O(B\e^{-0.08w})$ bad moduli, and Lemma~\ref{lem:bilinear} gives $|Z|\le L^{-B_0/200}$, sufficient at every frequency.
+
+\paragraph{Averaging the frequency losses.} For each retained band $H\gg B_0\ell$ and $H\le H_0$; the tail and endpoint estimates hold uniformly since $T/H_0$ grows faster than $\ell$. With $U_n=\prod_{p\mid n,\,p>2}(1+g(p))$ and $F(l)=\prod_{p\mid l}(1+C_1/p)$,
+\[
+U_n\prod_{2<p<\e^H,\ p\nmid n}\bigl(1+r(p)B_p(l)\bigr)\ll H^\lambda F(l),\qquad \sum_{l\le H}\frac{F(l)}l\le(1+\log H)\prod_p\Bigl(1+\frac{C_1}{p^2}\Bigr)\ll\ell .
+\]
+Hence the weighted frequency contribution after summing over $l$ is $O(TH^{\lambda-1}\ell)$ per band, and the mass term costs $O(T\ell^C)$.
+
+\paragraph{Summation.} Since $\lambda>1$, $H_0^{\lambda-1}+\sum_i(H_i^*)^{\lambda-1}\ll H_0^{\lambda-1}$. There are $O(\ell)$ bands and the endpoint costs sum to $O(H_0^2\ell^C)=O(T\ell^C)$, so a range costs $\ll T\ell^C+T^{(1+\lambda)/2}\ell^{1+(\lambda-1)/2}$. Summing geometrically up to $R$,
+\[
+O\bigl(R\ell^C+R^{(1+\lambda)/2}\ell^{(1+\lambda)/2}\bigr)=O(L^\alpha\ell^{2\alpha}) .
+\]
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Part of $S_n$ & Bound up to factors $\ell^C$\\\midrule
+$t\le Y^{10}$ & $V^2$\\
+$t>Y^{10}$, $k>K$ & $o(1)$\\
+$t>\e^R$, $k\le K$ & $1$\\
+middle range, two prime classes & $o(1)$\\
+middle range, $u\ge J$, $v<D$ & $R$\\
+moving both endpoints & $R$\\
+complete small-prime divisor sums & $R^{(1+\lambda)/2}$\\\bottomrule
+\end{tabular}\end{center}
+
+With $V=L^{1/3}$, $R=C_0L^{2/3}\ell^{1/3}$ and \eqref{eq:decomp}, this proves Theorem~\ref{thm:main}. The steps that most need independent checking are the moving endpoints (Section~\ref{sec:endpoints}), the complete-divisor identity (Section~\ref{sec:factor}), the uniformity of the period estimate for the cofactor (Lemma~\ref{lem:cofactor}) and the two-prime argument (Section~\ref{sec:bilinear}).
+
+\section{Exceptional sets}\label{sec:exceptional}
+
+Let $X<n\le2X$, $L_*=\log(2X)$, $\ell_*=\log L_*$ and $Q=\exp(C_0L_*^{2/3}\ell_*^{1/3})$.
+
+\begin{lemma}[second moment]\label{lem:second}
+For fixed $k$ and a set $\mathcal T$ of odd squarefree $t\in(Z,Q]$ coprime to $k$, put $f_t(m)=\ind_{(m,t)=1}\rho(m\bar k/t)$ and $F_k=\sum_{t\in\mathcal T}r(t)f_t$. For $t,u\in\mathcal T$ with $d=(t,u)$, $b=t/d$, $c=u/d$, the mean over a common period satisfies $|\mathbb E f_tf_u|\le\tau(b)\tau(c)/(bc)$; consequently the complete-period mean square of $F_k$ is $\ll_\eta Z^{-1+\eta}$ for $0<\eta<1$, and on any interval of length $N$ the incomplete periods cost $O(Q^2\log^2(2Q)/N)$.
+\end{lemma}
+
+\begin{proof}
+On a common period the two residues conditional on $m\bmod d$ are independent uniform lifts. The conditional mean of $f_t$ vanishes on nonunit classes; otherwise multiplication by $\bar k$ permutes the lifts, and inserting $\sum_{e\mid(x,b)}\mu(e)$, the multiples of $e$ give $b/e$ equally spaced points whose tooth sum has modulus at most one. Then use $\ind_{db>Z}\le(db/Z)^{1-\eta}$ and multiplicativity: $Z^{-1+\eta}\sum_dr(d)^2d^{1-\eta}\sum_br(b)\tau(b)b^{-\eta}\sum_cr(c)\tau(c)/c\ll_\eta Z^{-1+\eta}$.
+\end{proof}
+
+\begin{theorem}[proposed]\label{thm:exc}
+For every fixed $A>0$, $M(2n)=2n-\log(2n)+O_A(\ell_*^4)$ for all $n\in(X,2X]$ outside $O_A(X/L_*^A)$ exceptions.
+\end{theorem}
+
+\begin{proof}
+Let $S^*$ be the part of $S_n$ with $Z<t\le Q$, $h\le(2X)^{0.01}$; for fixed $h,k$ put $n=hm$ and impose $(t,hk)=1$ in the set of moduli, $(t,m)=1$ in $f_t$, splitting according to $3\mid n$. Lemma~\ref{lem:second} and the triangle inequality give
+\[
+\|S^*\|_2\ll_\eta\sum_{k\le2X}r(k)\sum_{h\le(2X)^{0.01}}\frac{g(h)}{\sqrt h}\Bigl(Z^{-(1-\eta)/2}+Q\log(2Q)\sqrt{h/X}\Bigr)\ll_\eta L_*Z^{-(1-\eta)/2}+X^{-0.4}.
+\]
+The range $t>Q$ costs $O(\ell_*^2)$ by Sections~\ref{sec:large}--\ref{sec:partition}; Section~\ref{sec:short} with cutoff $Z$ costs $O(\ell_*\log^2(2Z)+\ell_*^3\log(2Z))$. Take $\eta=1/2$, $Z=L_*^{2A+6}$ and apply Chebyshev's inequality.
+\end{proof}
+
+The same circle of ideas gives a localisation of the obstruction, of which we give a sketch, and a count of local exceptional sets, which we state without proof and do not use. Put $b=(1+\lambda)/2$, $\theta=3/(4b)=0.659851\ldots$, $B=L^\theta/\ell$ and $\Delta(n)=M(2n)-2n+\log(2n)$.
+
+\begin{proposition}[localisation of the obstruction]\label{prop:local}
+Let $S(B,R;n)$ be the part of $S_n$ with $\e^B<t\le\e^R$. Then uniformly $\Delta(n)=2S(B,R;n)+O(L^{3/4})$.
+\end{proposition}
+
+\begin{proof}[Sketch]
+Above $\e^R$ Sections~\ref{sec:large}--\ref{sec:long} apply; for $t\le\e^B$ truncate Section~\ref{sec:summation} at $B$, which costs $O(L^{2/3}\ell^C+B\ell^C+(B\ell)^b)=O(L^{3/4})$ since $(B\ell)^b=L^{3/4}$.
+\end{proof}
+
+\begin{proposition}[local exceptional sets; stated without proof]
+On every interval $I\subset(X,2X]$ of length $N$ with $L^{9/10}\le\log N\le\log X$,
+\[
+\#\{n\in I:|\Delta(n)|>CL^{3/4}\}\le N^{1/2}\exp\bigl(O(R+(\log N)^2\ell/B^2)\bigr)=N^{1/2+o(1)} .
+\]
+\end{proposition}
+
+The proof uses even moments $\mathbb E|F_k|^j\le D^{-j/2}\exp(O(j^2\log\log 3D))$ on full periods for moduli in $(D,2D]$, transferred to short intervals through the rational structure of the frequencies of $F_k^{j/2}$ (denominators at most $(2D)^{j/2}$), with $j\approx\log N/\log(2D)$. The analogous count holds along arithmetic progressions. None of these statements excludes a single exceptional integer.
+
+\section{Limits of the method}\label{sec:limits}
+
+\subsection{An exponent in three parameters}
+
+In a band $T<\log t\le2T$ the complete-divisor estimate costs $TH^{\lambda-1}+H^2$, where $H$ is forced by Lemma~\ref{lem:bilinear}: the bilinear sum is saved only when $uv\gg w\ell$, whence $H^2\asymp T\ell$. More generally let
+\begin{itemize}[leftmargin=*]
+\item $\kappa$ be the exponent of the threshold $R\asymp L^\kappa$ above which an individual saving is available (Vinogradov--Korobov: $\kappa=2/3$);
+\item $\gamma$ be the exponent of the bilinear threshold, $H^2\asymp T^\gamma\ell$ (Lemma~\ref{lem:bilinear}: $\gamma=1$);
+\item $\lambda$ be the local mean of Section~\ref{sec:local} ($\lambda=4/\pi$).
+\end{itemize}
+A band then costs $T^{1+\gamma(\lambda-1)/2}$ and the method yields the exponent
+\[
+E(\kappa,\gamma,\lambda)=\kappa\Bigl(1+\gamma\frac{\lambda-1}2\Bigr),\qquad E\bigl(\tfrac23,1,\tfrac4\pi\bigr)=0.7577465\ldots
+\]
+To reach $3/4$ with the other two parameters fixed one needs, respectively,
+\[
+\kappa\le0.6598513,\qquad\gamma\le0.9149481,\qquad\lambda\le5/4 .
+\]
+
+\subsection{Comparison with Myung's conditional exponent}
+
+Myung \cite[Thm.~2.11(6)(c)]{My} proves that $H(q)\ll(\log 3q)^{\kappa_M}(\log\log 9q)^{B_0}$ for all odd squarefree $q$ would give the remainder $(\log h)^{\frac23(1+\kappa_M)}$, where $H(q)=\sup_{(a,q)=1,\,0\le Y\le q}|K_q(a;Y)|$ and $K_q(a;Y)=\sum_{n\le Y,(n,q)=1}\tilde\psi_1(a\bar n/q)/n$. At $\kappa=2/3$ our exponent takes exactly this form, with
+\[
+\kappa_M=\gamma\,\frac{\lambda-1}2 .
+\]
+On this common scale, $\kappa_M=1/3$ corresponds to $8/9$, the present paper to $\kappa_M=2/\pi-1/2=0.1366198$, the target $3/4$ to $\kappa_M=1/8$, and $\kappa_M=0$ to $2/3$, the floor of both methods. This is a correspondence of exponents, not an identity between the objects involved.
+
+\subsection{The parameter $\kappa$ and the Vinogradov--Korobov barrier}
+
+To reach $3/4$ through $\kappa$ alone, the band $\log P=T$ of the window $[B,R]$ must be reduced by $(B/T)^b$; at the top of the window this asks for
+\[
+\Bigl|\sum_{x\sim P}e(F/x)\Bigr|\le P\,L^{-\delta}\ell^{-4b/3},\qquad\delta=\bigl(\tfrac23-\theta\bigr)b=0.0077465,\qquad\log P\asymp L^{2/3},\ \log F\asymp L .
+\]
+This is a saving by a small power of $\log F$, not by a power of $P$.
+
+\begin{proposition}
+If in the band $T$ one has both the positive bound $T^b$ and the Korobov bound $L^a\exp(-cT^3/L^2)$ with $a>2b/3$, then $\sum_T\min(T^b,L^a\e^{-cT^3/L^2})\asymp_{a,b,c}(L^2\ell)^{b/3}$. Combining the two estimates therefore moves the threshold only by a constant factor.
+\end{proposition}
+
+\begin{proof}
+The two branches cross at $T_*$ with $cT_*^3=L^2(a\log L-b\log T_*)$, so $T_*\asymp(L^2\ell)^{1/3}$, and both branches decay geometrically away from $T_*$.
+\end{proof}
+
+The same barrier $\exp(-c\log^3N/\log^2q)$ governs three classical families: zeta sums $\sum_{n\le x}n^{it}$, for which the bound $o(x)$ is known only when
+$\log x/(\log t)^{2/3}\to\infty$ (\cite{DWZ}; explicitly $S(N,t)\le9.463\,N^{1-1/(133.66\lambda^2)}$ with $\lambda=\log t/\log N$ \cite{Fo}); short Kloosterman sums $\sum_{n\le N}e_p(a\bar n)$, for which the bound of Bourgain and Garaev \cite[Thm.~16]{BG} is nontrivial only in the range
+$N>\exp((\log p)^{2/3}(\log\log p)^3)$, and for which Korolev \cite{Ko} obtains the saving $\exp(-\gamma\log^3N/\log^2q)$ for powerful moduli in the range $N\ge\e^{c(\log q)^{2/3}}$; and Archimedean bilinear reciprocal sums $\sum_{n_1\sim N_1}\sum_{n_2\sim N_2}e^{i\xi/(n_1n_2)}$ \cite[Thm.~14]{BG}. To our knowledge no bound $o(N)$ is known for any of these families below the exponent $2/3$. Lowering $\kappa$ thus requires breaking the Vinogradov--Korobov barrier.
+
+\subsection{The parameter $\gamma$}
+
+Lowering $\gamma$ to $0.915$ requires a saving $L^{-A}$ in Lemma~\ref{lem:bilinear} as soon as $\log N_1\log N_2\asymp(\log t)^{0.915}$. Repeating the argument of Lemma~\ref{lem:bilinear} with $n$ prime variables (each Hölder step giving $J_i\approx t^{-3/4}$, orthogonality costing $t$) suggests $|Z_n|\le\exp(-c_nu_1\cdots u_n/w^{n-1})$, which requires $u_i\gg w^{1-1/n}$ for equal sizes; two variables are optimal in this approach. Sum--product bounds for multilinear Kloosterman sums \cite[Thm.~13]{BG} need intervals of length $p^\varepsilon$ with $\varepsilon$ fixed and a prime modulus, whereas here $\log N_i/\log t\asymp T^{-1/2}\to0$ and $t$ is composite.
+
+\subsection{The parameter $\lambda$}
+
+This parameter is not subject to the Vinogradov--Korobov barrier. The constant $4/\pi$ comes from $\sum_ar(a)\prod_{p\mid a}B_p(l)$; by the Chinese remainder theorem the local factors are independent, so $\mathbb E|\prod_pX_p|=\prod_p\mathbb E|X_p|$ exactly. No improvement of $4/\pi$ is possible as long as the absolute value of the product is taken; a gain must come from cancellation before the absolute value. Myung's unconditional lower bound $H(q)\ge(\frac{e^\gamma}2-o(1))\frac{\varphi(q)}q\log\log q$ leaves room for $\kappa_M\to0$.
+
+\paragraph{Numerical evidence.} We computed $H(q)$ exactly (supremum over all $a$ and $Y\le q$) for $1\,927$ odd squarefree $q\le12\,000$, and the full distribution in $a$ for $q=10\,007$ and $q=30\,011$. The ratio $\max H/\log\log q$ stays near $0.80$ (from $0.75$ for $q\le100$ to $0.81$ for $6\,000\le q\le12\,000$). For both large primes the law of $a\mapsto\sup_Y|K_q(a;Y)|$ has mean $0.56$ and standard deviation $0.30$, while the maxima ($1.651$ and $1.808$) occur at highly composite $a$ ($240,720,360,1260,\dots$ and $1440,360,3360,180,\dots$), as in the aligned mechanism behind Myung's lower bound. In this range $\log\log q$ and $(\log q)^{1/8}$ cannot be separated by growth alone; the data are consistent with $H(q)\asymp\log\log q$. For comparison, exact computations of $\sum_{P<x\le2P}e(F/x)$ with $F\le2\cdot10^{36}$ and of short Kloosterman sums with prime moduli up to $10^{17}$ show square-root size ($|S|\approx0.8\sqrt P$ in median) on both sides of $\log P=(\log F)^{2/3}$: the barrier lies in the proofs, not in the sums.
+
+\section{Toward the exponent $3/4$}\label{sec:threequarter}
+
+By Proposition~\ref{prop:local}, a bound $S(B,R;n)\ll L^{3/4}$ for every $n$ is sufficient, and necessary up to the implied constant. The author's working notes develop the $\lambda$-route; nothing below is used in the proof of Theorem~\ref{thm:main}. The route it replaces the absolute values of Section~\ref{sec:local} by signed local means, computes the covariances of different products, and reduces the target to explicit sufficient conditions on twisted off-diagonal energies. We record the main points.
+
+\begin{enumerate}[leftmargin=*]
+\item \emph{Twisted off-diagonal.} For $a\ne b$ the multiplier $e(f(b-a)/(Pabs))\,e_P(-f(\bar a-\bar b)\bar s)$ is not periodic modulo $[a,b]$, so the zero covariance of coprime products cannot simply be inserted. An off-diagonal bound $TH^{3/2-\delta}\ell^C$ ($0<\delta<1/2$) would give $O(L^{3/4-\delta/6}\ell^C)$. A finite computation ($P=1$, $f=3$, $a=5$, $b=7$, $s$ coprime to $35$) shows that the twisted sum of centred products is nonzero, by a Galois argument at the prime $23$.
+\item \emph{Prime-pair criterion.} After expanding the prime variables, it would suffice to bound the distant-pair energy by $(T/H)U^{2.49-\lambda}\ell^C$. The close-pair exponent $\lambda-0.06=1.2132395$ lies below $2.49-\lambda=1.2167604$, a margin of $0.0035$; a positive square shows that no absolute-value proof of this criterion exists.
+\item \emph{Centred class variances.} The final sufficient input is a bound $V_U\ll U^{a-0.65}\ell^C$ for a weighted sum of class variances, with $a=\|1+e\|_{3/2}=1.3529987$ (certified by exact rational arithmetic). Averaged over $m$, the corresponding variances are $\ll\e^{-0.8T}$; no such averaging is available at a prescribed $n$.
+\end{enumerate}
+
+\subsection*{Two exact facts about the remaining obstruction}
+
+\begin{lemma}[Sylvester symmetry]\label{lem:sylvester}
+For coprime integers $k,t>1$ let $N_{k,t}(m)$ count the pairs $i,j\ge1$ with $ik+jt=m$. Then
+$\sum_{m=1}^{kt}\bigl(2N_{k,t}(m)-2m/(kt)\bigr)=-(k+t)$, whereas
+$\sum_{(m,kt)=1}\bigl(\rho(m\bar k/t)+\rho(m\bar t/k)\bigr)=0$.
+\end{lemma}
+
+\begin{proof}
+No pair satisfies $ik+jt=kt$, every pair with $ik+jt<kt$ lies in $[1,t-1]\times[1,k-1]$, and the
+involution $(i,j)\mapsto(t-i,k-j)$ exchanges $\{ik+jt<kt\}$ and $\{ik+jt>kt\}$ in that rectangle.
+Hence $\sum_{m=1}^{kt}N_{k,t}(m)=(k-1)(t-1)/2$, the symmetry of Sylvester's two-coin problem, while
+$\sum_{m=1}^{kt}2m/(kt)=kt+1$; subtracting gives $-(k+t)$. On the units, the counting formula of
+Section~\ref{sec:reduction} gives $\rho(m\bar k/t)+\rho(m\bar t/k)=2N_{k,t}(m)-2m/(kt)$, and the
+reflection $m\mapsto kt-m$ changes the sign of both teeth. (The two sums differ by the non-units,
+where the formula does not hold.) Both statements were checked in exact arithmetic for all coprime
+$2\le k,t\le24$.
+\end{proof}
+
+The mean of the paired kernel over a full period is thus $-(1/k+1/t)$, independently of $t/k$, and on
+the units, which carry the support of $S_n$, it vanishes: in any equidistribution argument in $m$
+modulo $kt$ the main term is harmless, and the whole weight sits in the error term. The obstruction
+is elsewhere: $n$ is fixed, $m=n/h$ takes few values while $kt$ can exceed $m$, and no counting can
+equidistribute a few values modulo a larger modulus.
+
+\begin{lemma}[aligned moduli]\label{lem:aligned}
+For fixed $J\ge0$, call $k$ \emph{aligned} for $(m,t)$ if $k\mid m-jt$ for some $|j|\le J$, that is,
+if $m\bar t\bmod k$ lies in $[-J,J]$. The contribution to $S_n$ of the pairs with $\e^{10V}<t\le\e^R$
+and $k$ aligned is $O(JR\ell^C)=o(L^{3/4})$, uniformly in $n$.
+\end{lemma}
+
+\begin{proof}
+For fixed $h$ and $t$, $m-jt\neq0$ and $|m-jt|\le2n$ for $|j|\le J$, since $m\ge n^{0.99}$ and
+$t\le\e^R$. For $N\neq0$, $\sum_{k\mid N}r(k)\le2\prod_{p\mid N,\,p>3}(1+1/(p-3))\ll\log\log3|N|\ll\ell$.
+The tooth is bounded by $1$, so the aligned part at fixed $t$ is $\ll J\ell$; summing $r(t)$ over the
+bands up to $R$ costs $O(R)$ and $\sum_{h\mid n}g(h)\ll\ell^C$.
+\end{proof}
+
+In Myung's decomposition of $K_q$ \cite[Thm.~2.11(6)(b)]{My} the aligned part carries the supremum,
+of size $\asymp\log\log q$; numerically, for $q\le3\cdot10^4$ the generic supremum stays below $0.87$
+while the aligned supremum, attained at highly composite numerators, equals $1.76$ at $q=30011$. In
+$S_n$ the aligned part is harmless and is not the source of $4/\pi$. With Proposition
+\ref{prop:local}, $\Delta(n)=2S^{\mathrm{gen}}_J(B,R;n)+O(L^{3/4})$, where $S^{\mathrm{gen}}_J$ keeps only
+the non-aligned $k$, so that the target $L^{3/4}$ is equivalent, along this route, to
+\begin{equation}\label{eq:G}
+S^{\mathrm{gen}}_J(B,R;n)\ll L^{3/4}\qquad\text{for every }n .
+\end{equation}
+Myung controls his generic part by a mean square over all numerators modulo $q$; transposed, this
+would require averaging $m$ over residues modulo $t\approx\e^T$, whereas at fixed $n$ only the $H$
+numerators $lm$, $l\le H$, are available. This is again the de-averaging problem.
+
+The uniform exponent $3/4$ therefore remains open. In the language of Section~\ref{sec:limits}, all these attempts act on $\lambda$ and stop at the fixed-$n$ de-averaging problem; the parameters $\kappa$ and $\gamma$ would require new estimates for short exponential and Kloosterman sums.
+
+\appendix
+\section{Points to be checked}\label{app:check}
+
+The proof has not been read by a specialist. We list its steps by decreasing need of independent checking.
+
+\begin{enumerate}[leftmargin=*]
+\item \emph{Moving the endpoints} (Section~\ref{sec:endpoints}). The replacement of $E<t\le E'$ by $E<bt\le E'$ before any Fourier analysis, at the absolute cost $O(H^2)$ per range; the bound $\sum_{P^+(b)<\e^H}r(b)(1+\log b)\ll H^2$; the removal of the restriction $k\le K$ for $b\le\e^{T/20}$.
+\item \emph{The complete divisor identity} (Section~\ref{sec:factor}). The factorisation of $e_t(lm\overline{Pb})$ by reciprocity and the Chinese remainder theorem, its sign conventions, and the fact that summing over \emph{all} $b\mid a$ produces $\prod_{p\mid a}(1+e_p(\cdot))$; restrictions on $s$ must be dropped only after taking absolute values.
+\item \emph{The rough cofactor} (Lemma~\ref{lem:cofactor}). Uniformity of the period estimate for $G_a$ in $a\le\e^{T/10}$, and the error term $A(1+T)\e^{-0.8T/H}H^C$.
+\item \emph{The local mean} (Section~\ref{sec:local}). Equidistribution of the inverse residues on each local unit group, $B_p(l)=4/\pi+O(1/p)$, and the product bound $H^\lambda\ell^C$.
+\item \emph{The two-prime argument} (Section~\ref{sec:bilinear}). Lemma~\ref{lem:Ju} (divisor counting for unequal reciprocal sums, Markov), the Hölder chain of Lemma~\ref{lem:bilinear} with $js\le2.56w^2/(uv)$, and the moving-boundary estimate.
+\item \emph{Shifted reciprocal sums} (Lemma~\ref{lem:recip}). The adaptation of \cite[Lemma 3.2]{Ug} through Karatsuba's lemma as stated in \cite[Lemma 1]{Su}: constants $1/32,23/24,17/18,1/3$ and uniformity in the shift $\theta$. The remark following the lemma gives a self-contained alternative with sixteen van der Corput differences.
+\item \emph{Bookkeeping} (Section~\ref{sec:summation}). The adaptive thresholds $H_0,H_i^*$ and the summation giving the factor $\ell^{2\alpha}$.
+\item \emph{Elementary parts} (Sections~\ref{sec:reduction}--\ref{sec:long} and \ref{sec:exceptional}). Standard, but the local ratio, the counting formula for $2N$ and the decomposition \eqref{eq:decomp} should be re-derived.
+\end{enumerate}
+
+\paragraph{Numerical checks reported in the text.} Lemma~\ref{lem:sylvester} and the counting formula of Section~\ref{sec:reduction}, in exact arithmetic for all coprime $2\le k,t\le24$; the values of $H(q)$ and of the sums $\sum e(F/x)$ quoted in Section~\ref{sec:limits}; the constant $\|1+e\|_{3/2}$ of Section~\ref{sec:threequarter}, by exact rational arithmetic. These checks test identities and orders of magnitude, not the asymptotic estimates; no numerical value of $M(2n)$ is used or claimed.
+
+\section*{Acknowledgements}
+Research, computation and writing were carried out with the assistance of AI tools (ChatGPT, OpenAI; Claude, Anthropic). All computations mentioned are reproducible from the accompanying scripts. The manuscript has not yet been reviewed by a specialist.
+
+\begin{thebibliography}{9}
+\bibitem{BG} J. Bourgain and M. Z. Garaev, Sumsets of reciprocals in prime fields and multilinear Kloosterman sums, \emph{Izv. Math.} \textbf{78} (2014), 656--707; arXiv:1211.4184.
+\bibitem{DWZ} Z. Dong, W. Wang and H. Zhang, Large zeta sums, arXiv:2310.13383 (2023).
+\bibitem{Fo} K. Ford, Vinogradov's integral and bounds for the Riemann zeta function, \emph{Proc. London Math. Soc.} \textbf{85} (2002), 565--633; see also arXiv:1910.08209.
+\bibitem{Ko} M. A. Korolev, Short Kloosterman sums to powerful modulus, \emph{Doklady Math.} \textbf{94} (2016), 561--562; arXiv:1604.02300.
+\bibitem{My} W. Myung, Dirichlet $L$-function asymptotics and modular biases for conditional singular series, preprint, Zenodo, 2 December 2026, doi:10.5281/zenodo.24746542; repository \texttt{wmyung/singular-series-modular-asymptotics}.
+\bibitem{Su} Y. Suzuki, On error term estimates à la Walfisz for mean values of arithmetic functions, arXiv:1811.02556v2.
+\bibitem{Ug} B. Uğurdoğan, Fixed-endpoint triple singular series along a dyadic family, arXiv:2611.37224v1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,61 @@
+%=====================================================================
+\section{Un module quelconque : la conjecture (T$_\chi$)}\label{sec:Tchi}
+\begin{statut}[Statut de cette section]
+Le théorème~\ref{thm:Tchi} est \emph{esquissé} : j'indique les maillons qui changent par rapport au cas $q=3$ et je démontre ici les deux qui sont nouveaux (proposition~\ref{prop:Schi} et constante). La transposition ligne à ligne des §§\,\ref{sec:classes}--\ref{sec:L3} est faite dans mes notes de travail pour $q=4$, pour $q$ premier et pour les modules composés ; elle n'est pas reproduite ici et n'a été relue par personne. La proposition~\ref{prop:star} est démontrée.
+\end{statut}
+
+\subsection{Cadre et énoncé}
+Soit $q\ge3$, $\chi$ un caractère non principal modulo $q$, de conducteur $f$, $M=\operatorname{ppcm}(2,q)$, $\varphi=\varphi(M)$ et $q'=M/\varphi$ ($q'=3$ pour $q=3$, $q'=2$ pour $q=4$, $q'=\frac52$ pour $q=5$). La roue est $B=\{n:\gcd(n,M)=1\}$, criblée par des résidus indépendants et uniformes modulo les premiers $p\le y$, $p\nmid M$ ; $\rho_y=\prod(1-\frac1p)$ sur ces premiers, $m=1/\rho_y-1$ est le nombre moyen d'éléments de $B$ entre deux survivants consécutifs $w_i<w_{i+1}$, et
+\[\Delta_\chi=-\E\operatorname{Re}\bigl[\chi(w_i)\overline{\chi(w_{i+1})}\bigr],\qquad R_\chi(m)=\Delta_\chi\,(2m+1).\]
+Pour $q=3$, la proposition~\ref{prop:classes} donne $\Delta_\chi=\Delta_y$ et $R_\chi=R$.
+\begin{theorem}[(T$_\chi$) sur la roue ; esquissé]\label{thm:Tchi}
+Admettons (I) les énoncés de \cite{K1} sous la forme utilisée aux §§\,\ref{sec:outils}--\ref{sec:L3}, y compris la lecture pondérée du lemme~2.15, et (II) l'énoncé de Montgomery--Vaughan. Avec $z=(\ln y)^A$, $A\ge4$, et tout $\varepsilon>0$,
+\[R_\chi(m)=\frac1{q'}\Bigl[\ln m+\ln\frac{2\pi q'}f\Bigr]+O_{q,\varepsilon}\bigl(m^{-1/2+\varepsilon}\bigr)\qquad(y\to\infty).\]
+\end{theorem}
+Cas particuliers : $q=4$ : $\frac12\ln m+\frac12\ln\pi$ ; $q=5$ : $\frac25\ln m+\frac25\ln\pi$ ; $q=r$ premier : $\frac{r-1}{2r}\bigl[\ln m+\ln\frac{4\pi}{r-1}\bigr]$.
+
+\subsection{Ce qui change dans la chaîne}
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{Classes de Palm.} Il y a $\varphi$ classes de départ modulo $M$ au lieu de deux ; la mesure de Palm est leur moyenne, et la proposition~\ref{prop:classes} est remplacée par la définition même de $\Delta_\chi$.
+\item \emph{Variance.} Le lemme~\ref{lem:V} devient $\Var N_\ell\le\rho\ell$ pour tout $\ell$ si $q=4$, et $\Var N_\ell\le(r-1)\rho\ell$ si $q=r$ est premier (même démonstration, avec les $\varphi$ progressions de raison $M$).
+\item \emph{Amincissement.} Les lemmes~\ref{lem:echg} à~\ref{lem:lecam} ne dépendent pas du module ; seuls les paramètres $K_*$ et $\ell_0$ changent d'un facteur dépendant de $M$.
+\item \emph{Variance de fenêtre.} La proposition~\ref{prop:Sprime} est remplacée par la proposition~\ref{prop:Schi}, où intervient le conducteur $f$ et non $q$.
+\item \emph{Énoncé (A) et (L2), (L3).} L'algèbre des identités à trois et quatre points est inchangée. Modulo $4$ ou $6$, deux inégalités larges ne sont jamais adjacentes ; modulo $M\ge10$ elles peuvent l'être, et les configurations de fusion correspondantes doivent être bornées par les mêmes sommes duales de \cite{K1}. C'est la partie la plus longue de la transposition et celle qui demande le plus une relecture.
+\end{itemize}
+
+\subsection{La variance de fenêtre pour un caractère}
+Pour $D$ pair, soit $\bar w(D)=\frac1\varphi\sum_{c\bmod M,\ c,\,c+D\in B}\chi(c)\overline{\chi(c+D)}$, $f_z=C_zF$ la fonction du lemme~\ref{lem:paires} (produit sur les premiers $p\le z$, $p\nmid M$), et pour $1\le X\le z/q'$
+\[T_\chi(X)=\sum_{\substack{0<D<q'X\\ D\text{ pair}}}\Bigl(1-\frac D{q'X}\Bigr)\bar w(D)\bigl(f_z(D)-1\bigr),\qquad\mathcal R_\chi(X)=1-2T_\chi(X).\]
+Pour une fenêtre de $X$ éléments consécutifs de $B$, la variance de $\sum\chi(x)$ sur ses survivants vaut $\rho X[1-\rho\mathcal R_\chi(X)]+O(\rho\ln X)$, uniformément en la classe de départ.
+\begin{proposition}[S$_\chi$]\label{prop:Schi}
+Pour tout $\varepsilon>0$, $z\ge10$ et $1\le X\le z/q'$,
+\[\mathcal R_\chi(X)=\frac1{q'}\Bigl[\ln X+\ln\frac{q'}f+\gamma+\ln2\pi-1\Bigr]+O_{q,\varepsilon}\bigl(X^{-1/2+\varepsilon}\bigr).\]
+\end{proposition}
+\begin{proof}[Esquisse]
+Au niveau $\infty$ et avec $Y=q'X$, la série de Dirichlet de $D\mapsto\bar w(D)f_\infty(D)$ s'écrit $\frac1{q'}\zeta(s)\zeta(s+1)B_f(s)$, où $B_f$ est le produit de polynômes de Dirichlet et d'un produit eulérien absolument convergent pour $\operatorname{Re}s>-\frac12$, avec $B_f(0)=1$, $B_f'(0)=-\ln f$ et $B_f(1)=0$ (pour $q$ premier impair, $\bar w(D)=c_q(D)/\varphi$ et la somme de Ramanujan fait apparaître $\sum_{d\mid f}\mu(f/d)d^{-s}$, qui s'annule en $s=1$ ; pour un module composé seul le conducteur subsiste). Le lemme~\ref{lem:C} donne
+\[\sum_{D<Y}\Bigl(1-\frac DY\Bigr)\bar w(D)f_\infty(D)=-\frac1{2q'}\Bigl[\ln Y-\ln f+\gamma+\ln2\pi-1\Bigr]+O(Y^{-1/2+\varepsilon}).\]
+D'autre part $\sum_{D<Y}(1-\frac DY)\bar w(D)=-\frac12+O(\frac1Y)$ : pour $q$ premier impair, $\bar w(D)=-\frac1\varphi+\frac q\varphi\ind_{q\mid D}$ et la formule de $S(v)$ du lemme~\ref{lem:T} donne $\frac1\varphi[-\frac Y4+\frac12+\frac Y4-\frac q2]=-\frac{q-1}{2\varphi}=-\frac12$. Par différence et avec $\ln Y=\ln X+\ln q'$, j'obtiens l'énoncé au niveau $\infty$ ; le passage au niveau $z$ est l'étape~(6) de la proposition~\ref{prop:S}.
+\end{proof}
+Pour $q=3$ ($q'=f=3$) c'est la proposition~\ref{prop:Sprime}. Le calcul exact de $\mathcal R_\chi(X)$ au niveau $\infty$ ($F$ par crible jusqu'à $2\cdot10^7$), pour tous les caractères non principaux modulo $3,4,5,7,11$, donne $\max_\chi|\mathcal R_\chi(X)-\text{prédit}|\sqrt X\le0{,}45$ à $X=10$ et $0{,}038$ à $X=5\cdot10^6$.
+
+\subsection{La constante et son signe}
+La composition du §\,\ref{sec:compo} et du théorème~\ref{thm:v3err} donne, avec $\E_K\ln K=\ln\frac1\theta+1-\gamma+O(\theta\ln\frac1\theta)$, la constante
+\[\frac1{q'}\Bigl[(1-\gamma)+\Bigl(\gamma+\ln2\pi-1+\ln\frac{q'}f\Bigr)\Bigr]=\frac1{q'}\ln\frac{2\pi q'}f :\]
+la constante d'Euler disparaît encore exactement. Pour $q=r$ premier ($q'=\frac{2r}{r-1}$, $f=r$) elle vaut $\frac{r-1}{2r}\ln\frac{4\pi}{r-1}$ : $0{,}6126$ ($r=3$), $0{,}4579$ ($r=5$), $0{,}3168$ ($r=7$), $0{,}1038$ ($r=11$), $0{,}0213$ ($r=13$), et elle est \emph{négative dès $r=17$} ($-0{,}1137$), puisque $r-1>4\pi$ équivaut à $r\ge14$. Ce n'est pas une contradiction : $R_\chi$ est une corrélation, et la formule donne $R_\chi>0$ dès que $m>\frac f{2\pi q'}$, soit $m>1{,}27$ pour $r=17$. Sur la roue de module $34$ ($z=10^5$, $2\cdot10^{10}$ éléments de $B$, trois caractères modulo $17$), l'ajustement de $R_\chi-\frac1{q'}\ln m$ par $c_0+(a\ln m+b)/m$ sur $24\le m\le1000$ donne $c_0=-0{,}1082$, $-0{,}1095$ et $-0{,}1064$ (erreurs types $\le0{,}0008$) contre $-0{,}1137$ prédit : le signe est confirmé, et l'écart est de la taille des écarts systématiques de cette méthode d'ajustement pour $q\le12$.
+
+\subsection{Comparaison avec les constantes de Lemke Oliver--Soundararajan}
+La conjecture~1.1 de \cite{LOS} donne, pour deux premiers consécutifs $p_n,p_{n+1}\le x$ de résidus $(a,b)$ modulo $q$, la probabilité $\varphi(q)^{-2}[1+c_1(a,b)\frac{\ln\ln x}{\ln x}+c_2(a,b)\frac1{\ln x}+\cdots]$, avec, telles que je les ai lues,
+\[c_2(a,a)=\frac{\varphi\ln\frac q{2\pi}+\ln2\pi}2-\frac\varphi2\sum_{p\mid q}\frac{\ln p}{p-1},\qquad c_2(a,b)+c_2(b,a)=\ln2\pi-\varphi\,\frac{\Lambda(q/(q,b-a))}{\varphi(q/(q,b-a))}\quad(a\not\equiv b),\]
+où $\varphi=\varphi(q)$. En reportant dans $\E\operatorname{Re}[\chi(p_n)\overline{\chi(p_{n+1})}]$ et en comparant à (T$_\chi$) avec $\ln x\approx q'(m+1)$, les deux prédictions coïncident si et seulement si, pour tout $\chi$ non principal de conducteur $f$,
+\[\frac1{\varphi^2}\operatorname{Re}\sum_{a,b\in(\ZZ/q)^*}\chi(a)\overline{\chi(b)}\,c_2(a,b)=\frac12\ln\frac f{2\pi}.\tag{$\star$}\]
+\begin{proposition}[($\star$) pour $q$ premier]\label{prop:star}
+Si $q$ est premier, ($\star$) vaut pour tout $\chi$ non principal. Pour $q$ quelconque, la moyenne de ($\star$) sur les caractères non principaux équivaut à la formule conducteur--discriminant $\sum_{\chi\bmod q}\ln f_\chi=\varphi(q)\bigl(\ln q-\sum_{p\mid q}\frac{\ln p}{p-1}\bigr)$.
+\end{proposition}
+\begin{proof}
+Pour $q$ premier, $\varphi=q-1$ et $f=q$ : $c_2(a,a)=\frac12(\varphi-1)\ln\frac q{2\pi}$ car $\frac\varphi2\cdot\frac{\ln q}{q-1}=\frac12\ln q$ ; pour $a\ne b$, $(q,b-a)=1$ et $c_2(a,b)+c_2(b,a)=\ln\frac{2\pi}q$ est constant. Comme $\sum_{a\ne b}\operatorname{Re}\chi(a)\bar\chi(b)=|\sum_a\chi(a)|^2-\varphi=-\varphi$,
+\[\operatorname{Re}\sum_{a,b}\chi(a)\bar\chi(b)c_2(a,b)=\tfrac12\varphi(\varphi-1)\ln\tfrac q{2\pi}+\tfrac12\varphi\ln\tfrac q{2\pi}=\tfrac12\varphi^2\ln\tfrac q{2\pi}.\]
+Pour la moyenne : $\sum_\chi\chi(a)\bar\chi(b)=\varphi\ind_{a=b}$ et $\sum_{a,b}c_2(a,b)=0$ ramènent la somme sur les $\chi$ non principaux du membre de gauche à $c_2(a,a)$, et celle du membre de droite à $\frac12[\sum_\chi\ln f_\chi-(\varphi-1)\ln2\pi]$ ; l'égalité des deux est la formule conducteur--discriminant.
+\end{proof}
+\emph{Réserve.} Les formules de $c_2$ ci-dessus viennent d'une extraction automatique du texte arXiv de \cite{LOS}, que je n'ai pas relue sur l'original. Un contrôle interne les soutient : $\sum_{a,b}c_2(a,b)=0$ à $10^{-13}$ près, et ($\star$) vaut à $1{,}5\cdot10^{-14}$ près pour les $207$ caractères non principaux des modules $3\le q\le29$, $q\not\equiv2\pmod4$, imprimitifs compris (contrôle numérique, non preuve, pour $q$ composé).
+
+\emph{Ce que cela établit.} Les constantes de (T$_\chi$) sont, à cette lecture près, les constantes $c_2$ de la conjecture de \cite{LOS} pour les paires ; la dépendance en le conducteur $f$, et non en $q$, est celle qu'impose ($\star$). Cela ne démontre rien pour les nombres premiers : (T$_\chi$) porte sur la roue, et l'accord dit seulement que les deux prédictions sont compatibles.

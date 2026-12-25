@@ -1,0 +1,803 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\tolerance=1500 \emergencystretch=2em
+
+\newtheorem{theorem}{Théorème}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemme}
+\newtheorem{corollary}[theorem]{Corollaire}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Définition}
+\newtheorem{hypothesis}[theorem]{Hypothèse}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remarque}
+
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\fS}{\mathfrak S}
+
+\begin{document}
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\abstractname}{Résumé}
+\renewcommand{\refname}{Références}
+\renewcommand{\keywordsname}{Mots-cl\'es}
+
+\title[Le terme logarithmique des séries singulières de triplets]
+      {Le terme logarithmique des séries singulières\\
+       de triplets à extrémités fixées : l'exposant $(1+4/\pi)/3$}
+
+\author{Mourad Zkik}
+\address{Bruxelles, Belgique}
+\email{mourad.zkik@gmail.com}
+
+\date{25 décembre 2026}
+
+\subjclass[2020]{11N05, 11L07, 11N37}
+\keywords{Série singulière de Hardy--Littlewood, écarts entre premiers, sommes d'exponentielles,
+sommes de Kloosterman, méthode de Vinogradov--Korobov}
+
+\begin{abstract}
+Pour un ensemble fini $D$ d'entiers, soit $\fS(D)$ la série singulière de Hardy--Littlewood, et
+posons $M(2n)=\sum_{0<j<2n}\fS(\{0,j,2n\})/\fS(\{0,2n\})$. Nous proposons une démonstration de
+\[
+M(2n)=2n-\log(2n)+O\bigl(L^{\alpha}\ell^{2\alpha}\bigr),\qquad \alpha=\frac{1+4/\pi}3,\ L=\log n,\ \ell=\log L,
+\]
+pour tout $n$. L'exposant $\alpha=0{,}757746\ldots$ améliore
+l'exposant $8/9$ obtenu par Myung pour tout écart pair. L'argument suit le regroupement des produits
+et la méthode à deux premiers d'Uğurdoğan, autorise tous les diviseurs de la partie à petits
+premiers d'un produit, déplace les extrémités à un coût explicite et factorise la phase premier par
+premier ; la moyenne de chaque valeur absolue locale produit la constante $4/\pi$. Nous obtenons
+aussi $O_A(\ell^4)$ hors de $O_A(X/(\log X)^A)$ exceptions sur $(X,2X]$. Enfin nous analysons les
+limites de la méthode : son exposant a la forme $\kappa(1+\gamma(\lambda-1)/2)$ en trois paramètres,
+qui coïncide avec l'exposant conditionnel de Myung $\frac23(1+\kappa_M)$ pour
+$\kappa_M=\gamma(\lambda-1)/2$. Nous déterminons ce que chaque paramètre doit atteindre pour
+l'exposant $3/4$ et relions le premier à la barrière de Vinogradov--Korobov pour les sommes
+d'exponentielles courtes. L'annexe~A donne la liste des étapes à vérifier en priorité et des contrôles numériques effectués.
+\end{abstract}
+
+\maketitle
+
+\section{Énoncé et contexte}
+
+Notons $\nu_p(D)$ le nombre de classes modulo $p$ occupées par un ensemble fini $D\subset\mathbb Z$,
+et
+\[
+\fS(D)=\prod_p\frac{1-\nu_p(D)/p}{(1-1/p)^{|D|}},\qquad
+M(2n)=\sum_{0<j<2n}\frac{\fS(\{0,j,2n\})}{\fS(\{0,2n\})}.
+\]
+
+\begin{theorem}[proposé]\label{thm:main}
+Quand $n\to\infty$, avec $L=\log n$ et $\ell=\log L$,
+\[
+M(2n)=2n-\log(2n)+O\bigl(L^{\alpha}\ell^{2\alpha}\bigr),\qquad \alpha=\frac{1+4/\pi}{3}=0{,}757746\ldots
+\]
+\end{theorem}
+
+\begin{corollary}
+$(M(2n)-2n)/\log(2n)\to-1$ pour toute suite d'écarts pairs $2n\to\infty$.
+\end{corollary}
+
+Aucune condition de primalité n'est imposée aux extrémités, et rien n'est affirmé sur les comptes
+effectifs de premiers : l'énoncé porte sur le modèle de série singulière seulement.
+
+\paragraph{Travaux antérieurs.} Uğurdoğan \cite{Ug} a introduit la méthode que nous suivons et
+démontré l'asymptotique analogue le long de la famille dyadique $2n=6\cdot2^j$ avec l'exposant
+$8/9+\varepsilon$. Myung \cite{My} l'a étendue à tout $h\ge4$ pair et démontré
+$\Sigma_3(h)=h-\log h+O((\log 3h)^{8/9}(1+\log\log 3h)^B)$, ce qui entraîne déjà le corollaire.
+L'apport du présent article est donc l'exposant : $0{,}7577$ au lieu de $0{,}8889$. Myung range
+l'amélioration de son exposant ponctuel sous $8/9$ parmi les problèmes ouverts
+\cite[§~11]{My}. Nous ne revendiquons aucune priorité au-delà. Une version préliminaire de ce
+travail, datée du 24 décembre 2026, obtenait l'exposant $8/9$ indépendamment de \cite{My}.
+
+\paragraph{Plan.} Les paragraphes~\ref{sec:reduction} à~\ref{sec:summation} démontrent le théorème
+\ref{thm:main} ; l'étape nouvelle principale est aux paragraphes~\ref{sec:endpoints}
+à~\ref{sec:cofactor}. Le paragraphe~\ref{sec:exceptional} démontre les bornes d'ensembles
+exceptionnels. Le paragraphe~\ref{sec:limits} analyse les limites de la méthode et le
+paragraphe~\ref{sec:threequarter} rassemble ce que l'on sait de la cible $L^{3/4}$. L'annexe~\ref{app:check}
+donne la liste des étapes à vérifier en priorité.
+
+\paragraph{Conventions.} $e(x)=\exp(2\pi ix)$, $e_t(x)=e(x/t)$, $\rho(x)=1-2\{x\}$ pour
+$x\notin\mathbb Z$ et $\rho=0$ sur $\mathbb Z$. Une barre désigne un inverse modulo le dénominateur
+indiqué, pris égal à $0$ modulo $1$. $P^+(k)$ et $P^-(k)$ sont le plus grand et le plus petit
+facteur premier de $k$, avec $P^+(1)=1$, $P^-(1)=\infty$. La lettre $C$ peut augmenter d'une
+quantité absolue à chaque occurrence. Toutes les estimations valent pour $n$ assez grand. On pose
+\[
+\lambda=\frac4\pi=\int_0^1|1+e(x)|\,dx,\qquad V=L^{1/3},\quad Y=\e^{V},\quad R=C_0L^{2/3}\ell^{1/3},
+\]
+avec $C_0$ une constante absolue assez grande.
+
+\section{Réduction à une somme de dents pondérée}\label{sec:reduction}
+
+Seuls les $j=2i$ contribuent, avec un facteur $2$ en $2$. En un premier impair $p$ le rapport local
+vaut
+\[
+\begin{cases}(p-3)\lambda_p+\lambda_p(\ind_{p\mid i}+\ind_{p\mid n-i}), & p\nmid n,\\ v_p+\eta_p\ind_{p\mid i}, & p\mid n,\end{cases}
+\]
+où $\lambda_p=p/((p-1)(p-2))$, $v_p=1-(p-1)^{-2}$ et $\eta_p=p/(p-1)^2$, comme on le voit en comptant
+les classes occupées avant et après l'insertion de $2i$. En développant le produit, les indicatrices
+sélectionnent trois diviseurs $k,t,h$ impairs sans facteur carré deux à deux premiers entre eux, avec
+$h\mid n$, $(kt,n)=1$, et $3\mid kt$ si $3\nmid n$. Posons $m=n/h$. Le coefficient sur ce support est
+\[
+W=C_n\,r(k)r(t)g(h),\qquad C_n=c_3\prod_{p>3,\,p\nmid n}(p-3)\lambda_p\prod_{p>3,\,p\mid n}v_p\ll1,
+\]
+où $c_3=3/2$ si $3\nmid n$ et $3/4$ sinon ; $r,g$ sont multiplicatives, portées par les entiers impairs
+sans carré, avec $r(3)=1$, $r(p)=1/(p-3)$ pour $p>3$, et $g(p)=1/(p-2)$ ; $W=0$ ailleurs.
+
+Le nombre $N$ de solutions positives de $kx+ty=m$ vérifie
+\[
+2N=\frac{2m}{kt}+\rho(m\bar k/t)+\rho(m\bar t/k)-\ind_{k=1}-\ind_{t=1}.
+\]
+En effet les plus petits résidus positifs pour $x,y$ donnent le compte positif ou nul
+$1+m/(kt)-\{m\bar k/t\}-\{m\bar t/k\}$, et l'on retire les axes grâce à $(m,kt)=1$. Localement
+$(p-3)\lambda_p+2\lambda_p/p=v_p+\eta_p/p=1$, donc $\sum W/(hkt)=1$ par convergence absolue. Comme
+$N=0$ si $\max(k,t)>n$, la symétrie donne
+\begin{equation}\label{eq:decomp}
+M(2n)=2n-2A_n+2S_n-E_n,\qquad E_n=2n\!\!\sum_{\max(k,t)>n}\!\frac W{hkt},
+\end{equation}
+\[
+A_n=\sum_{t\le n,\,h}W(1,t,h),\qquad S_n=\sum_{k,t\le n,\,h}W(k,t,h)\,\rho(m\bar k/t).
+\]
+Le développement en produit se justifie d'abord à coupure finie : seuls les diviseurs au plus $n$
+contribuent au compte, et les facteurs libres restants convergent.
+
+\section{Estimations élémentaires uniformes}\label{sec:elementary}
+
+Pour $a\le n^2$, développons $b\,r(b)\ind_{(b,a)=1}=(1*\beta)(b)$, en insérant éventuellement
+$\ind_{3\mid b}$ à gauche. Alors
+\begin{equation}\label{eq:beta}
+\sum_i|\beta_i|\,i^{-3/4}\ll\exp(CL^{1/4}),\qquad \sum_i|\beta_i|\,i^{-1+1/\ell}\ll\ell^C.
+\end{equation}
+Le polynôme local est $(1-z)(1+pr(p)z)$ en $p>3$, $p\nmid a$, et $1-z$ aux premiers de $a$ ; les
+facteurs en $2$ et $3$ ont des coefficients bornés. Le produit absolu sans restriction converge à
+l'exposant $3/4$. Pour les premiers de $a$ jusqu'à $L$, utiliser $\sum_{j\le L}j^{-3/4}\ll L^{1/4}$ ou
+$p^{1/\ell}\le\e$ et l'estimation de Mertens ; il y a $O(L/\ell)$ facteurs premiers plus grands. Pour
+$a=1$ la première norme est bornée. Sommer $1/b$ sur les multiples de $i$ par blocs dyadiques donne
+\[
+\sum_{x<b\le2x}r(b)\ll1,\qquad\sum_{b\le x}r(b)\ll\log(2x),\qquad\sum_{b>x}r(b)/b\ll1/x.
+\]
+Ainsi $E_n\ll1$ puisque $\sum g(h)/h<\infty$ ; la même séparation des premiers donne
+$\sum_{h\mid n}g(h)\ll\ell^C$ et $\sum_{h\mid n}g(h)h^{1/4}\ll\exp(CL^{1/4})$.
+
+\paragraph{Le coefficient sur l'axe.} Développons $t\sum_hW(1,t,h)=(1*\beta')(t)$. Les polynômes
+locaux sont $1-z$ en $2$, $(1-z)p/(p-1)$ en $p\mid n$ impair, et $(1-z)\lambda_p(p-3+pz)$ ailleurs ;
+\eqref{eq:beta} vaut donc pour $\beta'$ (les facteurs supplémentaires en $p\mid n$ coûtent $\ell^C$).
+En $z=1/p$ chaque facteur impair vaut un. Par conséquent
+\[
+A_n=\sum_{i\le n}\frac{\beta'_i}i\sum_{j\le n/i}\frac1j=\tfrac12\log n+O(\ell^C),
+\]
+la queue étant contrôlée par $\sum|\beta'_i|(1+\log i)/i\ll\ell^C$. Il reste à estimer $S_n$.
+Supprimer $h>n^{0{,}01}$ coûte $\ll L^2n^{-1/400}\exp(CL^{1/4})=o(1)$, donc $m\ge n^{0{,}99}$.
+
+\section{Modules courts et complétion}\label{sec:short}
+
+Pour $t\le Y^{10}$, la plage $k\le t$ coûte $O(V^2\ell^C)$ en valeur absolue. Pour $k>t$, développons
+$k=ij$ par \eqref{eq:beta} avec $a=nt$, en gardant $(ij,t)=1$. Sur $t/i<j\le t$ le coût harmonique
+est $O(1+\log i)$ ; au-delà de $t$ chaque période complète s'annule par réflexion, ce qui donne
+$O(1)$ par sommation partielle. Le total est $O(V\ell^C)$. La dent en $t=1$ est nulle. Dans chaque
+développement on impose $3\mid kt$ quand c'est requis, en restreignant la variable développée si
+l'autre est première à $3$.
+
+\begin{lemma}\label{lem:K4}
+Pour un premier $p$, soit $K_p(a,b)=\sum_{x\not\equiv0}e_p(ax+b\bar x)$. Alors
+$\sum_{a,b\bmod p}|K_p(a,b)|^4\le3p^4$. Par conséquent, pour $t$ sans facteur carré,
+$|K_t(a,b)|\ll_\varepsilon t^{3/4+\varepsilon}(a,b,t)^{1/4}$, et pour $(A,t)=1$ et tout intervalle $J$,
+\[
+\sum_{j\in J,\,(j,t)=1}\rho(A\bar j/t)\ll_\varepsilon t^{3/4+\varepsilon}.
+\]
+\end{lemma}
+
+\begin{proof}
+Par orthogonalité, le moment d'ordre quatre compte les paires de sommes égales et de sommes
+d'inverses égales. Pour une somme non nulle les produits coïncident, ce qui laisse au plus deux
+choix pour la seconde paire ; pour une somme nulle il y a $(p-1)^2$ possibilités. Si $ab\ne0$, la
+dilatation donne $p-1$ valeurs égales de même produit ; si un seul coefficient est nul la somme vaut
+$-1$. La borne pour $t$ sans carré suit du théorème chinois, la constante par premier étant absorbée
+dans $t^\varepsilon$. Pour la dernière assertion, retirer les périodes complètes ; les coefficients de
+Fourier normalisés de l'intervalle restant et de la dent sont $O(1/|l|)$ aux fréquences centrées non
+nulles, le coefficient constant de la dent est nul et le terme constant de l'intervalle s'annule par
+réflexion. Sommer avec $\sum_{1\le l\le t}(l,t)^{1/4}/l\ll\log(2t)\sum_{d\mid t}d^{-3/4}$.
+\end{proof}
+
+\section{Suppression des grandes variables}\label{sec:large}
+
+Découpons $Y^{10}<t\le n$ en blocs $I_B\subset(B,2B]$, en recommençant en $\e^R$, en $n^{0{,}51}$ et à
+chaque frontière du paragraphe~\ref{sec:partition}, et posons $K=B^{0{,}85}$. Pour $k>K$ répétons le
+développement du paragraphe~\ref{sec:short}. Avec $H_\beta=\sum|\beta_i|i^{-3/4}$, la partie
+$i>B^{0{,}02}$ coûte $O(LB^{-0{,}005}H_\beta)$. Sinon le lemme~\ref{lem:K4} et une sommation partielle
+depuis $K/i$ contre $1/(ij)$ donnent
+$\ll_\varepsilon B^{3/4+\varepsilon}K^{-1}\sum_{i\le B^{0{,}02}}|\beta_i|\ll_\varepsilon
+B^{-0{,}085+\varepsilon}H_\beta$. Les deux erreurs somment à $o(1)$ par \eqref{eq:beta}, puisque
+$\log B\ge10V$.
+
+\begin{lemma}[sommes réciproques décalées ; cf.\ {\cite[lemme 3.2]{Ug}}]\label{lem:recip}
+Pour $P\ge2^{24}$, $F\ge4$, $0\le\theta<1$ et un intervalle $I\subset(P,2P]$,
+\[
+\sum_{x\in\mathbb Z,\ x+\theta\in I}e\bigl(F/(x+\theta)\bigr)\ll P\exp\bigl(-c\log^3P/\log^2F\bigr)+P^2/F .
+\]
+\end{lemma}
+
+\begin{proof}
+Pour $F<P^{3/2}$, utiliser le test de la dérivée première \cite[lemme 2]{Su} avec le paramètre
+$F/(8P^2)$ ; la dérivée a un module entre $F/(4P^2)$ et $F/P^2$. Sinon, soient $a=\log F/\log P$ et
+$J=\lfloor24a\rfloor$. Sur $[P-\theta,2P-\theta]$ la dérivée normalisée d'ordre $j$ a pour module
+$D_j=F/(x+\theta)^{j+1}$, et
+\[
+D_{J+1}\le P^{-23(J+1)/24},\qquad P^{-17j/18}\le D_j\le P^{-j/3}\quad(3a/2<j\le3a),
+\]
+car $2P\le P^{25/24}$ et $a-25/24\ge7j/72$ pour ces $j$. Leur nombre est au moins $1{,}5a-1\ge J/32$.
+Le lemme de Karatsuba \cite[lemme 1]{Su} avec les constantes $1/32,23/24,17/18,1/3$ donne
+$O(P^{1-\gamma_0/J^2})$ pour un $\gamma_0>0$ absolu, uniformément en l'ordre et le décalage.
+\end{proof}
+
+\begin{remark}[une plage intermédiaire autonome]
+Dans la plage d'amplitudes non couverte par le test de la dérivée première, le lemme de Karatsuba
+peut être remplacé par un nombre fixe de différences de van der Corput. Avec
+$H=10^4L^{2/3}\ell^{1/3}$, pour $\e^{H/2}\le N\le3X$, $D=|Y|/N\in[\e^{H/2},N^4)$, $0\le\beta\le1$ et
+$I\subset[N,2N]$, seize différences de pas $\theta P\le h_i\le P$, $P=N(\e^{H/8}/D)^{1/16}$,
+$\theta=\e^{-H/1024}$, donnent $N^{-1}\sum_{j\in I}e(Y/(j+\beta))\ll\exp(-H/2^{26})$ avec une constante
+absolue : la seizième dérivée de la phase est comprise entre $17!\,\e^{7H/64}/(4^{18}N)$ et
+$2\cdot17!\,\e^{H/8}/N$, les incréments restent dans $(0,1/2)$ et la sommation par parties s'applique,
+et la récurrence descendante $S_i^2\le C(P^{-1}+\theta+S_{i+1})$ se referme en
+$S_0\ll\theta^{1/2^{16}}$. La borne n'est $o(L^{-100})$ que pour $L>5{,}5\cdot10^8\ell$ ; comme tout
+énoncé ici, elle est purement asymptotique.
+\end{remark}
+
+\section{Sommation des longs modules}\label{sec:long}
+
+Pour $k\le K$, développons $t=ij$ par \eqref{eq:beta} avec $a=nk$. Pour $(i,k)=1$ écrivons $j=b+kx$
+dans une classe d'unités. La réciprocité donne $m\bar k/t\equiv m/(kt)-m\bar t/k\pmod1$, et le second
+terme est constant dans la progression (pour $k=1$ on prend $b=0$).
+
+\paragraph{Blocs avec $\e^R\le B<n^{0{,}51}$.} Écartons $i>B^{0{,}02}$ comme plus haut. À la fréquence
+$1\le l\le L^{10}$ prenons
+\[
+P=B/(ik)\ge B^{0{,}13},\qquad F=lm/(ik^2),\qquad P/F\le n^{-0{,}0465},\qquad\log F\le2L.
+\]
+Choisissons $C_0$ tel que $c(0{,}13C_0)^3/4>15$ ; le lemme~\ref{lem:recip} donne $O(PL^{-12})$ par
+fréquence. Erdős--Turán et la variation bornée donnent $O(PL^{-9})$ sur chaque progression partielle
+pour la dent ; la pondération par $1/t$ sur au plus $k$ classes coûte $O(L^{-9}/i)$ ; la somme sur les
+coefficients, sur $k$, $h$ et les blocs donne $o(1)$.
+
+\paragraph{Blocs avec $B\ge n^{0{,}51}$.} Utilisons tous les $i$ et remplaçons chaque progression par
+son intégrale de densité $1/(ik)$. Pour $z=mib\bmod k$ la variation de $x^{-1}\rho((m/x-z)/k)$ sur le
+bloc est $O((1+m/(kB))/B)$, de sorte que l'erreur sur les classes est
+$\ll\min(1/i,k/B+m/B^2)\le i^{-3/4}(k/B+m/B^2)^{1/4}$, de coût total $O(H_\beta n^{-0{,}005})$. Les
+décalages permutent les unités ; l'inversion de Möbius et $\sum_{z\bmod q}\rho((u-z)/q)=\rho(u)$
+donnent le terme principal
+\[
+\sum_{(i,k)=1}\frac{\beta_i}{i}\,\frac1k\sum_{b\mid k}\mu(b)\int_{I_B}\rho\Bigl(\frac m{bx}\Bigr)\frac{dx}x,
+\]
+et la substitution $u=m/(bx)$ avec la primitive bornée $\{u\}(1-\{u\})$ montre que chaque intégrale
+est $O(\min(1,bB/m))$. La somme sur $k,h$ et les blocs donne $O(\ell^C)$.
+
+\section{Partition de la plage médiane}\label{sec:partition}
+
+Dans $10V<\log t\le R$ prenons des plages $T<\log t\le T'=\min(2T,R)$, en partant de $10V$ et en
+doublant $T$. Les blocs dyadiques en $t$ recommencent à chaque frontière, avec $B<t\le2B$,
+$w=\log B$ et $k\le K=B^{0{,}85}$. Définissons
+\[
+H=\lceil\sqrt{T\ell^3}\,\rceil,\qquad J=\lceil T/20\rceil,\qquad D=\lceil21\ell^3\rceil ,
+\]
+de sorte que finalement $D<H<J$. Pour les deux plus grands facteurs premiers $p>q$ de $k$, écrivons
+$u=\lfloor\log p\rfloor$, $v=\lfloor\log q\rfloor$ (zéro pour les facteurs absents), et $k=dpq$ avec
+$q>P^+(d)$.
+
+\begin{itemize}[leftmargin=*]
+\item Si $v\ge H$, ou si $u\ge J$ et $v\ge D$, alors $uv\ge T\ell^3$ et le
+paragraphe~\ref{sec:bilinear} s'applique : ces tests ne dépendent que des deux classes,
+$uv/w\ge\ell^3/2$, et les deux premiers dépassent $3$. Le coût total est $o(1)$.
+\item Si $u\ge J$ et $v<D$, retirons le plus grand premier. Les facteurs restants sont sous $\e^D$ et
+ont une $r$-masse totale $O(D)$ ; le premier retiré coûte $O(\ell)$ en masse harmonique jusqu'à
+$\e^{2T}$. Au total, $O(R\ell^C)$.
+\item Les $k$ restants ont $u<J$, $v<H$, d'où une représentation unique $k=Pb$ avec $P=1$ ou $P$
+premier dans $[\e^H,\e^J)$, et tous les facteurs premiers de $b$ sous $\e^H$. Tout diviseur formé des
+petits premiers est autorisé, sous la condition $k\le K$ ; cette dernière restriction est levée au
+paragraphe~\ref{sec:endpoints}.
+\end{itemize}
+
+\section{Ordres croissants et sommes bilinéaires}\label{sec:bilinear}
+
+Pour $w=\log B\in[T,2T]$, les classes du premier cas vérifient $\ell^3/2\le v\le u\le0{,}85w$ et
+$uv/w\ge\ell^3/2$. Pour chaque classe $u$, utilisons les premiers de $[\e^u,\e^{u+1})$ et soit
+$N_u=\lceil C\e^u/u\rceil$ une borne de leur nombre. Prenons $j=\lceil3w/(4u)\rceil$. Pour $B<t\le2B$,
+soit $J_u(t)$ le nombre de couples ordonnés de $j$-uplets de premiers de la classe, premiers à $t$,
+ayant même somme d'inverses modulo $t$, divisé par $N_u^{2j}$.
+
+\begin{lemma}\label{lem:Ju}
+Uniformément pour $\ell^3/2\le u\le0{,}85w$, $B^{-1}\sum_{B<t\le2B}J_u(t)\le\exp((-3/4+o(1))w)$. Par
+conséquent, tous les modules $t\in(B,2B]$ sauf $O(B\e^{-0{,}08w})$ vérifient $J_u(t)\le\e^{-0{,}65w}$
+pour chaque classe $u$.
+\end{lemma}
+
+\begin{proof}
+Pour des sommes rationnelles d'inverses égales, chasser les premiers distincts et réduire modulo
+chacun ; les multiplicités coïncident puisque $\e^u>j$, et la contribution est $O(j!N_u^{-j})$ avec
+$j\log(2ju)=o(w)$. Sinon, chasser les dénominateurs donne un entier non nul de taille au plus
+$2j\exp(2j(u+1))=\exp(O(w))$, que tout $t$ admissible divise ; la borne du diviseur donne
+$\exp(o(w))$ choix, de sorte que ces termes contribuent $\exp((-1+o(1))w)$. L'inégalité de Markov et
+une réunion sur $O(w)$ classes concluent. Les mauvais modules coûtent $o(1)$ puisque $r(t)\ll w^C/B$
+et que toutes les autres masses sont polynomiales en $L$.
+\end{proof}
+
+\begin{lemma}\label{lem:bilinear}
+Fixons $d,h$ et un bon module $t$ avec $(md,t)=1$, posons $s=\lceil3w/(4v)\rceil$,
+$f=lm\bar d\bmod t$ avec $1\le l\le L^{30}$ et, pour des coefficients bornés par un,
+\[
+Z=(N_uN_v)^{-1}\sum_{p,q}\alpha_p\beta_q\,e_t(f\bar p\bar q).
+\]
+Alors $|Z|\le\e^{-0{,}02uv/w}$, quantité inférieure à toute puissance fixée de $L^{-1}$ quand
+$uv/w\ge\ell^3/2$.
+\end{lemma}
+
+\begin{proof}
+Soit $\mu_u(x)$ le nombre de différences de deux sommes de $j$ inverses égales à $x$ modulo $t$,
+normalisé par $N_u^{2j}$, et définissons $\mu_v$ avec $s$. Ces mesures ont une masse au plus un, et
+l'inégalité de Cauchy donne $\mu_u(x)\le\mu_u(0)=J_u(t)$. Élevons à la puissance $2j$ par Hölder en
+$q$ (en abandonnant $\beta_q$) et sommons en $q$ avant de prendre les valeurs absolues. Avec
+$G(x)=N_v^{-1}\sum_qe_t(fx\bar q)$,
+\[
+|Z|^{2j}\le\sum_x\mu_u(x)|G(x)|,\qquad |Z|^{4js}\le J_u(t)\sum_x|G(x)|^{2s}=t\,J_u(t)\!\!\sum_{fy\equiv0\ (t)}\!\!\mu_v(y),
+\]
+par Hölder pour la mesure $\mu_u$ et orthogonalité. Comme $(f,t)=(l,t)$, la dernière expression est au
+plus $tL^{30}J_u(t)J_v(t)\le\e^{-0{,}28w}$. Comme $js\le2{,}56w^2/(uv)$, on obtient $|Z|\le\e^{-0{,}02uv/w}$.
+\end{proof}
+
+\paragraph{Frontière mobile.} Restreignons-nous à des rectangles de premiers. Les conditions portant
+sur $n,t,d$, les seuils premiers et $q>P^+(d)$ se séparent. Remplaçons $r(p),r(q)$ par leurs bornes
+$O(\e^{-u}),O(\e^{-v})$ ; Erdős--Turán pondéré à l'ordre $\lfloor L^{30}\rfloor$ donne une somme de dents
+$O(L^{-30}/(uv))$ sur chaque rectangle. Pour $p$ fixé, les $q$ admissibles vérifient $q<p$ et
+$dpq\le K$ ; sur chaque morceau monotone, découpons les $p$ ordonnés en au plus $G_0=\lceil L^{12}\rceil$
+groupes et figeons chaque préfixe à une ligne par groupe. Les rectangles coûtent $O(G_0L^{-30}/(uv))$
+et les changements de préfixe $O((N_u/G_0+1)N_v\e^{-u-v})\ll L^{-12}/(uv)$. En sommant sur $d\le K$
+(masse $O(L)$), sur les classes ($\sum_{u,v\le R}1/(uv)\ll\ell^2$), sur $O(R)$ blocs et sur $h\mid n$, la
+contribution de la frontière mobile est $O(RL^{-11}\ell^C)=o(1)$.
+
+\section{Déplacer les extrémités avant de regrouper}\label{sec:endpoints}
+
+Fixons $h\mid n$, $m=n/h$, et $P$ comme au paragraphe~\ref{sec:partition} avec $(P,n)=1$ ; toutes les
+sommes portent sur des produits impairs sans carré. Posons $E=\e^T$, $E'=\e^{T'}$. Pour tout $a_0>0$
+fixé,
+\[
+\sum_{\substack{b>\e^{a_0T}\\ P^+(b)<\e^H}}r(b)\le\e^{-a_0T/H}\prod_{p<\e^H}\bigl(1+r(p)p^{1/H}\bigr)\ll\e^{-a_0T/H}H^C,
+\]
+négligeable devant toute puissance fixée de $L^{-1}$ puisque $T/H\gg\sqrt T/\ell^{3/2}$. Pour
+$b\le\e^{T/20}$ on a $Pb\le\e^{T/10+1}<K$, de sorte que la restriction $k\le K$ peut être levée à coût
+négligeable.
+
+Remplaçons maintenant $E<t\le E'$ par $E<bt\le E'$. Pour $b$ fixé, la différence symétrique est
+contenue dans $(E/b,E]\cup(E'/b,E']$, de $r$-masse $O(1+\log b)$. L'erreur absolue pour $P,h$ fixés
+est donc
+\[
+\ll\sum_{P^+(b)<\e^H}r(b)(1+\log b)\ll H\Bigl(1+\sum_{p<\e^H}r(p)\log p\Bigr)\ll H^2 .
+\]
+La dent est bornée par un, de sorte que ce coût est payé une fois, avant toute analyse de Fourier.
+Sommer $r(P)$ et $g(h)$ coûte $\ell^C$, et sommer $H^2$ sur les plages géométriques coûte $O(R\ell^3)$.
+
+Posons $y=bt$ ; soit $a$ le produit des premiers de $y$ inférieurs à $\e^H$ et $s=y/a$. Les
+restrictions restantes ($(y,nP)=1$, sans carré, impair, $3\mid Py$ si $3\nmid n$) ne dépendent pas de
+$b\mid a$, et $r(b)r(t)=r(y)$.
+
+\section{Factorisation exacte et masse absolue}\label{sec:factor}
+
+À la fréquence $l\ge1$ la phase est $e_t(lm\overline{Pb})$. Posons $z=Py$. Par réciprocité et le
+théorème chinois,
+\[
+e_t(lm\overline{Pb})=e(lm/z)\,e_P(-lm\bar y)\prod_{p\mid b}e_p\bigl(-lm\,\overline{z/p}\bigr),
+\]
+le facteur en $P=1$ valant un. La somme sur tous les $b\mid a$ donne le produit des facteurs
+$1+e_p(-lm\,\overline{z/p})$ : c'est une somme complète de diviseurs, non une hypothèse
+d'indépendance. Pour chaque $a$, définissons la fonction périodique positive
+\[
+G_a(s)=\ind_{(s,a)=1}\prod_{p\mid a}\bigl|1+e_p\bigl(-lm\,\overline{P(a/p)s}\bigr)\bigr| .
+\]
+La valeur absolue de la somme de fréquence, $r(P)$ et $C_ng(h)$ étant retirés, est au plus
+\[
+\sum_ar(a)\sum_{\substack{E/a<s\le E'/a\\ P^-(s)\ge\e^H}}r(s)G_a(s),
+\]
+où $(a,nP)=1$ ; les restrictions sur $s$ ne sont abandonnées qu'après la prise des valeurs absolues.
+Les termes $a>\e^{T/10}$ coûtent $\ll T\e^{-T/(10H)}H^C$ puisque $G_a\le2^{\omega(a)}$. Pour le terme de
+discrépance, la masse positive d'origine est $O(TH)$, de sorte qu'à l'ordre $\lceil H\rceil$ la masse
+divisée par l'ordre est $O(T)$.
+
+\section{Le cofacteur rugueux}\label{sec:cofactor}
+
+\begin{lemma}\label{lem:cofactor}
+Posons $Z=\e^H$, $X=E/a$, $Y=E'/a$, $A=2^{\omega(a)}$, et soit $\overline G_a$ la moyenne de $G_a$ sur
+tous les résidus modulo $a$. Pour $a\le\e^{T/10}$,
+\[
+\sum_{\substack{X<s\le Y\\ P^-(s)\ge Z}}r(s)G_a(s)=(T'-T)\,\overline G_a\,D_a+O\bigl(A(1+T)\e^{-0{,}8T/H}H^C\bigr),
+\]
+\[
+D_a=\frac a{\varphi(a)}\prod_{p<Z}\Bigl(1-\frac1p\Bigr)\prod_{p\ge Z}\Bigl(1+\frac2{p(p-3)}\Bigr)\ll\frac a{H\varphi(a)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Écrivons $s\,r(s)\ind_{P^-(s)\ge Z}=(1*\beta)(s)$. Le polynôme local de $\beta$ est $1-z$ sous $Z$
+(y compris en $2$) et $(1-z)(1+pz/(p-3))$ en $p\ge Z$ ; avec $\delta=1/H$ on a
+$\sum_d|\beta(d)|d^{-1+\delta}\ll H^C$ (utiliser $p^\delta\le\e$ et Mertens pour les petits premiers ;
+les autres termes non constants sont $O(p^{-2+\delta}+p^{-2+2\delta})$). Les diviseurs avec $(d,a)>1$
+s'annulent ; sinon la multiplication par $d$ permute la période et
+\[
+\sum_{X/d<j\le Y/d}\frac{G_a(dj)}j=\overline G_a\log(Y/X)+O\bigl(A\min(1+T,ad/X)\bigr),
+\]
+la première borne venant de la somme harmonique, la seconde d'une sommation partielle puisque la
+fonction sommatoire diffère de sa moyenne linéaire de $O(aA)$. Multiplier par $\beta(d)/d$ et sommer
+sur tous les $d$ : l'erreur est $\ll A(1+T)(a^2/E)^\delta H^C\le A(1+T)\e^{-0{,}8T/H}H^C$. Le coefficient
+principal signé est le produit en $z=1/p$ privé des premiers de $a$, qui vaut $D_a$ à un facteur
+$1+O(1/Z)$ près.
+\end{proof}
+
+\section{Moyenne locale et constante $4/\pi$}\label{sec:local}
+
+Quand $s$ parcourt les unités modulo $a$, les résidus inverses sont uniformément répartis sur chaque
+groupe local d'unités, par le théorème chinois. Comme $(m,a)=1$,
+\[
+\frac a{\varphi(a)}\,\overline G_a=\prod_{p\mid a}B_p(l),\qquad B_p(l)=\frac1{p-1}\sum_{j=1}^{p-1}|1+e_p(lj)| .
+\]
+Pour $p\mid l$ le facteur vaut $2$ ; sinon, la somme de Riemann à variation bornée donne
+\[
+B_p(l)=\int_0^12|\cos\pi x|\,dx+O(1/p)=\lambda+O(1/p),\qquad\lambda=\frac4\pi .
+\]
+Pour $1\le l\le\lceil H\rceil$, les premiers de $l$ coûtent $\ell^C$ par Mertens, d'où
+\[
+\sum_ar(a)\prod_{p\mid a}B_p(l)\le\prod_{2<p<\e^H}\bigl(1+r(p)B_p(l)\bigr)\ll H^\lambda\ell^C .
+\]
+Avec le lemme~\ref{lem:cofactor}, cela donne la borne de fréquence $O(TH^{\lambda-1}\ell^C)$.
+Erdős--Turán pondéré et la borne de masse du paragraphe~\ref{sec:factor} la conservent à des
+puissances de $\ell$ près ; restituer $r(P)$, $C_n$, $g(h)$ coûte $\ell^C$. Coût des extrémités
+compris, une plage coûte
+\[
+\ll\ell^C\bigl(H^2+TH^{\lambda-1}\bigr)\ll T^{(1+\lambda)/2}\ell^C .
+\]
+La somme géométrique jusqu'à $R$ donne déjà la borne plus faible $O(L^{(1+4/\pi)/3}\ell^C)$ pour la
+plage médiane.
+
+\section{Seuil adaptatif et sommation}\label{sec:summation}
+
+Nous affinons les paragraphes~\ref{sec:partition} à~\ref{sec:local} pour obtenir le facteur
+secondaire $\ell^{2\alpha}$. Les contributions $O(L^{2/3}\ell^C)$ sont négligeables pour tout $C$
+fixé. Soient $B_0=10^6$ et
+\[
+H_0=\lceil\sqrt{B_0T\ell}\,\rceil,\qquad J=\lceil T/20\rceil,\qquad D=\lceil21B_0\ell\rceil .
+\]
+On garde le traitement de $u\ge J$ avec le nouveau $D$. Pour $u<H_0$ prenons $P=1$, $H=H_0$. Pour
+$H_0\le u<J$ choisissons $i\ge0$ avec $2^iH_0\le u<2^{i+1}H_0$ et posons $H_i^*=\lceil H_0/2^{i+1}\rceil$ ;
+si $v\ge H_i^*$ on utilise l'argument à deux premiers, sinon on prend pour $P$ le plus grand premier et
+$H=H_i^*$. Chaque bande première a $\sum_Pr(P)\ll1$.
+
+\paragraph{Ordres mobiles.} Dans les deux régions à deux premiers, $uv/w\ge B_0\ell/4$, donc chaque
+indice de classe vaut au moins $B_0\ell/4$. Pour $j=\lceil3w/(4u)\rceil$ on a $ju\le1{,}60w$,
+$\log(2ju)\le2\ell$, d'où $\log(j!N_u^{-j})\le-ju+j\log(2ju)\le-0{,}74w$. Les sommes rationnelles
+inégales contribuent $\exp((-1+o(1))w)$ ; Markov en $\e^{-0{,}65w}$ laisse $O(B\e^{-0{,}08w})$ mauvais
+modules, et le lemme~\ref{lem:bilinear} donne $|Z|\le L^{-B_0/200}$, ce qui suffit à toute fréquence.
+
+\paragraph{Moyenne des pertes en fréquence.} Pour chaque bande retenue, $H\gg B_0\ell$ et $H\le H_0$ ;
+les estimations de queue et d'extrémités valent uniformément puisque $T/H_0$ croît plus vite que
+$\ell$. Avec $U_n=\prod_{p\mid n,\,p>2}(1+g(p))$ et $F(l)=\prod_{p\mid l}(1+C_1/p)$,
+\[
+U_n\prod_{2<p<\e^H,\ p\nmid n}\bigl(1+r(p)B_p(l)\bigr)\ll H^\lambda F(l),\qquad \sum_{l\le H}\frac{F(l)}l\le(1+\log H)\prod_p\Bigl(1+\frac{C_1}{p^2}\Bigr)\ll\ell .
+\]
+La contribution pondérée des fréquences après sommation en $l$ est donc $O(TH^{\lambda-1}\ell)$ par
+bande, et le terme de masse coûte $O(T\ell^C)$.
+
+\paragraph{Sommation.} Comme $\lambda>1$, $H_0^{\lambda-1}+\sum_i(H_i^*)^{\lambda-1}\ll H_0^{\lambda-1}$.
+Il y a $O(\ell)$ bandes et les coûts d'extrémités somment à $O(H_0^2\ell^C)=O(T\ell^C)$, de sorte qu'une
+plage coûte $\ll T\ell^C+T^{(1+\lambda)/2}\ell^{1+(\lambda-1)/2}$. En sommant géométriquement jusqu'à $R$,
+\[
+O\bigl(R\ell^C+R^{(1+\lambda)/2}\ell^{(1+\lambda)/2}\bigr)=O(L^\alpha\ell^{2\alpha}) .
+\]
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Partie de $S_n$ & Borne à des facteurs $\ell^C$ près\\\midrule
+$t\le Y^{10}$ & $V^2$\\
+$t>Y^{10}$, $k>K$ & $o(1)$\\
+$t>\e^R$, $k\le K$ & $1$\\
+plage médiane, deux classes premières & $o(1)$\\
+plage médiane, $u\ge J$, $v<D$ & $R$\\
+déplacement des deux extrémités & $R$\\
+sommes complètes de diviseurs à petits premiers & $R^{(1+\lambda)/2}$\\\bottomrule
+\end{tabular}\end{center}
+
+Avec $V=L^{1/3}$, $R=C_0L^{2/3}\ell^{1/3}$ et \eqref{eq:decomp}, cela démontre le
+théorème~\ref{thm:main}. Les étapes qui demandent le plus une vérification indépendante sont le
+déplacement des extrémités (paragraphe~\ref{sec:endpoints}), l'identité des diviseurs complets
+(paragraphe~\ref{sec:factor}), l'uniformité de l'estimation de période pour le cofacteur
+(lemme~\ref{lem:cofactor}) et l'argument à deux premiers (paragraphe~\ref{sec:bilinear}).
+
+\section{Ensembles exceptionnels}\label{sec:exceptional}
+
+Soient $X<n\le2X$, $L_*=\log(2X)$, $\ell_*=\log L_*$ et $Q=\exp(C_0L_*^{2/3}\ell_*^{1/3})$.
+
+\begin{lemma}[second moment]\label{lem:second}
+Pour $k$ fixé et un ensemble $\mathcal T$ d'entiers impairs sans carré $t\in(Z,Q]$ premiers à $k$,
+posons $f_t(m)=\ind_{(m,t)=1}\rho(m\bar k/t)$ et $F_k=\sum_{t\in\mathcal T}r(t)f_t$. Pour
+$t,u\in\mathcal T$ avec $d=(t,u)$, $b=t/d$, $c=u/d$, la moyenne sur une période commune vérifie
+$|\mathbb E f_tf_u|\le\tau(b)\tau(c)/(bc)$ ; par conséquent le carré moyen de $F_k$ sur une période
+complète est $\ll_\eta Z^{-1+\eta}$ pour $0<\eta<1$, et sur tout intervalle de longueur $N$ les
+périodes incomplètes coûtent $O(Q^2\log^2(2Q)/N)$.
+\end{lemma}
+
+\begin{proof}
+Sur une période commune, les deux résidus conditionnés par $m\bmod d$ sont des relèvements
+uniformes indépendants. La moyenne conditionnelle de $f_t$ est nulle sur les classes non
+inversibles ; sinon la multiplication par $\bar k$ permute les relèvements et, en insérant
+$\sum_{e\mid(x,b)}\mu(e)$, les multiples de $e$ donnent $b/e$ points équirépartis dont la somme de
+dents a un module au plus un. On utilise ensuite $\ind_{db>Z}\le(db/Z)^{1-\eta}$ et la
+multiplicativité :
+$Z^{-1+\eta}\sum_dr(d)^2d^{1-\eta}\sum_br(b)\tau(b)b^{-\eta}\sum_cr(c)\tau(c)/c\ll_\eta Z^{-1+\eta}$.
+\end{proof}
+
+\begin{theorem}[proposé]\label{thm:exc}
+Pour tout $A>0$ fixé, $M(2n)=2n-\log(2n)+O_A(\ell_*^4)$ pour tout $n\in(X,2X]$ hors de
+$O_A(X/L_*^A)$ exceptions.
+\end{theorem}
+
+\begin{proof}
+Soit $S^*$ la partie de $S_n$ avec $Z<t\le Q$, $h\le(2X)^{0{,}01}$ ; pour $h,k$ fixés posons $n=hm$ et
+imposons $(t,hk)=1$ dans l'ensemble des modules, $(t,m)=1$ dans $f_t$, en distinguant selon que
+$3\mid n$ ou non. Le lemme~\ref{lem:second} et l'inégalité triangulaire donnent
+\[
+\|S^*\|_2\ll_\eta\sum_{k\le2X}r(k)\sum_{h\le(2X)^{0{,}01}}\frac{g(h)}{\sqrt h}\Bigl(Z^{-(1-\eta)/2}+Q\log(2Q)\sqrt{h/X}\Bigr)\ll_\eta L_*Z^{-(1-\eta)/2}+X^{-0{,}4}.
+\]
+La plage $t>Q$ coûte $O(\ell_*^2)$ par les paragraphes~\ref{sec:large} à~\ref{sec:partition} ; le
+paragraphe~\ref{sec:short} avec la coupure $Z$ coûte $O(\ell_*\log^2(2Z)+\ell_*^3\log(2Z))$. Prendre
+$\eta=1/2$, $Z=L_*^{2A+6}$ et appliquer l'inégalité de Tchebychev.
+\end{proof}
+
+Le même cercle d'idées donne une localisation de l'obstruction, dont nous esquissons la preuve, et un
+compte d'ensembles exceptionnels locaux, que nous énonçons sans démonstration et n'utilisons pas. Posons $b=(1+\lambda)/2$, $\theta=3/(4b)=0{,}659851\ldots$,
+$B=L^\theta/\ell$ et $\Delta(n)=M(2n)-2n+\log(2n)$.
+
+\begin{proposition}[localisation de l'obstruction]\label{prop:local}
+Soit $S(B,R;n)$ la partie de $S_n$ avec $\e^B<t\le\e^R$. Alors, uniformément,
+$\Delta(n)=2S(B,R;n)+O(L^{3/4})$.
+\end{proposition}
+
+\begin{proof}[Esquisse]
+Au-delà de $\e^R$ les paragraphes~\ref{sec:large} à~\ref{sec:long} s'appliquent ; pour $t\le\e^B$ on
+tronque le paragraphe~\ref{sec:summation} en $B$, ce qui coûte
+$O(L^{2/3}\ell^C+B\ell^C+(B\ell)^b)=O(L^{3/4})$ puisque $(B\ell)^b=L^{3/4}$.
+\end{proof}
+
+\begin{proposition}[ensembles exceptionnels locaux ; énoncé sans démonstration]
+Sur tout intervalle $I\subset(X,2X]$ de longueur $N$ avec $L^{9/10}\le\log N\le\log X$,
+\[
+\#\{n\in I:|\Delta(n)|>CL^{3/4}\}\le N^{1/2}\exp\bigl(O(R+(\log N)^2\ell/B^2)\bigr)=N^{1/2+o(1)} .
+\]
+\end{proposition}
+
+La démonstration utilise les moments pairs $\mathbb E|F_k|^j\le D^{-j/2}\exp(O(j^2\log\log 3D))$ sur
+des périodes complètes pour des modules dans $(D,2D]$, transférés aux intervalles courts grâce à la
+structure rationnelle des fréquences de $F_k^{j/2}$ (dénominateurs au plus $(2D)^{j/2}$), avec
+$j\approx\log N/\log(2D)$. Le compte analogue vaut le long des progressions arithmétiques. Aucun de ces
+énoncés n'exclut un seul entier exceptionnel.
+
+\section{Limites de la méthode}\label{sec:limits}
+
+\subsection{Un exposant à trois paramètres}
+
+Dans une bande $T<\log t\le2T$, l'estimation par diviseurs complets coûte $TH^{\lambda-1}+H^2$, où $H$
+est imposé par le lemme~\ref{lem:bilinear} : la somme bilinéaire n'est économisée que si $uv\gg w\ell$,
+d'où $H^2\asymp T\ell$. Plus généralement, soient
+\begin{itemize}[leftmargin=*]
+\item $\kappa$ l'exposant du seuil $R\asymp L^\kappa$ au-delà duquel on dispose d'une économie
+individuelle (Vinogradov--Korobov : $\kappa=2/3$) ;
+\item $\gamma$ l'exposant du seuil bilinéaire, $H^2\asymp T^\gamma\ell$ (lemme~\ref{lem:bilinear} :
+$\gamma=1$) ;
+\item $\lambda$ la moyenne locale du paragraphe~\ref{sec:local} ($\lambda=4/\pi$).
+\end{itemize}
+Une bande coûte alors $T^{1+\gamma(\lambda-1)/2}$ et la méthode donne l'exposant
+\[
+E(\kappa,\gamma,\lambda)=\kappa\Bigl(1+\gamma\frac{\lambda-1}2\Bigr),\qquad E\bigl(\tfrac23,1,\tfrac4\pi\bigr)=0{,}7577465\ldots
+\]
+Pour atteindre $3/4$, les deux autres paramètres étant fixés, il faut respectivement
+\[
+\kappa\le0{,}6598513,\qquad\gamma\le0{,}9149481,\qquad\lambda\le5/4 .
+\]
+
+\subsection{Comparaison avec l'exposant conditionnel de Myung}
+
+Myung \cite[th.~2.11(6)(c)]{My} démontre que $H(q)\ll(\log 3q)^{\kappa_M}(\log\log 9q)^{B_0}$ pour
+tout $q$ impair sans carré donnerait le reste $(\log h)^{\frac23(1+\kappa_M)}$, où
+$H(q)=\sup_{(a,q)=1,\,0\le Y\le q}|K_q(a;Y)|$ et $K_q(a;Y)=\sum_{n\le Y,(n,q)=1}\tilde\psi_1(a\bar n/q)/n$.
+Pour $\kappa=2/3$, notre exposant prend exactement cette forme, avec
+\[
+\kappa_M=\gamma\,\frac{\lambda-1}2 .
+\]
+Sur cette échelle commune, $\kappa_M=1/3$ correspond à $8/9$, le présent article à
+$\kappa_M=2/\pi-1/2=0{,}1366198$, la cible $3/4$ à $\kappa_M=1/8$, et $\kappa_M=0$ à $2/3$, plancher
+des deux méthodes. Il s'agit d'une correspondance d'exposants, non d'une identité entre les objets.
+
+\subsection{Le paramètre $\kappa$ et la barrière de Vinogradov--Korobov}
+
+Pour atteindre $3/4$ par $\kappa$ seul, la bande $\log P=T$ de la fenêtre $[B,R]$ doit être réduite de
+$(B/T)^b$ ; au sommet de la fenêtre, cela demande
+\[
+\Bigl|\sum_{x\sim P}e(F/x)\Bigr|\le P\,L^{-\delta}\ell^{-4b/3},\qquad\delta=\bigl(\tfrac23-\theta\bigr)b=0{,}0077465,\qquad\log P\asymp L^{2/3},\ \log F\asymp L .
+\]
+C'est une économie d'une petite puissance de $\log F$, non d'une puissance de $P$.
+
+\begin{proposition}
+Si, dans la bande $T$, on dispose à la fois de la borne positive $T^b$ et de la borne de Korobov
+$L^a\exp(-cT^3/L^2)$ avec $a>2b/3$, alors
+$\sum_T\min(T^b,L^a\e^{-cT^3/L^2})\asymp_{a,b,c}(L^2\ell)^{b/3}$. Combiner les deux estimations ne déplace
+donc le seuil que d'un facteur constant.
+\end{proposition}
+
+\begin{proof}
+Les deux branches se croisent en $T_*$ avec $cT_*^3=L^2(a\log L-b\log T_*)$, d'où $T_*\asymp(L^2\ell)^{1/3}$,
+et les deux branches décroissent géométriquement de part et d'autre de $T_*$.
+\end{proof}
+
+La même barrière $\exp(-c\log^3N/\log^2q)$ gouverne trois familles classiques : les sommes zêta
+$\sum_{n\le x}n^{it}$, pour lesquelles la borne $o(x)$ n'est connue que si
+$\log x/(\log t)^{2/3}\to\infty$ (\cite{DWZ} ; explicitement $S(N,t)\le9{,}463\,N^{1-1/(133{,}66\lambda^2)}$
+avec $\lambda=\log t/\log N$ \cite{Fo}) ; les sommes de Kloosterman courtes $\sum_{n\le N}e_p(a\bar n)$,
+pour lesquelles la borne de Bourgain et Garaev \cite[th.~16]{BG} n'est non triviale que dans la plage
+$N>\exp((\log p)^{2/3}(\log\log p)^3)$, et pour lesquelles Korolev \cite{Ko} obtient l'économie
+$\exp(-\gamma\log^3N/\log^2q)$ pour les modules puissants dans la plage $N\ge\e^{c(\log q)^{2/3}}$ ; et les
+sommes réciproques bilinéaires archimédiennes $\sum_{n_1\sim N_1}\sum_{n_2\sim N_2}e^{i\xi/(n_1n_2)}$
+\cite[th.~14]{BG}. À notre connaissance, aucune borne $o(N)$ n'est connue pour ces familles sous
+l'exposant $2/3$. Abaisser $\kappa$ demande donc de franchir la barrière de Vinogradov--Korobov.
+
+\subsection{Le paramètre $\gamma$}
+
+Abaisser $\gamma$ à $0{,}915$ demande une économie $L^{-A}$ dans le lemme~\ref{lem:bilinear} dès que
+$\log N_1\log N_2\asymp(\log t)^{0{,}915}$. Reprendre l'argument du lemme~\ref{lem:bilinear} avec $n$
+variables premières (chaque étape de Hölder donnant $J_i\approx t^{-3/4}$, l'orthogonalité coûtant
+$t$) suggère $|Z_n|\le\exp(-c_nu_1\cdots u_n/w^{n-1})$, ce qui exige $u_i\gg w^{1-1/n}$ pour des tailles
+égales ; deux variables sont optimales dans cette approche. Les bornes somme--produit pour les sommes
+de Kloosterman multilinéaires \cite[th.~13]{BG} demandent des intervalles de longueur $p^\varepsilon$
+avec $\varepsilon$ fixé et un module premier, alors qu'ici $\log N_i/\log t\asymp T^{-1/2}\to0$ et $t$ est
+composé.
+
+\subsection{Le paramètre $\lambda$}
+
+Ce paramètre n'est pas soumis à la barrière de Vinogradov--Korobov. La constante $4/\pi$ provient de
+$\sum_ar(a)\prod_{p\mid a}B_p(l)$ ; par le théorème chinois, les facteurs locaux sont indépendants, de
+sorte que $\mathbb E|\prod_pX_p|=\prod_p\mathbb E|X_p|$ exactement. Aucune amélioration de $4/\pi$ n'est
+possible tant que l'on prend la valeur absolue du produit ; un gain doit venir d'une annulation avant
+la valeur absolue. La minoration inconditionnelle de Myung
+$H(q)\ge(\frac{e^\gamma}2-o(1))\frac{\varphi(q)}q\log\log q$ laisse la place à $\kappa_M\to0$.
+
+\paragraph{Données numériques.} Nous avons calculé $H(q)$ exactement (sup sur tous les $a$ et
+$Y\le q$) pour $1\,927$ entiers $q\le12\,000$ impairs sans carré, et la loi complète en $a$ pour
+$q=10\,007$ et $q=30\,011$. Le rapport $\max H/\log\log q$ reste voisin de $0{,}80$ (de $0{,}75$ pour
+$q\le100$ à $0{,}81$ pour $6\,000\le q\le12\,000$). Pour les deux grands premiers, la loi de
+$a\mapsto\sup_Y|K_q(a;Y)|$ a pour moyenne $0{,}56$ et pour écart type $0{,}30$, tandis que les maxima
+($1{,}651$ et $1{,}808$) sont atteints en des $a$ très composés ($240,720,360,1260,\dots$ et
+$1440,360,3360,180,\dots$), comme dans le mécanisme aligné de la minoration de Myung. Sur cette plage,
+$\log\log q$ et $(\log q)^{1/8}$ ne se distinguent pas par la seule croissance ; les données sont
+compatibles avec $H(q)\asymp\log\log q$. À titre de comparaison, des calculs exacts de
+$\sum_{P<x\le2P}e(F/x)$ avec $F\le2\cdot10^{36}$ et de sommes de Kloosterman courtes à modules premiers
+jusqu'à $10^{17}$ montrent une taille en racine carrée ($|S|\approx0{,}8\sqrt P$ en médiane) des deux
+côtés de $\log P=(\log F)^{2/3}$ : la barrière est dans les démonstrations, non dans les sommes.
+
+\section{Vers l'exposant $3/4$}\label{sec:threequarter}
+
+D'après la proposition~\ref{prop:local}, une borne $S(B,R;n)\ll L^{3/4}$ pour tout $n$ est suffisante,
+et nécessaire à la constante près. Les notes de travail de l'auteur développent la route
+$\lambda$ ; rien de ce qui suit n'est utilisé dans la preuve du théorème~\ref{thm:main}. Cette route elle remplace les valeurs absolues du paragraphe~\ref{sec:local} par des moyennes locales
+signées, calcule les covariances de produits distincts et ramène la cible à des conditions
+suffisantes explicites sur des énergies hors diagonale tordues. Nous en retenons les points
+principaux.
+
+\begin{enumerate}[leftmargin=*]
+\item \emph{Hors diagonale tordue.} Pour $a\ne b$, le multiplicateur
+$e(f(b-a)/(Pabs))\,e_P(-f(\bar a-\bar b)\bar s)$ n'est pas périodique modulo $[a,b]$, de sorte que la
+covariance nulle des produits premiers entre eux ne peut pas être insérée directement. Une borne hors
+diagonale $TH^{3/2-\delta}\ell^C$ ($0<\delta<1/2$) donnerait $O(L^{3/4-\delta/6}\ell^C)$. Un calcul fini
+($P=1$, $f=3$, $a=5$, $b=7$, $s$ premier à $35$) montre que la somme tordue des produits centrés est non
+nulle, par un argument galoisien au premier $23$.
+\item \emph{Critère des paires de premiers.} Après développement des variables premières, il
+suffirait de majorer l'énergie des paires éloignées par $(T/H)U^{2{,}49-\lambda}\ell^C$. L'exposant des
+paires proches $\lambda-0{,}06=1{,}2132395$ est sous $2{,}49-\lambda=1{,}2167604$, une marge de
+$0{,}0035$ ; un carré positif montre qu'aucune démonstration par valeurs absolues de ce critère
+n'existe.
+\item \emph{Variances de classes centrées.} L'entrée suffisante finale est une borne
+$V_U\ll U^{a-0{,}65}\ell^C$ pour une somme pondérée de variances de classes, avec
+$a=\|1+e\|_{3/2}=1{,}3529987$ (certifié en arithmétique rationnelle exacte). En moyenne sur $m$, les
+variances correspondantes sont $\ll\e^{-0{,}8T}$ ; aucune moyenne de ce type n'est disponible pour un
+$n$ prescrit.
+\end{enumerate}
+
+\subsection*{Deux faits exacts sur l'obstruction restante}
+
+\begin{lemma}[symétrie de Sylvester]\label{lem:sylvester}
+Pour des entiers $k,t>1$ premiers entre eux, soit $N_{k,t}(m)$ le nombre de couples $i,j\ge1$ avec
+$ik+jt=m$. Alors $\sum_{m=1}^{kt}\bigl(2N_{k,t}(m)-2m/(kt)\bigr)=-(k+t)$, tandis que
+$\sum_{(m,kt)=1}\bigl(\rho(m\bar k/t)+\rho(m\bar t/k)\bigr)=0$.
+\end{lemma}
+
+\begin{proof}
+Aucun couple ne vérifie $ik+jt=kt$, tout couple avec $ik+jt<kt$ est dans $[1,t-1]\times[1,k-1]$, et
+l'involution $(i,j)\mapsto(t-i,k-j)$ échange $\{ik+jt<kt\}$ et $\{ik+jt>kt\}$ dans ce rectangle. Donc
+$\sum_{m=1}^{kt}N_{k,t}(m)=(k-1)(t-1)/2$, symétrie du problème des deux pièces de Sylvester, tandis que
+$\sum_{m=1}^{kt}2m/(kt)=kt+1$ ; la différence vaut $-(k+t)$. Sur les unités, la formule de comptage du
+paragraphe~\ref{sec:reduction} donne $\rho(m\bar k/t)+\rho(m\bar t/k)=2N_{k,t}(m)-2m/(kt)$, et la
+réflexion $m\mapsto kt-m$ change le signe des deux dents. (Les deux sommes diffèrent par les non-unités,
+où la formule ne vaut pas.) Les deux énoncés ont été vérifiés en arithmétique exacte pour tous les
+$2\le k,t\le24$ premiers entre eux.
+\end{proof}
+
+La moyenne du noyau apparié sur une période complète vaut ainsi $-(1/k+1/t)$, indépendamment de $t/k$,
+et sur les unités, qui portent le support de $S_n$, elle est nulle : dans tout argument
+d'équirépartition en $m$ modulo $kt$, le terme principal est inoffensif et tout le poids est dans le
+terme d'erreur. L'obstruction est ailleurs : $n$ est fixé, $m=n/h$ prend peu de valeurs tandis que
+$kt$ peut dépasser $m$, et aucun comptage ne peut équirépartir quelques valeurs modulo un module plus
+grand qu'elles.
+
+\begin{lemma}[modules alignés]\label{lem:aligned}
+Pour $J\ge0$ fixé, disons que $k$ est \emph{aligné} pour $(m,t)$ si $k\mid m-jt$ pour un $|j|\le J$,
+c'est-à-dire si $m\bar t\bmod k$ est dans $[-J,J]$. La contribution à $S_n$ des couples avec
+$\e^{10V}<t\le\e^R$ et $k$ aligné est $O(JR\ell^C)=o(L^{3/4})$, uniformément en $n$.
+\end{lemma}
+
+\begin{proof}
+Pour $h$ et $t$ fixés, $m-jt\neq0$ et $|m-jt|\le2n$ pour $|j|\le J$, puisque $m\ge n^{0{,}99}$ et
+$t\le\e^R$. Pour $N\neq0$, $\sum_{k\mid N}r(k)\le2\prod_{p\mid N,\,p>3}(1+1/(p-3))\ll\log\log3|N|\ll\ell$.
+La dent est bornée par $1$, donc la partie alignée à $t$ fixé est $\ll J\ell$ ; la somme de $r(t)$ sur
+les bandes jusqu'à $R$ coûte $O(R)$ et $\sum_{h\mid n}g(h)\ll\ell^C$.
+\end{proof}
+
+Dans la décomposition de $K_q$ par Myung \cite[th.~2.11(6)(b)]{My}, la partie alignée porte le
+supremum, de taille $\asymp\log\log q$ ; numériquement, pour $q\le3\cdot10^4$, le supremum générique
+reste sous $0{,}87$ tandis que le supremum aligné, atteint en des numérateurs très composés, vaut
+$1{,}76$ en $q=30011$. Dans $S_n$, la partie alignée est inoffensive et n'est pas la source de $4/\pi$.
+Avec la proposition~\ref{prop:local}, $\Delta(n)=2S^{\mathrm{gen}}_J(B,R;n)+O(L^{3/4})$, où
+$S^{\mathrm{gen}}_J$ ne garde que les $k$ non alignés, de sorte que la cible $L^{3/4}$ équivaut, par
+cette route, à
+\begin{equation}\label{eq:G}
+S^{\mathrm{gen}}_J(B,R;n)\ll L^{3/4}\qquad\text{pour tout }n .
+\end{equation}
+Myung contrôle sa partie générique par un carré moyen sur tous les numérateurs modulo $q$ ; transposé,
+il faudrait moyenner $m$ sur les résidus modulo $t\approx\e^T$, alors qu'à $n$ fixé seuls les $H$
+numérateurs $lm$, $l\le H$, sont disponibles. C'est à nouveau le problème de la dé-moyennisation.
+
+L'exposant uniforme $3/4$ reste donc ouvert. Dans le langage du paragraphe~\ref{sec:limits}, toutes
+ces tentatives agissent sur $\lambda$ et s'arrêtent au problème de la dé-moyennisation à $n$ fixé ;
+les paramètres $\kappa$ et $\gamma$ demanderaient des estimations nouvelles pour les sommes
+d'exponentielles et de Kloosterman courtes.
+
+\appendix
+\section{Points à vérifier}\label{app:check}
+
+La démonstration n'a pas été relue par un spécialiste. Voici ses étapes, par ordre décroissant de besoin de vérification indépendante.
+
+\begin{enumerate}[leftmargin=*]
+\item \emph{Le déplacement des extrémités} (paragraphe~\ref{sec:endpoints}). Le remplacement de $E<t\le E'$ par $E<bt\le E'$ avant toute analyse de Fourier, au coût absolu $O(H^2)$ par tranche ; la borne $\sum_{P^+(b)<\e^H}r(b)(1+\log b)\ll H^2$ ; la suppression de la restriction $k\le K$ pour $b\le\e^{T/20}$.
+\item \emph{L'identité des diviseurs complets} (paragraphe~\ref{sec:factor}). La factorisation de $e_t(lm\overline{Pb})$ par réciprocité et théorème chinois, ses conventions de signe, et le fait que la somme sur \emph{tous} les $b\mid a$ produit $\prod_{p\mid a}(1+e_p(\cdot))$ ; les restrictions sur $s$ ne doivent être retirées qu'après passage aux valeurs absolues.
+\item \emph{Le cofacteur rugueux} (lemme~\ref{lem:cofactor}). L'uniformité de l'estimation de période de $G_a$ pour $a\le\e^{T/10}$, et le terme d'erreur $A(1+T)\e^{-0{,}8T/H}H^C$.
+\item \emph{La moyenne locale} (paragraphe~\ref{sec:local}). L'équirépartition des résidus inverses sur chaque groupe local d'unités, $B_p(l)=4/\pi+O(1/p)$, et la borne de produit $H^\lambda\ell^C$.
+\item \emph{L'argument à deux premiers} (paragraphe~\ref{sec:bilinear}). Le lemme~\ref{lem:Ju} (comptage par diviseurs des sommes de réciproques inégales, Markov), la chaîne de Hölder du lemme~\ref{lem:bilinear} avec $js\le2{,}56w^2/(uv)$, et l'estimation de frontière mobile.
+\item \emph{Les sommes de réciproques décalées} (lemme~\ref{lem:recip}). L'adaptation de \cite[lemme 3.2]{Ug} par le lemme de Karatsuba sous la forme de \cite[lemme 1]{Su} : constantes $1/32,23/24,17/18,1/3$ et uniformité en le décalage $\theta$. La variante autonome de la remarque qui suit utilise seize différences de van der Corput.
+\item \emph{La comptabilité} (paragraphe~\ref{sec:summation}). Les seuils adaptatifs $H_0,H_i^*$ et la sommation qui donne le facteur $\ell^{2\alpha}$.
+\item \emph{Les parties élémentaires} (paragraphes~\ref{sec:reduction} à~\ref{sec:long} et~\ref{sec:exceptional}). Classiques, mais le rapport local, la formule de comptage de $2N$ et la décomposition \eqref{eq:decomp} sont à refaire.
+\end{enumerate}
+
+\paragraph{Contrôles numériques mentionnés dans le texte.} Le lemme~\ref{lem:sylvester} et la formule de comptage du paragraphe~\ref{sec:reduction}, en arithmétique exacte pour tous les $2\le k,t\le24$ premiers entre eux ; les valeurs de $H(q)$ et des sommes $\sum e(F/x)$ citées au paragraphe~\ref{sec:limits} ; la constante $\|1+e\|_{3/2}$ du paragraphe~\ref{sec:threequarter}, par arithmétique rationnelle exacte. Ces contrôles testent des identités et des ordres de grandeur, non les estimations asymptotiques ; aucune valeur numérique de $M(2n)$ n'est utilisée ni affirmée.
+
+\section*{Remerciements}
+La recherche, les calculs et la rédaction ont été menés avec l'aide d'outils d'IA (ChatGPT, OpenAI ;
+Claude, Anthropic). Tous les calculs mentionnés sont reproductibles à partir des programmes joints.
+Le manuscrit n'a pas encore été relu par un spécialiste.
+
+\begin{thebibliography}{9}
+\bibitem{BG} J. Bourgain et M. Z. Garaev, Sumsets of reciprocals in prime fields and multilinear Kloosterman sums, \emph{Izv. Math.} \textbf{78} (2014), 656--707 ; arXiv:1211.4184.
+\bibitem{DWZ} Z. Dong, W. Wang et H. Zhang, Large zeta sums, arXiv:2310.13383 (2023).
+\bibitem{Fo} K. Ford, Vinogradov's integral and bounds for the Riemann zeta function, \emph{Proc. London Math. Soc.} \textbf{85} (2002), 565--633 ; voir aussi arXiv:1910.08209.
+\bibitem{Ko} M. A. Korolev, Short Kloosterman sums to powerful modulus, \emph{Doklady Math.} \textbf{94} (2016), 561--562 ; arXiv:1604.02300.
+\bibitem{My} W. Myung, Dirichlet $L$-function asymptotics and modular biases for conditional singular series, prépublication, Zenodo, 2 décembre 2026, doi:10.5281/zenodo.24746542 ; dépôt \texttt{wmyung/singular-series-modular-asymptotics}.
+\bibitem{Su} Y. Suzuki, On error term estimates à la Walfisz for mean values of arithmetic functions, arXiv:1811.02556v2.
+\bibitem{Ug} B. Uğurdoğan, Fixed-endpoint triple singular series along a dyadic family, arXiv:2611.37224v1.
+\end{thebibliography}
+\end{document}

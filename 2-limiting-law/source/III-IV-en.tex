@@ -1,0 +1,1576 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\tolerance=1500 \emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Sing}{\mathfrak{S}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\sw}{\rho}
+\newcommand{\Jr}{\mathcal{J}}
+\DeclareMathOperator{\Et}{\mathbf{E}}
+\DeclareMathOperator{\Var}{Var}
+
+\begin{document}
+
+\title[A limiting law for fixed-endpoint triple singular series]
+      {A limiting law for fixed-endpoint triple singular series:\\
+       wheels, intervals and non-Gaussianity}
+
+\author{Mourad Zkik}
+\address{Brussels, Belgium}
+\email{mourad.zkik@gmail.com}
+
+\date{25 December 2026}
+
+\subjclass[2020]{11N05, 11N37, 11N36, 11K65, 60F05}
+\keywords{Hardy--Littlewood singular series, prime gaps, reduced residues, primorial wheel,
+limiting law, odd characters, moments, non-Gaussianity, computer-assisted proof}
+
+\begin{abstract}
+Let $\Sing$ be the Hardy--Littlewood singular series and let $M_1(2n)$ be the sum of the
+$\Sing(\{0,j,2n\})/\Sing(\{0,2n\})$ for $0<j<2n$, the expected number of primes strictly inside an
+interval of length $2n$ with prime endpoints. We study the fluctuation
+$V(n)=M_1(2n)-2n+\log(2n)+\gamma+\log(2\pi)$. On complete primorial wheels we compute all finite
+residue projections of the truncated remainder exactly and obtain a symmetric nondegenerate limit
+$Z$, with an orthogonal expansion over odd squarefree supports, convergence of all moments and
+quantitative tails. The profile is orthogonal to every combination of unshifted Ramanujan sums, and
+its projection modulo $3$ has the closed form
+$\pm\frac{\pi}{2\sqrt3}\prod_{p\equiv2\,(3)}(1-4/(p-1)^2)=\pm0.6260957\ldots$ We then propose a
+proof, submitted for independent verification, that $V$ converges in law on $(X/2,X]$ to $Z$, with
+convergence of all integer moments, under the natural weight $\Sigma(2n)$ and, with another limit,
+under the uniform probability. A cut on the two divisors of an exact count separates an odd
+fluctuation from a boundary term, which produces the centring $-\log(2n)-\gamma-\log(2\pi)$. A
+certified computation shows that $Z$ is not Gaussian: its fourth cumulant is strictly positive under
+either law.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and statement}\label{sec:intro}
+
+\subsection{The problem}
+For a finite set $E\subset\ZZ$, let $\nu_p(E)$ be the number of classes of $E$ modulo $p$ and
+\[
+  \Sing(E)=\prod_p\Bigl(1-\frac{\nu_p(E)}{p}\Bigr)\Bigl(1-\frac1p\Bigr)^{-|E|}
+\]
+the Hardy--Littlewood singular series. Write $\Sigma(2n)=\Sing(\{0,2n\})$ and
+\begin{equation}\label{eq:M1}
+  M_1(2n)=\sum_{0<j<2n}\frac{\Sing(\{0,j,2n\})}{\Sing(\{0,2n\})}.
+\end{equation}
+The quantity $M_1(2n)$ is the first moment of the number of primes interior to an interval with
+prime endpoints, as predicted by the Hardy--Littlewood conjecture: if both endpoints of an interval
+of length $2n$ are prime, $M_1(2n)$ is the expected number of primes strictly inside. Its behaviour
+is therefore that of a prime count, observed through the local densities alone.
+
+It is known \cite{ZkikI,ZkikII} that $M_1(2n)-2n$ is of
+size $\log n$, and \cite{ZkikVII} establishes
+\begin{equation}\label{eq:coeff}
+  \frac{M_1(2n)-2n}{\log(2n)}\longrightarrow-1
+\end{equation}
+for almost every even gap, outside an exceptional set in $(X,2X]$ of cardinality
+$\ll X\exp\{-\tfrac12\sqrt{\log X}/(\log\log X)^2\}$; Myung \cite{Myung} proved \eqref{eq:coeff} for every even gap, with a remainder
+$O((\log n)^{8/9}(\log\log n)^B)$, and \cite{ZkikV} proposes the exponent $(1+4/\pi)/3$. Those works
+concern the main term. The present work concerns what is left once it has been removed.
+
+\subsection{The fluctuation and the wheel}
+Put
+\begin{equation}\label{eq:V}
+  V(n)=M_1(2n)-2n+\log(2n)+\gamma+\log(2\pi),
+\end{equation}
+where $\gamma$ is Euler's constant. On $n\in I=(X/2,X]$ we consider two probabilities: the uniform
+one, and the one with density proportional to the weight $\Sigma(2n)$, for which we write
+$\langle\cdot\rangle_X$. The second is the natural probability of the problem, since $\Sigma(2n)$ is
+precisely the density with which intervals of length $2n$ occur with two prime endpoints; it is the
+one that makes the formulas exact. The two probabilities give two different limit variables, with
+different variances; Remark \ref{rem:num} returns to this point, which explains an apparent
+discrepancy with the numerical measurements of \cite{ZkikI}.
+
+For each odd prime $p$, let $\mu_p$ be the law on $\ZZ/p\ZZ$ assigning mass $1/(p-1)$ to zero and
+mass $(p-2)/(p-1)^2$ to each of the $p-1$ units; the total mass equals
+\[
+  \frac1{p-1}+(p-1)\cdot\frac{p-2}{(p-1)^2}=\frac{1+(p-2)}{p-1}=1 .
+\]
+Put $\mu=\bigotimes_{p>2}\mu_p$, a product law on $\widehat{\ZZ}^{\mathrm{odd}}$. The law $\mu$ is
+exactly the law induced by the weight $\Sigma(2n)$: the weight is proportional to
+$\prod_{p|n,\,p>2}(p-1)/(p-2)$, so that the weighted probability of the event $p\mid n$ equals
+\[
+  \frac{\tfrac1p\cdot\tfrac{p-1}{p-2}}{\tfrac1p\cdot\tfrac{p-1}{p-2}+\tfrac{p-1}{p}}
+  =\frac{\tfrac1{p-2}}{\tfrac1{p-2}+1}=\frac1{p-1}.
+\]
+Under the uniform probability one obtains in the same way the uniform product law.
+
+For $y\ge3$, let $T=\prod_{2<p\le y}p$ and let $M_{1,y}$ be the quantity obtained by truncating at
+the primes $p\le y$ the local quotient defining \eqref{eq:M1}, the factor at $2$ being retained.
+Put
+\begin{equation}\label{eq:RT}
+  R_T=M_{1,y}(2n)-2n+\frac{2T}{\varphi(T)} .
+\end{equation}
+
+\subsection{Statement}
+
+\begin{theorem}[wheels]\label{th:A}
+Under $\mu$, the remainders $R_T$, $T=T_y$, converge as $y\to\infty$, in law and in every
+$L^r$, $1\le r<\infty$, to a symmetric nondegenerate random variable $Z$. It has an orthogonal
+expansion $Z=\sum_qZ_q$ over the odd squarefree $q>1$ with explicit components (Theorem
+\ref{th:limite}), and $\|Z-\sum_{q\le Q}Z_q\|_r\ll_{r,\varepsilon}Q^{-1/2+\varepsilon}$ (Proposition
+\ref{prop:queues}). Its conditional profiles given $n\bmod q$ are explicit (Theorem \ref{th:proj}),
+$Z$ is orthogonal to every combination of unshifted Ramanujan sums (Proposition \ref{prop:parite}),
+and
+\[
+\Et_\mu[Z\mid n\equiv\pm1\ (3)]=\pm K_\infty,\qquad
+K_\infty=\frac{\pi}{2\sqrt3}\prod_{p\equiv2\,(3)}\Bigl(1-\frac4{(p-1)^2}\Bigr)=0.6260957\ldots
+\]
+(Corollary \ref{cor:trois} and Proposition \ref{prop:trois}).
+\end{theorem}
+
+\begin{theorem}[proposed]\label{th:main}
+Let $Z$ be the variable of Theorem \ref{th:A}. As $X\to\infty$,
+\[
+  V\Longrightarrow Z,\qquad
+  \langle V^j\rangle_X\longrightarrow\Et_\mu Z^j\quad(j\ge1\ \text{a fixed integer}).
+\]
+The same conclusion holds for the uniform probability on $I$, with $\mu$ replaced by the uniform
+product law, including in the definition of the limit. The variances differ.
+\end{theorem}
+
+The case $j=1$ of the theorem supplies the value of the centring, namely
+$\langle M_1(2n)-2n+\log(2n)\rangle_X\to-\gamma-\log(2\pi)$, since $Z$ is symmetric and hence of
+mean zero. The case $j=2$ supplies the variance. Convergence in law supplies \eqref{eq:coeff} in
+density, and the norm bound of Section \ref{sec:moments} supplies a quantitative version of it.
+
+\begin{corollary}\label{cor:exc}
+For every fixed $\delta>0$, under either of the two probabilities on $I$,
+\[
+  \Pr_I\Bigl[\,\Bigl|\frac{M_1(2n)-2n}{\log(2n)}+1\Bigr|>\delta\,\Bigr]
+  \le\exp\{-c_\delta(\log X)^{2/5}\log\log X\}
+\]
+for $X$ large enough, with $c_\delta>0$ depending on $\delta$ alone.
+\end{corollary}
+
+\begin{remark}[scope]\label{rem:portee}
+The statement concerns the singular series and contains no assertion about the effective number of
+prime triples: it is a theorem about local densities, not about primes. Moreover the majorant of
+Corollary \ref{cor:exc} remains larger than $1/X$, so that an isolated exception in $I$ is
+compatible with the statement. The pointwise statement \eqref{eq:coeff} for every even gap is due to
+Myung \cite{Myung}, by a quite different method, which we do not use.
+\end{remark}
+
+\subsection{Plan and idea of the proof}
+Sections \ref{sec:objet} to \ref{sec:queues} work on the complete wheel. Writing the truncated
+remainder as a sawtooth sum shows that it is odd; the Chinese remainder theorem then gives all its
+conditional projections exactly as products of commuting operators, and their limits live on the
+odd subspace, where the odd Dirichlet characters and $L(1,\chi)$ appear. This yields Theorem
+\ref{th:A}. Section \ref{sec:calculs} gives exact and certified computations on the first wheels.
+
+The difficulty is that $M_1(2n)$ is a sum of $2n$ terms each of which depends on the factorisation
+of $j$, of $n$ and of $n-j$ simultaneously. Section \ref{sec:decompte} replaces it by an exact
+count: after expanding the local quotient over the divisors, the number of terms becomes the number
+$N$ of positive solutions of a linear equation $ki+tj=m$, and Popoviciu's formula expresses
+$N-m/(kt)$ by means of the sawtooth function $\sw$. There remains a sum over the triples
+$(k,t,h)$, which one cuts into a square $k,t\le U$ and two strips.
+
+Sections \ref{sec:densite} and \ref{sec:centrage} handle the strips: they are abelian in nature,
+and produce exactly the centring $-\log n-\log(2\pi)$, the arithmetic terms $J_n-K_n$ appearing
+there being cancelled by the axis $k=1$ of the square. It is there that the constant
+$\gamma+\log(2\pi)$ is produced, by Stirling's formula.
+
+Sections \ref{sec:comparaison} to \ref{sec:roues} handle the square. The sum $A_U$ remaining there
+is a sum of sawtooths whose periods divide $T$; it is therefore a function of the reduction of $n$
+modulo $T$, that is, a random variable on the wheel. Two estimates connect the two worlds: relation
+\eqref{eq:un} compares $V$ with its truncation $P_D$ in $L^2$ norm on the interval, and relation
+\eqref{eq:deux} transfers the moments of $P_D$ from the interval to the wheel. Section
+\ref{sec:roues} shows convergence on the wheel itself, by a conditional correlation estimate.
+Section \ref{sec:moments} combines everything by interpolation, and Section \ref{sec:loi}
+identifies the law.
+
+\section{The object and two limits to be kept apart}\label{sec:objet}
+
+For a finite set $D$ of integers let $\nu_p(D)$ be its number of residue classes modulo $p$. For
+$H$ even and positive write
+\[
+  \Sing(D)=\prod_p\frac{1-\nu_p(D)/p}{(1-1/p)^{|D|}},\qquad
+  \Sigma(H)=\Sing(\{0,H\}),\qquad
+  M_1(H)=\sum_{0<j<H}\frac{\Sing(\{0,j,H\})}{\Sigma(H)} .
+\]
+These are the local factors of the prime $k$-tuples conjecture \cite{HL}. A subscript $[P]$
+restricts the products to the primes dividing $P$. The number of distinct integer shifts in the
+denominator is not altered by collisions modulo a prime.
+
+Let $T$ be odd and squarefree, $P=2T$, $d_T=P/\varphi(P)$ and $1\le n\le T$. Choose $n$ with
+probability $\Sigma_{[P]}(2n)/(2T)$. Conditionally on that gap, choose $a$ uniformly among the
+residues modulo $P$ for which $a$ and $a+2n$ are units. If $D(a,n)$ counts the units strictly
+between those endpoints, the Chinese remainder theorem gives
+\begin{equation}\label{eq:RTw}
+  M_{1,[P]}(2n)=d_T\,\Et[D(a,n)\mid n],\qquad
+  R_T(n)=M_{1,[P]}(2n)-2n+d_T .
+\end{equation}
+Each conditional local probability is indeed the fraction of surviving starting positions after an
+interior shift is adjoined. Equivalently, pick two independent uniform units and take their
+oriented difference modulo $P$, representing zero by $P$; counting pairs by difference gives
+exactly the law displayed. The term $d_T$ is the weight of the two half-endpoints.
+
+\begin{remark}[two distinct experiments]\label{rem:deux}
+The law of $R_T$ over a complete period differs from sampling the untruncated series on a growing
+interval. Sections \ref{sec:objet} to \ref{sec:queues} construct the limiting object on wheels;
+the transfer to intervals is the subject of Sections \ref{sec:decompte} to \ref{sec:loi}. Kowalski \cite{K} studies the
+distribution of singular series as the tuples vary; our variable is a centred sum of normalised
+triple factors with two prescribed endpoints. No conjecture on prime counts, nor on the pointwise
+logarithmic coefficient of $M_1$, is assumed.
+\end{remark}
+
+\section{Exact conditional projections}\label{sec:proj}
+
+For $p$ an odd prime put
+\[
+  s_p(a)=\frac{p\,(p-|\{0,a\}\bmod p|)}{(p-1)^2},\qquad
+  f_p(i,a)=\frac{p\,(p-|\{0,i,a\}\bmod p|)}{(p-1)\,(p-|\{0,a\}\bmod p|)} .
+\]
+Identify $a=n\bmod T$ with its prime coordinates by the Chinese remainder theorem: the
+coordinates $a_p$ are independent with law $s_p(a_p)/p$. Let $\psi(t)=1/2-\{t\}$ off the integers
+and zero at the integers, and $f_T=\prod_{p\mid T}f_p$. The factor at $2$ restricts positions to
+even integers, so that
+\begin{equation}\label{eq:dent}
+  R_T(a)=2\sum_{1\le i<n}f_T(i,a)-2n+\frac{2T}{\varphi(T)}
+        =4\sum_{i\bmod T}\psi(i/T)\,f_T(i,a).
+\end{equation}
+Indeed $f_T(i,a)=f_T(a-i,a)$, its sum over $i$ is $T$, and its endpoint values are
+$T/\varphi(T)$. Averaging the sawtooth against its reflection, the sum of the two sawtooths is the
+indicator of the open arc from $0$ to $n$, plus a half weight at each endpoint, minus $n/T$; for
+$n=T$ one takes the full arc with both half weights at zero. \emph{In particular $R_T$ is odd.}
+
+For $q\mid T$ and $(b,q)=1$ write $U_bF(a)=F(b^{-1}a\bmod q)$; this is an isometry for the
+supremum norm and for the weighted quadratic norm alike. Put
+\[
+  A_p=\frac{p}{(p-1)^2}\bigl((p-2)I+U_p\bigr)\qquad(p\nmid q).
+\]
+
+\begin{theorem}\label{th:proj}
+The conditional profile of $R_T$ given $a\bmod q$ equals
+\[
+  F_{q,T}=\prod_{p\mid T/q}A_p\,R_q,
+\]
+and for a single prime $q$, $R_q(a)=4q\psi(a/q)/((q-1)(q-2))$.
+\end{theorem}
+
+\begin{proof}
+Averaging $f_p(i,a)$ over the local law of the endpoint gives $s_p(i)$: multiply by $s_p(a)$, then
+average the resulting triple factor over the last position. Write
+$s_p(i)=p(p-2)(1+\ind_{p\mid i}/(p-2))/(p-1)^2$ and expand over $b\mid T/q$. Putting $i=bj$, the
+remaining factors are $f_q(j,b^{-1}a)$. Summing the centred sawtooth over the $T/(bq)$ lifts of
+each class $j$ modulo $q$ returns $\psi(j/q)$ by the multiplication formula, jump included. This
+gives the product. For $q$ prime and $a$ nonzero, only the excess weight at $i=a$ survives in the
+sum of the two sawtooths; at zero one uses oddness.
+\end{proof}
+
+\subsection{Infinite products on the odd subspace}
+Let $T_y$ be the product of the odd primes up to $y$. For $q>1$ fixed and $F$ odd modulo $q$, put
+\[
+  L_qF=\frac{\pi}{2q}\sum_{\substack{1\le j<q\\(j,q)=1}}\cot(\pi j/q)\,U_jF .
+\]
+
+\begin{lemma}\label{lem:Aq}
+On the odd functions the products $\prod_{p\mid T_y,\,p\nmid q}A_p$ have supremum-norm operator
+norm $O(\log(2q))$ uniformly in $y$, and converge, for fixed $q$, to
+\[
+  A_q=\Bigl(\prod_{p>2,\,p\nmid q}\Bigl(I-\frac{(I-U_p)^2}{(p-1)^2}\Bigr)\Bigr)(I-U_2/2)\,L_q .
+\]
+\end{lemma}
+
+\begin{proof}
+Multiplying by $I-U_p/p$ produces the local factor in brackets, whose distance to the identity is
+at most $4/(p-1)^2$. It remains to bound the reciprocal factors. For $s>1$,
+$\sum_{(j,q)=1}U_j/j^s$ is their complete Dirichlet product, $2$ included. At $s\ge1$ it has norm
+$O(\log(2q))$ on the odd functions: sum absolutely up to $q$, then apply partial summation to the
+remainder, complete periods having sum zero. At $s=1$, pairing $j$ with $q-j$ and the partial
+fraction expansion of the cotangent \cite{DLMF} give $L_q$.
+
+For $y\ge3$ take $s=1+1/\log y$. Removing the primes above $y$ costs at most
+$\exp(\sum_{p>y}p^{-s})=O(1)$ by Chebyshev and partial summation. Bringing the retained factors
+from $s$ down to $1$ costs at most
+$\exp\bigl(2(\log y)^{-1}\sum_{p\le y}(\log p)/p\bigr)\ll1$. All the operators commute; one
+removes $2$ by multiplying by $I-U_2/2$. For fixed $q$, Mertens' theorem in progressions \cite{W}
+gives the convergence of $\sum_{p\nmid q}U_p/p$ on the odd subspace, since the sum of all unit
+translations vanishes there. The higher logarithmic terms converge absolutely, and Abel continuity
+identifies the limit with the Dirichlet series at $1$.
+\end{proof}
+
+\section{A limiting law on complete wheels}\label{sec:limite}
+
+Fix an odd squarefree integer $q>1$ and let $G_q$ be the set of $a$ modulo $q$ coprime to $q$. For
+$p\mid q$ let $P_p$ be the operator averaging the coordinate at $p$ over the units, and put
+\[
+  \Pi_q=\prod_{p\mid q}(I-P_p),\qquad \alpha(q)=\prod_{p\mid q}\frac{p}{(p-1)(p-2)},\qquad
+  f(a)=4\psi(a/q).
+\]
+
+\begin{theorem}\label{th:limite}
+As $y\to\infty$ with $T=T_y$, the sequence $R_T$ converges in law to a symmetric nondegenerate
+random variable $Z$, and all its moments converge. One has the orthogonal expansion
+\[
+  Z=\sum_{\substack{q>1\ \mathrm{odd}\\ \mu^2(q)=1}}Z_q,\qquad
+  Z_q=\alpha(q)\prod_{p>2,\,p\nmid q}C_p\;\Pi_qH_qf \quad\text{on }G_q,
+\]
+where $C_p=I-(I-U_p)^2/(p-1)^2$, $H_q$ represents $(I-U_2/2)L_q$ on the odd functions, and $Z_q$
+vanishes off $G_q$. The variance equals $\Var Z=\sum_q d(q)\,\|Z_q\|^2_{G_q}$, where $d(q)$ is the
+mass of $G_q$.
+\end{theorem}
+
+\begin{proof}
+Theorem \ref{th:proj} writes the conditional profile at $q$ as a product of operators applied to
+$R_q$. Lemma \ref{lem:Aq} gives convergence of those products on the odd subspace, uniformly
+bounded by $O(\log 2q)$. The oddness of $R_T$ (Section \ref{sec:proj}) places all the mass on that
+subspace. Distinct supports are orthogonal: if $p$ divides one support and not the other, averaging
+over the coordinate at $p$ annihilates the product, since $\Pi_q$ removes the mean of every
+coordinate of $q$. The sum of the squared norms converges by Lemma \ref{lem:correctif} below, whence
+convergence in $L^2$, and then in every $L^r$ by the norm bound of Section \ref{sec:queues}.
+Nondegeneracy follows from the term $q=3$, which is strictly nonzero.
+\end{proof}
+
+\subsection{The parity obstruction}\label{sec:parite}
+
+\begin{proposition}\label{prop:parite}
+Let $G$ be any linear combination, finite or convergent in $L^2$, of unshifted Ramanujan sums
+$a\mapsto c_m(a)$, $m\ge1$. Then $\Et[ZG]=0$ and consequently
+\[
+  \Et|Z-G|^2=\Et Z^2+\Et|G|^2 .
+\]
+No such combination approximates $Z$ better than zero does.
+\end{proposition}
+
+\begin{proof}
+Each $c_m$ is even: $c_m(-a)=c_m(a)$. The law of $a$ is invariant under $a\mapsto-a$, and $Z$ is
+odd by \eqref{eq:dent}. The product $ZG$ is therefore odd for a symmetric law, and its mean
+vanishes. The second equality is Pythagoras' theorem.
+\end{proof}
+
+This orthogonality is \emph{exact} and does not degrade: it is not a small error term but a complete
+cancellation. It explains why a Fourier analysis carried out in the basis of unshifted Ramanujan
+sums can say nothing about $Z$, and it forces one to work on the odd subspace. The replacement
+basis is supplied by the odd characters: for $q$ squarefree, the functions $a\mapsto\chi(a)$ with
+$\chi$ odd modulo $q$ span exactly the subspace in which $Z_q$ lives.
+
+\begin{proposition}[formula on the strata]\label{prop:strates}
+For $m$ odd squarefree and $\ell$ coprime to $m$, the projection $\pi_{m,\ell}$ of $Z$ onto the
+stratum $\{a\equiv\ell\ (m)\}$ admits the expansion
+\[
+  \pi_{m,\ell}=\sum_{\chi\ \mathrm{odd}\ (m)}c_{\ell,\chi}\,\overline{\chi(\ell)},\qquad
+  c_{\ell,\chi}=\frac1{\varphi(m)}\sum_{a\in G_m}\chi(a)\,\Et[Z\mid a] ,
+\]
+and $c_{\ell,\chi}=0$ for every even $\chi$. The coefficients are computed by Theorem
+\ref{th:proj} applied to $q=m$.
+\end{proposition}
+
+Indeed, by the multiplication formula the factor $\psi$ supplies exactly the Gauss sums of the odd
+characters, the even characters contributing nothing.
+
+\subsection{The modulus three in closed form}\label{sec:trois}
+Let $\chi$ be the nonprincipal character modulo $3$.
+
+\begin{corollary}\label{cor:trois}
+Let $T$ be odd and squarefree with $3\mid T$. Under the law of Section \ref{sec:objet}, $n\bmod3$
+takes the values $0,1,2$ with probabilities $\frac12,\frac14,\frac14$, and
+\[
+\Et[R_T\mid n\equiv0,1,2]=0,\ K_T,\ -K_T,\qquad
+K_T=\prod_{p\mid T,\ p>3}\frac{p\,(p-2+\chi(p))}{(p-1)^2}.
+\]
+In particular $\Var R_T\ge K_T^2/2$.
+\end{corollary}
+
+\begin{proof}
+The masses are $s_3(a)/3$, that is $\frac12$ at $0$ and $\frac14$ at each unit. Theorem \ref{th:proj}
+with $q=3$ gives $R_3(a)=6\psi(a/3)$, equal to $0,1,-1$ at $a=0,1,2$. This function is odd modulo
+$3$, so $U_pR_3=\chi(p)R_3$ and $A_p$ acts by $p(p-2+\chi(p))/(p-1)^2$. The variance bound follows from
+$\Et R_T=0$ and $\Var R_T\ge\sum_r\Pr(r)\,\Et[R_T\mid r]^2$.
+\end{proof}
+
+\begin{proposition}\label{prop:trois}
+As $y\to\infty$,
+\[
+K_{T_y}\longrightarrow K_\infty=\frac{\pi}{2\sqrt3}\prod_{p\equiv2\bmod3}\Bigl(1-\frac4{(p-1)^2}\Bigr)
+=0.6260957\ldots,
+\]
+and the limiting profile modulo $3$ is $F_3(\pm1)=\pm K_\infty$.
+\end{proposition}
+
+\begin{proof}
+The identity $p(p-2+x)(1-x/p)=(p-1)^2-(1-x)^2$ gives the factor $(1-\chi(p)/p)^{-1}$ when $\chi(p)=1$,
+and $(1-\chi(p)/p)^{-1}(1-4/(p-1)^2)$ when $\chi(p)=-1$. The second product converges absolutely. The
+Euler product of $L(1,\chi)$ converges in increasing order of the primes by Mertens' theorem in
+progressions \cite{W}, so $\prod_{3<p\le y}(1-\chi(p)/p)^{-1}\to(1-\chi(2)/2)L(1,\chi)=\frac32\cdot
+\frac{\pi}{3\sqrt3}$. The numerical value comes from the product over $p<3\cdot10^7$, whose tail is
+below $10^{-7}$.
+\end{proof}
+
+The convergence is slow and not monotone: $K_T=0.72917,\ 0.64167,\ 0.69514$ for $T=105,1155,15015$
+(checked by direct enumeration of the wheels), because the ordered Euler product of $L(1,\chi)$
+oscillates. Proposition \ref{prop:trois} turns the enclosure of Appendix \ref{app:C} into an exact
+value, and explains why Myung's constant $\Delta^*_6(2)$ involves only $L(1,\chi)$ and $L(0,\chi)=\frac13$
+(Proposition \ref{prop:myung}). It is a statement about complete wheels; the corresponding interval
+statement is Myung's theorem, discussed in Section \ref{sec:related}.
+
+\section{Quantitative tails, characteristic function and moments}\label{sec:queues}
+
+Write $S_Q=\sum_{q\le Q}Z_q$ for the truncation of the expansion.
+
+\begin{proposition}\label{prop:queues}
+For every $r\ge2$ and every $\varepsilon>0$,
+\begin{equation}\label{eq:queue}
+  \|Z-S_Q\|_r\ \ll_{r,\varepsilon}\ Q^{-1/2+\varepsilon} .
+\end{equation}
+In particular $Z\in L^r$ for every $r<\infty$, and the moments of $S_Q$ converge to those of $Z$.
+\end{proposition}
+
+\begin{proof}
+For $q>Q$, Möbius inversion gives $\|f\|^2_{G_q}=\tfrac43(1+2\mu_M(q)/q)$ where $\mu_M$ is the
+Möbius function restricted to the divisors of $q$, and $\cot x\le1/x$ on $(0,\pi/2)$ gives
+$\|H_q\|\le\tfrac34+\tfrac12\log q$. With $\|\Pi_q\|\le1$ and Lemma \ref{lem:correctif}, the term
+of support $q$ is $\ll b(q)(\log q)^2/q^2$ with $b(q)=\prod_{p\mid q}p^4/((p-1)^3(p-2))$, a
+multiplicative function of bounded mean value. The sum over $q>Q$ is therefore
+$\ll Q^{-1+\varepsilon}$ in squared quadratic norm. For $r>2$ the $Z_q$ are bounded in supremum
+norm by $O(\alpha(q)\log 2q)$, and Riesz--Thorin interpolation between $L^2$ and $L^\infty$ gives
+\eqref{eq:queue}.
+\end{proof}
+
+\begin{lemma}[cost of the corrective product]\label{lem:correctif}
+On an eigenvalue $z$ of $U_p$, of modulus $1$, with $a=(p-1)^2$ and $x=1-\Re z$,
+\[
+  \Bigl|1-\frac{(1-z)^2}{a}\Bigr|^2=1+\frac{4x}a-\frac{4(a-1)x^2}{a^2}\le1+\frac1{p(p-2)} .
+\]
+The product of the majorants over all odd integers $\ge3$ equals $\pi/2$ by Wallis' formula. On
+removing the factors of $q$, the squared norm of the product is at most
+$\tfrac{11}7\prod_{p\mid q}p(p-2)/(p-1)^2$.
+\end{lemma}
+
+\begin{proof}
+For $|z|=1$ and $x=1-\Re z$ one has $|1-z|^2=2x$ and
+$\Re(1-z)^2=(1-\Re z)^2-(\Im z)^2=x^2-(2x-x^2)=2x^2-2x$, whence
+\[
+  \Bigl|1-\frac{(1-z)^2}a\Bigr|^2=1-\frac{2\Re(1-z)^2}a+\frac{|1-z|^4}{a^2}
+  =1+\frac{4x-4x^2}a+\frac{4x^2}{a^2},
+\]
+which is the form displayed. This is a concave parabola in $x$, maximal at $x^*=a/(2(a-1))$, an
+admissible value since $a=(p-1)^2\ge4$ forces $x^*\le2$; its maximal value is
+\[
+  1+\frac2{a-1}-\frac1{a-1}=1+\frac1{a-1}=1+\frac1{p(p-2)},
+\]
+so that the bound is in fact an equality. With $p=2k+1$ one has $p(p-2)=4k^2-1$, and Wallis'
+formula gives $\prod_{k\ge1}4k^2/(4k^2-1)=\pi/2$. Removing the factor $p$ amounts to multiplying
+by $p(p-2)/(p-1)^2$, and $11/7>\pi/2$.
+\end{proof}
+
+\subsection{Characteristic function}
+The supports being orthogonal but not independent, the characteristic function does not factor. It
+can however be written as a limit of finite averages:
+\[
+  \varphi_Z(t)=\lim_{Q\to\infty}\ \sum_{a\in G_{Q^\sharp}}d(a)\,e^{itS_Q(a)},
+\]
+where $Q^\sharp$ is the product of the odd primes up to $Q$ and $d$ the corresponding mass.
+Proposition \ref{prop:queues} ensures that the error committed by truncating is
+$O_r(Q^{-1/2+\varepsilon})$ in every $L^r$, hence $O(|t|Q^{-1/2+\varepsilon})$ on the
+characteristic function. The fourth moment admits the expression
+\[
+  \Et Z^4=\sum_{q_1,\dots,q_4}\Et[Z_{q_1}Z_{q_2}Z_{q_3}Z_{q_4}],
+\]
+in which only those quadruples contribute whose every prime appears in an even number of supports,
+or in at least three of them, by cancellation of the mean of an isolated coordinate.
+
+\section{Finite computations}\label{sec:calculs}
+
+The first supports can be computed exactly. The following table gives, for the smallest $q$, the
+mass $d_u(q)=\varphi(q)/q$ under the uniform law, the mass
+$d_\mu(q)=d_u(q)\prod_{p\mid q}(1-(p-1)^{-2})$ under the pair law, and the contribution
+$d_\nu(q)\|Z_q\|^2$ to the variance.
+
+\begin{center}
+\begin{tabular}{rcccc}
+\toprule
+$q$ & $d_u(q)$ & $d_\mu(q)$ & contribution under $u$ & contribution under $\mu$\\
+\midrule
+$3$  & $0.6667$ & $0.5000$ & $0.4310$ & $0.3232$\\
+$5$  & $0.8000$ & $0.7500$ & $0.1377$ & $0.1291$\\
+$7$  & $0.8571$ & $0.8333$ & $0.0633$ & $0.0615$\\
+$11$ & $0.9091$ & $0.9000$ & $0.0215$ & $0.0213$\\
+$13$ & $0.9231$ & $0.9167$ & $0.0152$ & $0.0151$\\
+$15$ & $0.5333$ & $0.3750$ & $0.0294$ & $0.0207$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The sum over $3\le q\le7000$, that is $2{,}833$ supports, equals $0.786451947167$ under the
+uniform law and $0.635074659107$ under the pair law; the tail beyond is bounded by $0.025$
+(Appendix \ref{app:C}). The corresponding values of the variance therefore lie between $0.786$ and
+$0.812$, and between $0.635$ and $0.661$.
+
+\subsection*{Statistics of the conditional projections}
+The table gives certified enclosures for the second moment, the fourth moment and the
+characteristic function at $1$ and $2$ of the profile $F_m=A_mR_m$ under the pair law $\mu_m$,
+for the five wheels $m=3,15,105,1155,15015$. The finite part is computed in integer arithmetic
+(unit ranks, cotangent coefficients on grids of spacing $10^{-15}$ and $10^{-16}$, signed
+128-bit dot products); the correction product is applied for $2<p\le2\cdot10^6$ and the
+remaining primes up to $10^8$, then beyond, are bounded rigorously in operator norm.
+\begin{center}\small
+\begin{tabular}{@{}rcc@{}}
+\toprule
+$m$ & $\Et_{\mu_m}F_m^2$ & $\Et_{\mu_m}F_m^4$\\
+\midrule
+3 & $[0.1959978557,\,0.1959979888]$ & $[0.0768303190,\,0.0768304231]$\\
+15 & $[0.3830792428,\,0.3830795018]$ & $[0.6297529355,\,0.6297537843]$\\
+105 & $[0.5069663888,\,0.5069667311]$ & $[1.1514726599,\,1.1514742104]$\\
+1155 & $[0.5435978841,\,0.5435982510]$ & $[1.3238881238,\,1.3238899061]$\\
+15015 & $[0.5676062446,\,0.5676066276]$ & $[1.4407675214,\,1.4407694608]$\\
+\midrule
+$m$ & $\phi_m(1)$ & $\phi_m(2)$\\
+\midrule
+3 & $[0.9051606913,\,0.9051608416]$ & $[0.6566208365,\,0.6566211369]$\\
+15 & $[0.8327339799,\,0.8327341891]$ & $[0.5430801466,\,0.5430805650]$\\
+105 & $[0.7888804010,\,0.7888806414]$ & $[0.4670990956,\,0.4670995763]$\\
+1155 & $[0.7763155221,\,0.7763157710]$ & $[0.4457261677,\,0.4457266653]$\\
+15015 & $[0.7681188466,\,0.7681191008]$ & $[0.4305061552,\,0.4305066636]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $m=15015$ the standardised fourth moment of the projection lies in
+$[4.4719711616,\,4.4719832153]$; this concerns the projection, not the full law. By orthogonal
+projection, $\Var_\mu Z\ge0.5676062446$, consistent with the enclosure above. Against the actual
+remainder $V(2n)$ on $32768<2n\le65536$ (Euler products to $10^8$), the weighted mean squared
+error of $F_m$ is $0.428$, $0.241$, $0.118$, $0.082$, $0.058$ for the five wheels; the observations
+and the predictors share their arithmetic structure, so this is not an independent statistical
+test.
+
+\section{The exact count and the large products}\label{sec:decompte}
+
+\subsection{Parameters}
+We fix once and for all
+\begin{equation}\label{eq:param}
+  y=X^2,\qquad U=X^{17/20},\qquad D_0=X^{1/5},
+\end{equation}
+and, for $p>2$,
+\begin{equation}\label{eq:loc}
+  \lambda_p=\frac{p}{(p-1)(p-2)},\quad u_p=(p-3)\lambda_p,\quad
+  \eta_p=\frac{p}{(p-1)^2},\quad v_p=1-\frac1{(p-1)^2}.
+\end{equation}
+These four quantities satisfy the two identities
+\begin{equation}\label{eq:masse}
+  u_p+\frac{2\lambda_p}{p}=1,\qquad v_p+\frac{\eta_p}{p}=1,
+\end{equation}
+which express that the total local mass equals $1$ and which will be used constantly.
+
+\subsection{The table of weights}
+For $kth\mid T$, the weight $W=W_n(k,t,h)$ is the product over the odd primes of the entries of the
+table
+\begin{center}
+\begin{tabular}{c|cccc}
+\toprule
+ & $p\mid k$ & $p\mid t$ & $p\mid h$ & $p\nmid kth$\\
+\midrule
+$p\nmid n$ & $\lambda_p$ & $\lambda_p$ & $0$ & $u_p$\\
+$p\mid n$  & $0$ & $0$ & $\eta_p$ & $v_p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A nonzero term therefore forces $h\mid n$ and $(kt,n)=1$.
+
+\begin{lemma}[count]\label{lem:decompte}
+With $m=n/h$ and $N=N(k,t,m)=\#\{i,j\ge1:\ ki+tj=m\}$,
+\begin{equation}\label{eq:dec}
+  M_{1,y}-2n=2\sum_{k,t,h}W_n(k,t,h)\Bigl(N-\frac{m}{kt}\Bigr),
+\end{equation}
+the sum being over $kth\mid T$.
+\end{lemma}
+
+\begin{proof}
+Write $j=2a$. The local quotient at $j$ equals, according to the row of the table,
+$u_p+\lambda_p(\ind_{p\mid a}+\ind_{p\mid n-a})$ if $p\nmid n$, and $v_p+\eta_p\ind_{p\mid a}$ if
+$p\mid n$; the factor at $2$ eliminates the odd $j$ and doubles the others. Expanding the product
+over the primes $p\le y$ amounts to choosing, for each $p$, one of the terms: this produces a
+triple $(k,t,h)$ of pairwise coprime divisors of $T$, where $k$ collects the primes for which
+$\lambda_p\ind_{p\mid a}$ was chosen, $t$ those for which $\lambda_p\ind_{p\mid n-a}$ was chosen,
+and $h$ those for which $\eta_p\ind_{p\mid a}$ was chosen with $p\mid n$. The associated
+divisibility conditions are $hk\mid a$ and $ht\mid n-a$. On putting $a=hki$ and $n-a=htj$, they are
+equivalent to $ki+tj=m$ with $i,j\ge1$, the values $i=0$ and $j=0$ being excluded because
+$0<j<2n$. The constant term of the expansion is the product of the $u_p$ and $v_p$, and the
+identities \eqref{eq:masse} show that the total sum of the masses equals $1$, so that the term
+$(k,t,h)=(1,1,1)$ contributes $2\cdot m/(kt)\cdot 1=2n$, which gives \eqref{eq:dec} after
+subtraction.
+\end{proof}
+
+\begin{lemma}[Popoviciu]\label{lem:popoviciu}
+Let $\sw(x)=1-2\{x\}$ off the integers and $\sw(x)=0$ at the integers. If $(k,t)=1$ then
+\begin{equation}\label{eq:pop}
+  2\Bigl(N-\frac{m}{kt}\Bigr)=\sw\Bigl(\frac{nh\bar k}{t}\Bigr)+\sw\Bigl(\frac{nh\bar t}{k}\Bigr)
+  -\ind_{k=1}-\ind_{t=1},
+\end{equation}
+the bars denoting the inverses modulo $t$ and modulo $k$ respectively.
+\end{lemma}
+
+\begin{proof}
+Let $i_0$ and $j_0$ be the minimal positive representatives of $m\bar k$ modulo $t$ and of
+$m\bar t$ modulo $k$. Every pair of solutions is written $i=i_0+t\ell$, $j=j_0-k\ell$, and the
+condition $i,j\ge1$ gives $N=1+(m-ki_0-tj_0)/(kt)$, the quotient being an integer $\ge-2$. On
+substituting $i_0/t=\{m\bar k/t\}$ and $j_0/k=\{m\bar t/k\}$, and then replacing $m$ by $nh$ (which
+does not change the classes, since $m=n/h$ and $h$ is invertible modulo $kt$), one obtains
+\eqref{eq:pop}; the two indicators correct the case where a minimal representative vanishes, that
+is $k=1$ or $t=1$.
+\end{proof}
+
+\begin{remark}[truncation]\label{rem:tronc}
+Omitting from $M_1$ the local factors at the primes $p>y$ alters the sum by $O(X\log y/y)$: each
+local quotient is at most $p/(p-1)$, and the local defect beyond $y$ is $O(p^{-2})$. With $y=X^2$
+that error is $O(X^{-1}\log X)$, negligible.
+\end{remark}
+
+\subsection{Removing the large products}
+
+\begin{lemma}[removal]\label{lem:supp}
+The sum of $\sum W_n(k,t,h)(N+m/(kt))$ extended to the triples with $hkt>X^{21/20}$ is
+$O_\varepsilon(X^{-1/20+\varepsilon})$.
+\end{lemma}
+
+\begin{proof}
+The local masses and Mertens' theorem give $\sum W\ll(\log X)^2$, which handles the term $m/(kt)$
+after partial summation. For the term $N$, observe that $N>0$ forces $kth\le X$, and that
+$W\ll_\varepsilon X^\varepsilon/(kth)$ by the same masses. Each integer $1\le a<n$ admits at most
+$\tau(a)^2\tau(n-a)$ choices of $(h,k,t)$, since $h,k\mid a$ and $t\mid n-a$, and the indices $i,j$
+are then determined. The classical bound $\tau(a)\ll_\varepsilon a^\varepsilon$ concludes after
+adjusting $\varepsilon$.
+\end{proof}
+
+Outside the square $k,t\le U$, there therefore remain two disjoint symmetric strips,
+\[
+  t>U,\ kh\le D_0\qquad\text{and}\qquad k>U,\ th\le D_0,
+\]
+the neglected complement satisfying the hypothesis of Lemma \ref{lem:supp} since
+$UD_0=X^{17/20+1/5}=X^{21/20}$. The strips may contain large products; they are retained there.
+
+\section{Density of progressions and the boundary term}\label{sec:densite}
+
+In this section $k$ and $h$ are fixed and admissible, and the table is extended to all the odd
+primes by means of a weight $w(t)$ vanishing off its support. Write $tw(t)=\sum_{d\mid t}a(d)$ for
+the associated Dirichlet decomposition.
+
+\begin{lemma}[norm and density]\label{lem:norme}
+One has
+\begin{equation}\label{eq:norme}
+  \sum_d|a(d)|\,d^{-3/5}\ll_\varepsilon\frac{(khn)^\varepsilon}{kh},
+  \qquad
+  C_{kh}:=\sum_d\frac{a(d)}{d}=\tfrac12P_n(h)c(k),\qquad c(k)=\prod_{p\mid k}\frac1{p-2},
+\end{equation}
+where $P_n$ denotes the law of a random divisor of the odd radical of $n$, each prime $p\mid n$
+being chosen independently with probability $1/(p-1)$.
+\end{lemma}
+
+\begin{proof}
+If $b_0,b_1$ are the local factors of $tw(t)$ at the exponents $0$ and $1$, those of $a$ are $b_0$,
+$b_1-b_0$ and $-b_1$. Off $2khn$ one has $b_0=u_p$ and $b_1=p\lambda_p$, whence a local norm
+$1+O(p^{-6/5})$. At the primes of $kh$ it equals $\lambda_p(1+p^{-3/5})$ or
+$\eta_p(1+p^{-3/5})$, and at the other primes of $n$ it equals $1+O(p^{-3/5})$; the product gives
+\eqref{eq:norme}.
+
+For the second formula, the density factor is $(1-1/p)(b_0+b_1/p)$, at $2$ and at $3$ included. Off
+$2khn$, that factor equals
+\[
+  \Bigl(1-\frac1p\Bigr)\Bigl(u_p+\lambda_p\Bigr)
+  =\Bigl(1-\frac1p\Bigr)(p-2)\lambda_p
+  =\Bigl(1-\frac1p\Bigr)(p-2)\frac{p}{(p-1)(p-2)}=1
+\]
+exactly. Only the primes of $kh$ and those of $n$ therefore survive, which gives
+$\tfrac12P_n(h)c(k)$. None of these verifications requires a division by $u_3$, which vanishes.
+\end{proof}
+
+\begin{proposition}[progressions]\label{prop:prog}
+For $U<B\le X$, $(r,k)=1$ and $kh\le D_0$,
+\begin{equation}\label{eq:prog}
+  \sum_{\substack{U<t<B\\ t\equiv r\ (k)}}w(t)
+  =\frac{C_{kh}}{\varphi(k)}\log\frac BU+O_\varepsilon\Bigl(\frac{X^\varepsilon U^{-2/5}}{kh}\Bigr),
+  \qquad
+  \sum_{t>U}\frac{w(t)}{t}=\frac{C_{kh}}{U}
+  +O_\varepsilon\Bigl(\frac{X^\varepsilon U^{-7/5}}{kh}\Bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Writing $t=dv$ forces $(d,k)=1$, and one obtains
+$k^{-1}\sum_{(d,k)=1}a(d)/d=C_{kh}/\varphi(k)$ for the main term. For $d\le U$, partial summation
+in $v$ gives per coefficient errors $O(1/U)$ and then $O(1/U^2)$; for $d>U$, the bounds
+$O(\log(2X)/d)$ and $O(1/(Ud))$ suffice. In both cases the conclusion follows from the norm
+\eqref{eq:norme} with exponent $3/5$: the loss $U^{-2/5}$ is exactly $U^{-1}\cdot U^{3/5}$.
+
+It remains to compare the infinite weight with the finite one, truncated at $y$. Up to $y$, the two
+differ by a common factor $1+O(1/y)$. Beyond, the finite weight is zero or keeps that ratio, and
+only the term in $1/t$ survives; its weighted tail is $O_\varepsilon(X^\varepsilon/(khy))$, which is
+absorbed.
+\end{proof}
+
+\begin{proposition}[the two strips]\label{prop:bandes}
+Put $z=n/(hU)$ and
+\[
+  E_k(z)=\sum_{\substack{j<z\\ (j,k)=1}}\log\frac zj-\frac{z\varphi(k)}{k}.
+\]
+The contribution of the two strips to \eqref{eq:dec} equals
+\begin{equation}\label{eq:bandes}
+  4\sum_{kh\le D_0}\frac{C_{kh}}{\varphi(k)}E_k(z)+O_\varepsilon(X^{-19/100+\varepsilon}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+In the strip $t>U$, $kh\le D_0$, count first over $j<z$ with $(j,k)=1$: the condition $ki+tj=m$
+forces $t\equiv m\bar j\pmod k$ and $U<t<m/j$. Proposition \ref{prop:prog} applied to each $j$ gives
+the main term $\log(z/j)$, and the second estimate of \eqref{eq:prog} gives the subtractive term
+$z\varphi(k)/k$. The symmetric strip gives the same thing, whence the factor $4$ instead of $2$.
+
+For the errors, $X^{3/20}U^{-2/5}=X^{3/20-17/50}=X^{-19/100}$, and $XU^{-7/5}$ has the same order,
+since $1-\tfrac{17}{20}\cdot\tfrac75=1-\tfrac{119}{100}=-\tfrac{19}{100}$. The replacement errors
+are smaller, by $N\le1+X/U$ and the mass bound.
+\end{proof}
+
+\section{Verification of the centring}\label{sec:centrage}
+
+It is here that the constant $\gamma+\log(2\pi)$ of \eqref{eq:V} is produced. Put
+\begin{equation}\label{eq:JK}
+  J_n=\sum_{p\mid n,\,p>2}\frac{\log p}{p-1},\qquad
+  K_n=\sum_{p>2,\,p\nmid n}\frac{\log p}{(p-1)(p-2)} .
+\end{equation}
+
+\begin{lemma}[the function $E_k$]\label{lem:Ek}
+For $x\ge1$ one has $E_1(x)=-\tfrac12\log(2\pi x)+O(x^{-1/4})$, and the same estimate holds for
+$0<x<1$, where $E_1(x)=-x$. Moreover $E_k(z)=\sum_{d\mid k}\mu(d)E_1(z/d)$, so that
+\[
+  E_k=\begin{cases}
+    -\tfrac12\log(2\pi z)+O(z^{-1/4}) & (k=1),\\[2pt]
+    -\tfrac12\log p+O(z^{-1/4}) & (k=p),\\[2pt]
+    O(z^{-1/4}) & (\omega(k)\ge2,\ k\ \text{squarefree}).
+  \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Möbius inversion on the condition $(j,k)=1$ gives the formula for $E_k$. For $k=1$,
+$\sum_{j<x}\log(x/j)=\lfloor x\rfloor\log x-\log\lfloor x\rfloor!$, and Stirling's formula applied
+to $\lfloor x\rfloor!$ gives $-\tfrac12\log(2\pi x)+O(x^{-1/4})$ after subtracting $x$; the
+possible term $j=x$ vanishes. For $k$ squarefree, the alternating sum
+$\sum_{d\mid k}\mu(d)\bigl(-\tfrac12\log(2\pi z/d)\bigr)$ equals
+$\tfrac12\sum_{d\mid k}\mu(d)\log d$, which is $0$ if $k=1$, $-\tfrac12\log p$ if $k=p$, and $0$ if
+$\omega(k)\ge2$; the logarithm $\log(2\pi z)$ disappears as soon as $k>1$ since
+$\sum_{d\mid k}\mu(d)=0$.
+\end{proof}
+
+\begin{proposition}[boundary term]\label{prop:bord}
+The contribution \eqref{eq:bandes} of the two strips equals
+\begin{equation}\label{eq:bord}
+  -\log\frac nU-\log(2\pi)+J_n-K_n+O_\varepsilon(X^{-3/80+\varepsilon}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Substitute Lemma \ref{lem:Ek} into \eqref{eq:bandes} with $z=n/(hU)$. The term $k=1$ gives
+$-2\sum_h P_n(h)\log(2\pi n/(hU))$, and since $\sum_h P_n(h)=1$ and $\sum_h P_n(h)\log h=J_n$ by
+definition of $P_n$, it equals $-\log(2\pi)-\log(n/U)+J_n$. The terms $k=p$ give
+$-\sum_p c(p)\varphi(p)^{-1}\log p=-K_n$ after summing over $h$, the primes dividing $n$ being
+excluded by the condition $(kt,n)=1$; the terms $\omega(k)\ge2$ contribute only to the errors.
+
+For the remainder, the series $\sum_k c(k)\varphi(k)^{-1}\sum_{d\mid k}d^{1/4}$ converges over the
+odd squarefree integers, by local comparison with $1+O(p^{-7/4})$. Moreover
+\[
+  \sum_h P_n(h)h^{1/4}=\prod_{p\mid n,\,p>2}\Bigl(1+\frac{p^{1/4}-1}{p-1}\Bigr)\ll_\varepsilon X^\varepsilon,
+\]
+so that the remainder costs $(U/X)^{1/4}X^\varepsilon=X^{-3/80+\varepsilon}$, since
+$\tfrac14(1-\tfrac{17}{20})=\tfrac3{80}$. Finally, extending the main terms beyond $kh>D_0$ costs
+$O_\varepsilon(D_0^{-1/4}X^\varepsilon)$ on inserting the factor $(kh/D_0)^{1/4}$, the logarithms
+being absorbed.
+\end{proof}
+
+\subsection{The axis of the square}
+In the square $k,t\le U$ the contribution decomposes, by \eqref{eq:pop}, into
+\begin{equation}\label{eq:AB}
+  A_U-2B_U,\qquad
+  A_U=2\sum_{k,t\le U,\,h}W\sw\Bigl(\frac{nhk}{t}\Bigr),\qquad
+  B_U=\sum_{t\le U,\,h}W_n(1,t,h),
+\end{equation}
+the two terms $\ind_{k=1}$ and $\ind_{t=1}$ of \eqref{eq:pop} giving, by symmetry, two copies of
+$B_U$. The sum $A_U$ is the fluctuation proper; $B_U$ is the axis, and it is the axis that will
+cancel the arithmetic terms of the boundary.
+
+\begin{proposition}[the axis]\label{prop:axe}
+One has
+\begin{equation}\label{eq:axe}
+  2B_U=\log U+\gamma+\log2+J_n-K_n+O_\varepsilon(X^\varepsilon U^{-2/5}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $k=1$, the series of infinite weights summed over $h$ equals $\zeta(1+s)F_n(s)$ in the variable
+$t^{-s}$, where the factors of $F_n$ are
+\[
+  1-2^{-1-s},\qquad
+  (1-p^{-1-s})\frac{p}{p-1}\ \ (2<p\mid n),\qquad
+  (1-p^{-1-s})(u_p+\lambda_p p^{-s})\ \ (p\nmid 2n).
+\]
+At $s=0$ the second factor equals $1$ and the third equals $(1-1/p)(u_p+\lambda_p)=1$ by the
+computation of Lemma \ref{lem:norme}, while the first equals $1/2$: hence $F_n(0)=1/2$. The
+logarithmic derivative at $0$ is computed factor by factor and gives
+$F_n'(0)/F_n(0)=\log2+J_n-K_n$.
+
+Writing $F_n(s)=\sum_d a^*(d)d^{-1-s}$, replacing $\sum_{j\le U/d}1/j$ by $\log(U/d)+\gamma$ costs
+$O_\varepsilon(X^\varepsilon U^{-2/5})$ after summation and extension, by the norm \eqref{eq:norme}
+summed over $h$. The simple pole of $\zeta(1+s)$ with residue $1$ then produces $\log U+\gamma$
+multiplied by $2F_n(0)=1$, and the next term produces $F_n'(0)/F_n(0)$, whence \eqref{eq:axe}.
+\end{proof}
+
+\begin{corollary}[centring]\label{cor:centrage}
+Uniformly over $n\in I$,
+\begin{equation}\label{eq:VAU}
+  V=A_U+O_\varepsilon(X^{-3/80+\varepsilon}).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+By Propositions \ref{prop:bord} and \ref{prop:axe}, the total equals
+\[
+  A_U\;\underbrace{-\log\frac nU-\log(2\pi)+J_n-K_n}_{\text{boundary}}
+  \;\underbrace{-\log U-\gamma-\log2-J_n+K_n}_{-2B_U}
+  =A_U-\log(2n)-\gamma-\log(2\pi),
+\]
+the arithmetic terms $J_n-K_n$ and the parameter $U$ disappearing simultaneously. Substituting into
+\eqref{eq:V} and \eqref{eq:dec}, one obtains \eqref{eq:VAU}.
+\end{proof}
+
+\begin{remark}[where the difficulty lies]\label{rem:diff}
+Corollary \ref{cor:centrage} is the point at which the problem changes nature. Up to here everything
+was abelian: sums over arithmetic progressions, a Stirling formula, a simple pole. From now on only
+$A_U$ remains, a sum of sawtooths all of whose periods divide $T$. It is a function of $n\bmod T$:
+a random variable on a finite wheel, no longer an analytic quantity. All the rest of the article
+consists in comparing the mean over the interval $I$ with the mean over the wheel.
+\end{remark}
+
+\section{Comparison of intervals and wheels}\label{sec:comparaison}
+
+For $2\le D\le U$, let $P_D$ denote the sum $A_U$ restricted to $t\le D$. Here $h$ always runs over
+the choices of the table, including when we work on the wheel. The aim of this section is the first
+of the two relations connecting the interval with the wheel:
+\begin{equation}\label{eq:un}
+  \|V-P_D\|_{2,I}\ll X^{-1/40}+(\log X)^C\sqrt{D^{-1/2}+U/X},
+\end{equation}
+with $C$ absolute. Since $3/80>1/40$, the first term absorbs the centring error \eqref{eq:VAU}, and
+all the work concerns $A_U-P_D$, that is, the blocks $t>D$.
+
+\subsection{A correlation estimate}
+Put $f_t(a)=\ind_{(a,t)=1}\sw(a/t)$.
+
+\begin{lemma}[correlation]\label{lem:corr}
+Let $t,b\ge1$ and $g=(t,b)$. For invertible rotations $r,s$,
+\begin{equation}\label{eq:corr}
+  \bigl|\Et_u f_t(rn)f_b(sn)\bigr|\ll\frac{g^2\tau(t)\tau(b)}{tb},
+\end{equation}
+the mean being taken over $n$ uniform modulo $\mathrm{lcm}(t,b)$.
+\end{lemma}
+
+\begin{proof}
+Condition on $n$ modulo $g$. By the Chinese remainder theorem, the lifts of $n$ modulo $t$ and
+modulo $b$ are then independent and uniform. If the class of $n$ modulo $g$ is not a unit, at least
+one of the two factors is identically zero and the conditional mean vanishes. On a unit class,
+Möbius inversion on the condition $(a,t)=1$ writes $f_t$ as a combination, indexed by the divisors
+of $t/g$, of sawtooths evaluated on regular grids. Each of those grids has constant step, and $\sw$
+has bounded variation and zero integral over a period; the sum over a regular grid is therefore
+bounded by the total variation divided by the number of points, that is $O(g/t)$ for each divisor.
+The number of divisors involved is $\tau(t/g)\le\tau(t)$, and likewise for $b$. Multiplying the two
+independent estimates one obtains \eqref{eq:corr}.
+\end{proof}
+
+\begin{remark}[the grid]\label{rem:grille}
+The estimate used above deserves to be isolated, for it is the one that will be taken up again in
+Section \ref{sec:roues}. If $g\mid t$ and one averages $\sw(a/t)$ over the units $a$ modulo $t$
+lifting a fixed unit modulo $g$, the result is $O(\tau(t/g)/\varphi(t/g))$. Indeed Möbius inversion
+on $(a,t)=1$ leaves, for each divisor $d$ of $t/g$, an arithmetic progression of common difference
+$dg$ in $[0,t)$; the mean of $\sw$ over such a progression of $m$ terms is at most $2/m$ in absolute
+value, by bounded variation. Summing over the divisors and normalising by $\varphi(t/g)$ one obtains
+an absolute bound $4\tau(t/g)/\varphi(t/g)$, the constant $4$ being explicit.
+\end{remark}
+
+\subsection{Extracting the common factor}
+Fix $k,h$ and separate the cases $3\mid t$ and $3\nmid t$. For $p>3$ dividing $t$, the unit
+condition allows the factor $1/(p-3)$ to be extracted from the free factor $u_p=(p-3)\lambda_p$, the
+non-units being annihilated by $f_t$; at $3$ one takes directly the required entry of the table,
+which avoids any division by $u_3=0$. The common factor depending on $n$ is then bounded, up to a
+constant, by $\prod_{p\mid k}\lambda_p\prod_{p\mid h}\eta_p$, whose sum over $k$ and $h$ is
+polylogarithmic by Mertens. The remaining coefficients on a block $B<t\le2B$ are
+$\ll(\log 2B)^C/B$, by the same product.
+
+\begin{lemma}[mean square of a block]\label{lem:bloc}
+The complete mean of the square of the block $B<t\le2B$, stripped of the common factor, is
+$\ll(\log 2B)^C/B$.
+\end{lemma}
+
+\begin{proof}
+By Lemma \ref{lem:corr} it suffices to bound $\sum_{t,b\le2B}(t,b)^2\tau(t)\tau(b)/(tb)$, hence, up
+to a factor $B^{-2}$, the sum $\sum_{t,b\le2B}(t,b)^2\tau(t)\tau(b)$. Writing $d=(t,b)$,
+\[
+  \sum_{t,b\le2B}(t,b)^2\tau(t)\tau(b)
+  \le\sum_{d\le2B}d^2\tau(d)^2\Bigl(\sum_{j\le2B/d}\tau(j)\Bigr)^2\ll B^3\log^5(2B),
+\]
+where one has used $\tau(dj)\le\tau(d)\tau(j)$, then $\tau^2\le\tau_4$ and summation of divisors.
+There remains $\ll B\log^5(2B)$, and after normalising by the number of terms of the block one
+obtains the stated bound.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:un}]
+After regrouping equal additive frequencies, Parseval's formula gives for the sum of the squared
+moduli the same bound as Lemma \ref{lem:bloc}. The remaining distinct frequencies are spaced by at
+least $1/(4B^2)$, since two distinct fractions with denominators $\le 2B$ differ by at least
+$1/(4B^2)$. The off-diagonal geometric sums, evaluated over an interval of length $X/2$, therefore
+have a row sum of moduli $O(B^2\log(2B))$, on ordering the neighbours by increasing distance. The
+inequality $2|uv|\le|u|^2+|v|^2$ then shows that passing from the complete mean to the mean over $I$
+costs a factor $O(1+B^2\log(2B)/X)$.
+
+The weight $\Sigma(2n)$ normalised by its mean is $O(\log X)$ uniformly, so that the same estimate
+holds for $\|\cdot\|_{2,I}$. For a dyadic block $B$ one therefore obtains
+\[
+  \|\text{block }B\|_{2,I}\ll(\log X)^C\Bigl(B^{-1/2}+\sqrt{B\log(2B)/X}\Bigr),
+\]
+and triangular summation over the blocks $B=2^j$ with $D<B\le U$ gives $\ll D^{-1/2}$ for the first
+part and $\ll\sqrt{U/X}$ for the second, the logarithms being absorbed into $(\log X)^C$. With
+$\|V-A_U\|_{\infty,I}\ll X^{-3/80+\varepsilon}\le X^{-1/40}$, this gives \eqref{eq:un}.
+\end{proof}
+
+\section{Transfer of powers and rotations}\label{sec:transfert}
+
+\subsection{The norm of the coefficients}
+For a function of the indicators $\ind_{p\mid n}$, take the sum of the moduli of its coefficients in
+the basis $\{\ind_{d\mid n}:d\mid T\}$. This norm is submultiplicative, by passing to the least
+common multiple. For a local factor taking the value $a$ on the units and $b$ at zero, it equals
+$|a|+|b-a|$. The sum of these norms over the four local choices of the table equals $1+O(1/p)$, so
+that
+\begin{equation}\label{eq:normeW}
+  \sum_{k,t,h}\|W_n(k,t,h)\|\ll(\log X)^C .
+\end{equation}
+The weight
+\begin{equation}\label{eq:poids}
+  \prod_{p\mid T}\frac{p\,(p-\nu_p(\{0,n\}))}{(p-1)^2}
+\end{equation}
+admits the same bound, has complete mean $1$, and transforms the uniform product law into $\mu$. On
+$I$ it is proportional to $\Sigma(2n)$: this is the verification made in Section \ref{sec:intro}.
+
+\begin{proposition}[transfer]\label{prop:transfert}
+For every integer $j\ge1$,
+\begin{equation}\label{eq:deux}
+  \bigl|\langle P_D^j\rangle_X-\Et_\mu P_D^j\bigr|\le(C\log X)^{C(j+1)}\frac{D^j}{X}.
+\end{equation}
+The same estimate holds, up to a fixed factor, in the presence of a bounded periodic test of fixed
+odd squarefree period. Without the weight one obtains the uniform measure in place of $\mu$.
+\end{proposition}
+
+\begin{proof}
+In $P_D^j$, the sawtooths have a common period at most $D^j$. On each condition $d\mid n$ of the
+expansion, summing in $n/d$ over $I$ costs at most one incomplete period, that is $O(D^j)$ terms,
+while the main term is exactly the complete mean, since all the moduli divide $T$. The number of
+conditions and the size of the coefficients are controlled by \eqref{eq:normeW} raised to the power
+$j$, whence the factor $(C\log X)^{C(j+1)}$, the exponent $j+1$ coming from the weight
+\eqref{eq:poids} adjoined to the $j$ copies of $P_D$. Finally the normalisation of the mass
+introduces a relative error $O((\log X)^C/X)$, which is absorbed.
+\end{proof}
+
+\subsection{The wheel}
+The sum of the whole axis equals $T/\varphi(T)$ by the table, which explains the centring in
+\eqref{eq:RT}. Put
+\begin{equation}\label{eq:Yt}
+  Y_t(K)=\sum_{k\le K,\,h}W\sw\Bigl(\frac{nhk}{t}\Bigr),\qquad
+  R_T=2\sum_{t\mid T}Y_t(\infty),\qquad
+  P_D=2\sum_{t\mid T,\ t\le D}Y_t(U).
+\end{equation}
+Condition on the random set $S$ of odd primes at which the coordinate vanishes, that is, on the
+factorisation of $n$. If $t$ meets $S$, then $Y_t=0$. Otherwise one applies to the sawtooth on the
+units modulo $t$ the factor $\lambda(t)=\prod_{p\mid t}\lambda_p$, then the rotations
+\[
+  U_jF(a)=F(j^{-1}a)
+\]
+of the table. For $p\in S$ up to $y$, the factor in $h$ is $v_pI+\eta_pU_p$, of norm at most
+$p/(p-1)$. The other primes outside $t$ give $u_pI+\lambda_pU_p$, with the product of the selected
+primes restricted to $k\le K$.
+
+\begin{lemma}[harmonic norm of the rotations]\label{lem:harm}
+On the odd functions, the operator $\sum_{j\le M,\,(j,t)=1}U_j/j$ has norm $O(\log(2t))$, uniformly
+in $M$.
+\end{lemma}
+
+\begin{proof}
+The rotations $U_j$ for $j$ running over a complete period of the units modulo $t$ have zero sum on
+the odd functions, by the pairing $j\leftrightarrow -j$. Cutting $[1,M]$ into complete periods of
+length $\varphi(t)$ leaves a remainder of length $<\varphi(t)$, and partial summation beyond $t$
+gives the bound $O(\log(2t))$.
+\end{proof}
+
+\section{Convergence on wheels}\label{sec:roues}
+
+\subsection{The truncated harmonic product}
+For $s=1+1/\log y$, the complete series of rotations weighted by $j^{-s}$ still has norm
+$O(\log(2t))$. Removing from the product the primes $p>y$ costs at most
+$\exp\bigl(\sum_{p>y}p^{-s}\bigr)=O(1)$ by Chebyshev's bound and partial summation, and returning to
+$s=1$ on the others costs at most $\exp\bigl(2\sum_{p\le y}(\log p)/(p\log y)\bigr)=O(1)$ by
+Mertens.
+
+For fixed $t$, convergence in prime order follows from Mertens' theorem in arithmetic progressions
+\cite{W} applied to the odd characters, which are all non-principal; the higher logarithmic terms
+converge absolutely. Abel continuity from $s>1$ identifies the limit with the harmonic series of
+rotations.
+
+\subsection{The corrective factor and the variable $\Jr$}
+Multiplying each eligible factor by $I-U_p/p$ gives the coefficients $u_p$, $\lambda_p-u_p/p$ and
+$-\lambda_p/p$, that is $1+O(p^{-2})$, $O(p^{-2})$ and $O(p^{-2})$. For $p=2$ and for the primes of
+$S$ excluded from the choice of $k$, the corrective is $I-U_p/p$; the primes of $t$ are omitted. On
+coupling the coordinates over all the primes, put
+\begin{equation}\label{eq:J}
+  \Jr=\prod_{p\in S}\Bigl(1-\frac1p\Bigr)^{-2}.
+\end{equation}
+This variable is finite almost surely, since $\sum_{p\in S}1/p<\infty$ almost surely: indeed
+$\Et\sum_{p\in S}1/p=\sum_p\mu_p(0)/p=\sum_p 1/(p(p-1))<\infty$. The absolute norms of the
+correctives and of the factors in $h$ have together a product $\ll\Jr$.
+
+\begin{proposition}[pointwise convergence]\label{prop:Ytconv}
+For $K=U<y$ as for $K=\infty$, the variable $Y_t(K)$ converges almost surely, and the two limits
+coincide; moreover
+\begin{equation}\label{eq:Ytbound}
+  |Y_t|\ll\Jr\,\lambda(t)\log(2t).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The exact convolution attaches to the corrective coefficient of index $d\le U$ the harmonic sum up
+to $U/d$. The correctives converge in absolute-sum norm, since the local deviations from the
+identity are $O(p^{-2})$, hence summable almost surely. For fixed $t$, truncating first in $d$, then
+using Lemma \ref{lem:harm} on the tail, gives the same limit for $K=U$ and for $K=\infty$. The
+factor in $h$ converges likewise by summability. The bound \eqref{eq:Ytbound} follows from Lemma
+\ref{lem:harm} and the definition of $\Jr$.
+\end{proof}
+
+\subsection{Conditional correlation}
+
+\begin{proposition}[decorrelation]\label{prop:decorr}
+For fixed $S$ and for $g\mid t$,
+\begin{equation}\label{eq:cond}
+  \bigl\|\Et[Y_t\mid S,\ n\bmod g]\bigr\|_\infty\ll_\varepsilon\Jr\,g\,t^{-2+\varepsilon},
+\end{equation}
+and consequently, for arbitrary $t,b$,
+\begin{equation}\label{eq:corrcond}
+  \bigl|\Et[Y_tY_b\mid S]\bigr|\ll_\varepsilon\Jr^2(t,b)^2(tb)^{-2+\varepsilon}.
+\end{equation}
+The double sum $\sum_{t,b}(t,b)^2(tb)^{-2+\varepsilon}$ converges for $\varepsilon<1/2$.
+\end{proposition}
+
+\begin{proof}
+Remark \ref{rem:grille} gives $O(\tau(t/g)/\varphi(t/g))$ for the mean of the sawtooth over the units
+lifting a unit modulo $g$. That projection, lifted to the units modulo $t$, commutes with the
+rotations and preserves oddness; combining it with \eqref{eq:Ytbound} and with
+$\lambda(t)\ll t^{-1+\varepsilon}$ one obtains \eqref{eq:cond}. The units outside $S$ being
+independent, the conditional correlation of $Y_t$ and $Y_b$ factors above $g=(t,b)$, which gives
+\eqref{eq:corrcond}; the absent indices are extended by zero. Finally, writing $t=ga$ and $b=gc$
+with $(a,c)=1$,
+\[
+  \sum_{t,b}\frac{(t,b)^2}{(tb)^{2-\varepsilon}}
+  \le\sum_g\frac{g^2}{g^{4-2\varepsilon}}\Bigl(\sum_a a^{-2+\varepsilon}\Bigr)^2
+  =\sum_g g^{-2+2\varepsilon}\Bigl(\sum_a a^{-2+\varepsilon}\Bigr)^2<\infty
+\]
+as soon as $\varepsilon<1/2$.
+\end{proof}
+
+\section{Fixed moments and growing orders}\label{sec:moments}
+
+\begin{lemma}[moments of $\Jr$]\label{lem:Jr}
+For $r\ge2$, $\|\Jr\|_r\ll\log^2(2r)$ under either of the two measures.
+\end{lemma}
+
+\begin{proof}
+Up to $2r$, bound each factor by its maximum $(1-1/p)^{-2}$; Mertens' theorem gives
+$\prod_{p\le2r}(1-1/p)^{-2}\ll\log^2(2r)$. Beyond, since $\Pr(p\in S)\le2/p$ and $2r/p<1$,
+\[
+  \Et\Bigl[(1-1/p)^{-2r\ind_{p\in S}}\Bigr]
+  =1+\Pr(p\in S)\bigl[(1-1/p)^{-2r}-1\bigr]=1+O\Bigl(\frac r{p^2}\Bigr),
+\]
+and $\prod_{p>2r}(1+O(r/p^2))=\exp\{O(r/(r\log r))\}=O(1)$. Taking the $r$-th root one obtains the
+stated bound.
+\end{proof}
+
+\begin{proposition}[norm of the partial sums]\label{prop:normes}
+For $r\ge2$,
+\begin{equation}\label{eq:trois}
+  \|P_D\|_r+\|R_T\|_r\ll\|\Jr\|_r\sum_{j\ge0}(1+j)2^{-j/(2r)}\ll r^2\log^2(2r).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For a block $B<t\le2B$ of $Y_t$, possibly partial, Proposition \ref{prop:decorr} with
+$\varepsilon=1/4$ gives, conditionally on $S$, a quadratic norm $\ll\Jr B^{-1/4}$: indeed
+$\sum_{t,b\le2B}(t,b)^2\ll B^3$, whence $B^3\cdot B^{-7/2}=B^{-1/2}$. Its supremum norm is
+$\ll\Jr\log(2B)$, since $\sum_{B<t\le2B}\lambda(t)\ll1$ over the odd squarefree integers; indeed
+$t\lambda(t)=\prod_{p\mid t}(1+O(1/p))$ has bounded mean, by expansion over the divisors. The
+interpolation $\|\cdot\|_r\le\|\cdot\|_2^{2/r}\|\cdot\|_\infty^{1-2/r}$ therefore gives
+$\ll\Jr(1+j)2^{-j/(2r)}$ for the block $B=2^j$, and the sum over $j$ equals
+$(1-2^{-1/(2r)})^{-2}\asymp(2r/\log2)^2$. Lemma \ref{lem:Jr} concludes.
+\end{proof}
+
+For fixed $r$, the tails of \eqref{eq:trois} are uniformly small. Combined with the convergence at
+fixed $t$ of Proposition \ref{prop:Ytconv}, that uniformity gives
+\begin{equation}\label{eq:PDZ}
+  P_D\longrightarrow Z,\qquad R_T\longrightarrow Z\qquad\text{in }L^r(\mu),\ D\to\infty .
+\end{equation}
+
+\begin{proposition}[symmetry and nonconstancy]\label{prop:sym}
+The variable $Z$ is symmetric and nonconstant.
+\end{proposition}
+
+\begin{proof}
+The reflection $a\leftrightarrow n-a$ exchanges the two half-endpoints, whose total contribution is
+$2T/\varphi(T)$, and changes $\sw$ into $-\sw$: written in the form
+$R_T=2\sum_{a\bmod T}\sw(a/T)\prod_pf_p(a,n)$, where $f_p$ is the local quotient of Section
+\ref{sec:decompte}, the variable $R_T$ is therefore odd, whence symmetry in the limit.
+
+For nonconstancy, condition $R_T$ modulo $3$. The local mean of the quotient at a fixed interior
+index equals $v_p+\eta_p\ind_{p\mid a}$, and then the sum of the sawtooth over the lifts returns the
+initial sawtooth; there remains the sawtooth with values $0,1,-1$ multiplied by
+\[
+  \prod_{3<p\le y}\bigl(v_p+\eta_p\chi_3(p)\bigr),
+\]
+where $\chi_3$ is the non-principal character modulo $3$. These factors are positive and their
+logarithms equal $\chi_3(p)/p+O(p^{-2})$; since $\chi_3$ is non-principal, the series
+$\sum_p\chi_3(p)/p$ converges \cite{W} and the product has a nonzero limit. The conditional variable
+is therefore not identically zero, and $Z$ is not constant.
+\end{proof}
+
+\begin{proposition}[comparison in $L^r$ norm]\label{prop:Lr}
+For $r$ even, on putting $D=X^{1/(2r)}$,
+\begin{equation}\label{eq:VPD}
+  \|V-P_D\|_{r,I}\ll(C\log X)^C\exp\{-c\log X/r^2\}
+\end{equation}
+with $c>0$ absolute. For fixed $r$, \eqref{eq:deux} transfers the moments up to order $r$, and then
+Hölder's inequality allows $P_D$ to be replaced by $V$.
+\end{proposition}
+
+\begin{proof}
+With $D=X^{1/(2r)}$, relation \eqref{eq:un} gives
+$\|V-P_D\|_{2,I}\ll(\log X)^CX^{-1/(8r)}$, the term $U/X=X^{-3/20}$ being dominated. Since
+$\|V-P_D\|_{\infty,I}\ll(\log X)^C$, the interpolation
+$\|\cdot\|_r\le\|\cdot\|_2^{2/r}\|\cdot\|_\infty^{1-2/r}$ gives $\ll(\log X)^CX^{-1/(4r^2)}$, that
+is \eqref{eq:VPD} with $c=1/4$.
+\end{proof}
+
+The part of Theorem \ref{th:main} concerning the moments follows: for fixed $j$, choose $r$ even
+$>j$, transfer by \eqref{eq:deux}, pass from $P_D$ to $V$ by \eqref{eq:VPD} and Hölder, and from
+$P_D$ to $Z$ by \eqref{eq:PDZ}.
+
+\section{Identification of the law and exceptions}\label{sec:loi}
+
+\subsection{Convergence in law}
+
+\begin{proposition}\label{prop:loi}
+Let $F$ be a bounded real function of finitely many coordinates. Then, with $r=2$ and $D=X^{1/4}$,
+\begin{equation}\label{eq:FF}
+  \lim_{X\to\infty}\bigl\langle|V-F|^2\bigr\rangle_X=\Et_\mu|Z-F|^2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Expand $|V-F|^2=V^2-2VF+F^2$ and replace $V$ by $P_D$ by means of \eqref{eq:VPD} and the triangle
+inequality, the error being $o(1)$ since $r=2$ is fixed. The three terms $P_D^2$, $P_DF$ and $F^2$
+are then transferred to the wheel by \eqref{eq:deux}, extended to the bounded periodic test $F$
+according to Proposition \ref{prop:transfert}; with $D=X^{1/4}$, the majorant $D^2/X=X^{-1/2}$ is
+negligible. One concludes by \eqref{eq:PDZ}.
+\end{proof}
+
+\begin{corollary}\label{cor:loi}
+$V\Rightarrow Z$ under $\langle\cdot\rangle_X$, and likewise under the uniform probability with the
+corresponding limit.
+\end{corollary}
+
+\begin{proof}
+Take $F=R_{T_z}$ for a fixed cutoff $z$, where $T_z=\prod_{2<p\le z}p$; this is indeed a bounded
+function of finitely many coordinates. Proposition \ref{prop:loi} then bounds
+$\limsup_X\langle|V-R_{T_z}|^2\rangle_X$ by $\Et_\mu|Z-R_{T_z}|^2$, which tends to zero as
+$z\to\infty$ by \eqref{eq:PDZ}. Bounded Lipschitz tests therefore pass to the limit, which gives
+convergence in law. This approach requires no determination of the law of $Z$ by its moments, a
+question we set aside.
+\end{proof}
+
+\begin{proposition}[unweighted version in dyadic mean]\label{prop:dyad}
+Under the uniform measure,
+\[
+  \lim_{z\to\infty}\ \limsup_{N\to\infty}\ \frac1N\sum_{n\le N}\bigl|V(n)-R_{T_z}(n)\bigr|^2=0 .
+\]
+\end{proposition}
+
+\begin{proof}
+A dyadic summation reduces the statement to Proposition \ref{prop:loi} under the uniform measure:
+for each $z$, the blocks $(N'/2,N']$ with sufficiently large upper endpoint have a mean error
+arbitrarily close to the limit, and the small indices contribute $o(1)$ to the total.
+\end{proof}
+
+\begin{remark}[conditioning on a residue class; a weighted criterion]\label{rem:classe}
+The transfer of Proposition \ref{prop:transfert} applies to $F\cdot\ind_{n\equiv b\,(q)}$ for any
+fixed odd squarefree $q$ and any class $b$, since the indicator is a bounded periodic test of odd
+squarefree period. Dividing by the limiting mass of the class, which is positive, gives the same
+conclusions as Proposition \ref{prop:loi} and Corollary \ref{cor:loi} conditionally on $n\equiv b
+\pmod q$, with the limit law of $Z$ conditioned on the class; the symmetry of $Z$ is not claimed in an
+individual class. With $F=S_L=\sum_{1<d\le L}F_d$, the limiting components of \cite{ZkikI},
+Proposition \ref{prop:loi} under the pair law gives $\lim_X\langle|V-S_L|^2\rangle_X=\Et_\mu|Z-S_L|^2$,
+which tends to zero as $L\to\infty$ because $S_L\to Z$ in $L^2(\mu)$: this follows from the
+convergence under the uniform law \cite{ZkikI} and from the orthogonality of the components under both
+laws, the ratio of masses being at most $1$ on each component. This is exactly the weighted
+criterion of \cite{ZkikI}, which is therefore settled, subject to the verification of the present paper.
+\end{remark}
+
+\subsection{Variable orders and exceptions}
+
+\begin{proposition}[norm at variable order]\label{prop:ordrevar}
+For every even integer $2\le r\le(\log X)^{2/5}$,
+\begin{equation}\label{eq:normvar}
+  \|V\|_{r,I}\ll r^2\log^2(2r).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+With $D=X^{1/(2r)}$, the majorant of \eqref{eq:VPD} equals
+$\exp\{-\tfrac14\log X/r^2\}\le\exp\{-\tfrac14(\log X)^{1/5}\}=o(1)$ uniformly over the range
+considered, and that of \eqref{eq:deux} is at most $X^{-1/2}(C\log X)^{C(r+1)}=o(1)$, since
+$r\log\log X\ll(\log X)^{2/5}\log\log X=o(\log X)$. Proposition \ref{prop:normes} then gives
+\eqref{eq:normvar}.
+\end{proof}
+
+This is indeed a norm bound, with no assertion of equivalence of moments at variable order.
+
+\begin{proof}[Proof of Corollary \ref{cor:exc}]
+On the event considered, $|V|>\delta\log X/2$ for $X$ large enough, since $V$ and
+$M_1(2n)-2n+\log(2n)$ differ only by a constant. Choose for $r$ the largest even integer in the
+range of Proposition \ref{prop:ordrevar}, that is $r\asymp(\log X)^{2/5}$. The ratio of the norm to
+the threshold equals
+\[
+  \frac{\|V\|_{r,I}}{\delta\log X/2}
+  \ll_\delta\frac{(\log X)^{4/5}(\log\log X)^2}{\log X}
+  =O_\delta\bigl((\log X)^{-1/5}(\log\log X)^2\bigr),
+\]
+and Markov's inequality at order $r$ raises that ratio to the power $r$, which gives
+$\exp\{-(\tfrac15+o(1))(\log X)^{2/5}\log\log X\}$.
+\end{proof}
+
+\begin{remark}[what the corollary does not say]\label{rem:isolee}
+The majorant remains far larger than $1/X$, since $(\log X)^{2/5}\log\log X=o(\log X)$. It therefore
+contains no information about an isolated integer: a single exception in $I$ is perfectly compatible
+with Corollary \ref{cor:exc}, and would remain so with any majorant of the form
+$\exp\{-(\log X)^{1-\epsilon}\}$. It is for this reason that the pointwise results \cite{Myung,ZkikV} proceed by an
+entirely different route, with no average over $n$.
+\end{remark}
+
+\section{The limiting law is not Gaussian}\label{sec:nongauss}
+
+Theorem \ref{th:main} identifies $Z$ but does not describe its shape. We establish here, by a
+certified computation, that $Z$ is Gaussian under neither of the two laws. The argument is to be
+assessed independently; it rests on the orthogonal-support decomposition of Theorem \ref{th:limite}, and at
+no stage does it use a pointwise estimate.
+
+\subsection{The criterion}
+
+\begin{theorem}[proposed, computer-assisted]\label{th:nongauss}
+Write $v_\nu=\Et_\nu Z^2$ and $m_{4,\nu}=\Et_\nu Z^4$ for $\nu$ the uniform law $u$ or the pair law
+$\mu$. Then
+\[
+  \begin{array}{c|ccc}
+    \nu & v_\nu\le & m_{4,\nu}\ge & m_{4,\nu}-3v_\nu^2\ge\\\hline
+    u & 0.812 & 1.992 & 0.013968\\
+    \mu & 0.661 & 1.440 & 0.129237
+  \end{array}
+\]
+In particular the fourth cumulant of $Z$ is strictly positive under both laws, and $Z$ is not
+Gaussian.
+\end{theorem}
+
+The limit is centred by symmetry (Proposition \ref{prop:sym}). Every centred Gaussian variable of
+variance $v$ has fourth moment exactly $3v^2$. It therefore suffices to have an \emph{upper bound}
+for the variance and a \emph{lower bound} for the fourth moment, each one-sided: no two-sided
+estimate is needed, and in particular no numerical evaluation of the fourth moment of the tail.
+
+\subsection{Lower bound for the fourth moment}
+For $m=15015$, the projection $F_m=\Et_\nu[Z\mid n\bmod m]$ is the \emph{same} function under both
+laws. Indeed, for $p\nmid i$ the mean of the local factor $f_p(i,n)$ over the units in $n$ equals
+$u_p+\lambda_p/(p-1)=v_p$, which is also its value at zero; and for $p\mid i$ the factor equals
+$p/(p-1)$ in every case. The operation eliminating a coordinate is therefore identical under both
+laws; only the weighting of the values changes. The conditional Jensen inequality then gives
+\begin{equation}\label{eq:jensen}
+  m_{4,\nu}\ \ge\ \sum_{a\bmod m}\nu_m(a)\,|F_m(a)|^4 .
+\end{equation}
+Appendix \ref{app:C} supplies an integer vector $X_a$ at scale $10^{15}$ with an explicit
+tail bound $\eta$, whence a uniform error $|F_m(a)-X_a/10^{15}|<10^{-6}$. Replacing $|F_m(a)|$ by
+$(|X_a|/10^{15}-10^{-6})_+$ in \eqref{eq:jensen}, the minorant rational sums exceed $1.99280629$
+under $u$ and $1.44076523$ under $\mu$. The projection alone does not supply the required variance
+upper bound: that is the object of the next paragraph.
+
+\subsection{Upper bound for the variance by supports}
+Let $q>1$ be odd and squarefree. On the group of units $G_q$, put $\psi(x)=\sw(x)/2$,
+$f(a)=4\psi(a/q)$, $\alpha(q)=\prod_{p\mid q}\lambda_p$ and $\Pi_q=\prod_{p\mid q}(I-P_p)$, where
+$P_p$ averages the coordinate $p$ over the units. The mass of $G_q$ is $d_u(q)=\varphi(q)/q$ and
+$d_\mu(q)=d_u(q)\prod_{p\mid q}(1-(p-1)^{-2})$. By Theorem \ref{th:limite}, the term of support $q$ vanishes
+off the units and equals, on them,
+\[
+  Z_q=\alpha(q)\prod_{p>2,\,p\nmid q}C_p\,\Pi_qH_qf,\qquad
+  C_p=I-\frac{(I-U_p)^2}{(p-1)^2},
+\]
+where $H_q$ represents $(I-U_2/2)L_q$ on the odd functions. Distinct supports are orthogonal, since
+the mean of a coordinate present in only one support vanishes. Hence
+$v_\nu=\sum_qd_\nu(q)\|Z_q\|_{G_q}^2$, and it suffices to bound each term.
+
+
+
+For $3\le q\le7000$, the $2{,}833$ supports are evaluated in integer arithmetic at scale $10^{11}$,
+with each cotangent coefficient enclosed, each $I-P_p$ contracted in quadratic norm, and fewer than
+$1000$ operations each adding at most $10^{-11}$; the discrepancy from the exact vector is below
+$10^{-6}$. The sum of the majorants equals $0.786451947167$ under $u$ and $0.635074659107$ under
+$\mu$.
+
+\subsection{Upper bound for the tail}
+For $q>Q=7000$, Möbius inversion gives $\|f\|_{G_q}^2=\tfrac43(1+2\mu_M(q)/q)$, and
+$\cot x\le1/x$ on $(0,\pi/2)$ gives $\|H_q\|\le L(q)$ with
+\[
+  L(q)=\tfrac34+\tfrac12\log q-\ind_{3\mid q}\tfrac16\log(q/3).
+\]
+With $\|\Pi_q\|\le1$, $d_\mu(q)\le d_u(q)$ and Lemma \ref{lem:correctif}, one obtains for each of
+the two laws
+\[
+  \sum_{q>Q}\Et_\nu Z_q^2\le A\sum_{q>Q}\frac{b(q)L(q)^2}{q^2},\qquad
+  A=\frac{11}7\cdot\frac43\Bigl(1+\frac2Q\Bigr),\qquad
+  b(q)=\prod_{p\mid q}\frac{p^4}{(p-1)^3(p-2)} .
+\]
+An integer sieve over $Q<q<2^{21}$, which adds only positive majorants rounded upwards, gives at
+most $0.018053479$. For the last range, expanding $\prod_{p\mid q}(1+(b(p)-1))$ and comparing with
+the series of inverse squares gives $\sum_{q\le x}b(q)\le12x$, whence, with $N=2^{21}$ and
+$L(q)\le9+i$ on $2^iN\le q<2^{i+1}N$,
+\[
+  \frac{24A}N\sum_{i\ge0}\frac{(9+i)^2}{2^i}=\frac{24A}N(162+36+6)<0.004892931 .
+\]
+The total beyond $7000$ is therefore below $0.025$. Added to the finite sums, this gives the two
+variance upper bounds of Theorem \ref{th:nongauss}, and the strict inequalities
+\[
+  1.992-3(0.812)^2=0.013968>0,\qquad 1.440-3(0.661)^2=0.129237>0 .
+\]
+
+\subsection{Orders six and eight}
+The same enclosure of the projections at $m=15015$, applied to the even powers, gives lower bounds
+for $\Et_\nu Z^6$ and $\Et_\nu Z^8$ by Jensen. Compared with the Gaussian moments of the same
+variance, they exclude the Gaussian at two further orders:
+\[
+  \begin{array}{l|cc}
+    & u & \mu\\\hline
+    \Et Z^6\ \ge & 9.247735 & 6.451405\\
+    15(\Et Z^2)^3\ \le & 8.030810 & 4.332072\\
+    \Et Z^8\ \ge & 53.493335 & 36.803314\\
+    105(\Et Z^2)^4\ \le & 45.647124 & 20.044496
+  \end{array}
+\]
+The three comparisons share the same data and the same variance bound; they establish no tail
+inequality valid at every threshold.
+
+\begin{remark}[what the higher cumulants do not give]\label{rem:cumulants}
+For the projection $F=F_{15015}$ the cumulants of orders six and eight can be computed and are
+negative under both laws, in $[-1.2537,-1.2534]$ and $[-7.5524,-7.5421]$ under $u$, in
+$[-0.3294,-0.3292]$ and $[-8.8211,-8.8158]$ under $\mu$. Those signs \emph{do not transfer} to $Z$:
+the convexity of $x\mapsto x^{2j}$ does not extend to the signed combinations
+$\kappa_6=m_6-15m_4m_2+30m_2^3$ and
+$\kappa_8=m_8-28m_6m_2-35m_4^2+420m_4m_2^2-630m_2^4$. Concluding the sign of $\kappa_6(Z)$ would
+require an effective \emph{upper} bound for $m_6(Z)$, which we do not have. This is the difference
+between the fourth cumulant, where a variance upper bound and a moment lower bound suffice, and the
+higher orders, where they no longer do.
+\end{remark}
+
+\section{Numerical verifications}\label{sec:num}
+
+\begin{remark}[the two variances]\label{rem:num}
+Theorem \ref{th:main} gives two distinct limit variables according to the probability chosen on $I$,
+and it is useful to know which one is being measured. On $16{,}000$ even integers drawn uniformly
+from $[6\cdot10^4,\ 1.31\cdot10^5]$, the truncation being pushed far enough for its effect to be
+negligible against the dispersion, one obtains for $M_1(h)-h+\log h$ a mean $-2.424$ unweighted and
+$-2.425$ with the weight $\Sigma(h)$, to be compared with $-\gamma-\log(2\pi)=-2.41509$, and
+variances
+\[
+  0.779\ \text{(unweighted)},\qquad 0.627\ \text{(weighted)},
+\]
+of ratio $0.805$. Three independent samples of sizes $3{,}000$, $4{,}000$ and $16{,}000$ give for
+that ratio $0.805$, $0.811$ and $0.805$. The variance $0.786$ reported in \cite{ZkikI} is the
+unweighted variance; it does not contradict the weighted value, and the ratio of the two is stable
+from one sample to the next. The two centrings, for their part, coincide, as the symmetry of
+Proposition \ref{prop:sym} predicts.
+\end{remark}
+
+\begin{remark}[exact checks]
+The program accompanying this paper verifies in exact fractions the normalisations
+$\sum W/(kth)=1$ and $\sum_{t,h}W_n(1,t,h)=T/\varphi(T)$, the oddness of the wheel remainder and the
+projection modulo $3$ on every class of the wheels $T=3,15,105,1155$; for $T\le105$ it compares the
+sum of local products with the sawtooth expansion on the $123$ corresponding classes. On $T=105$
+and $1155$, for $1\le n\le120$ and $(U,D_0)=(3,2),(7,3),(15,5)$, it checks $720$ exact splittings: the
+full sum coincides with the centred square, the two strips and the explicitly counted complement.
+These thresholds are independent of the asymptotic powers of the text; they test the decomposition,
+not the smallness of the complement nor the convergence in law. Exact values of $M_1(h)$ up to
+$h=223\,092\,870$ are given in \cite{ZkikVII}.
+\end{remark}
+
+\section{Related work}\label{sec:related}
+
+Myung \cite{Myung} works with the same objects from the other side. His
+finite-primorial mirror antisymmetry $W_P(h)+W_P(P-h)=0$, with $\Sigma_{3,P}=\frac P{\varphi(P)}
+E_{\mathrm{joint}}$, is the identity of Section \ref{sec:objet} and the oddness of $R_T$. More
+importantly, his residue-class biases coincide with our profiles.
+
+\begin{proposition}\label{prop:myung}
+For every odd squarefree $m$ and every $a$, $F_m(a)=\Delta^*_{2m}(2a)$, where
+\[
+\Delta_M^*(r)=2\sum_{\substack{d\mid\mathrm{rad}_{\mathrm{odd}}(M),\ d>1\\(d,r)=1}}\omega(d)
+\sum_{\chi\bmod d\ \text{primitive, odd}}\bar\chi(r)L(0,\chi)L(1,\chi)A_{d,\chi},
+\]
+$\omega(d)=\prod_{p\mid d}p/((p-1)^2(p-2))$ and $A_{d,\chi}=\prod_{q\nmid d}\bigl(1-(1-\chi(q))^2
+/(q-1)^2\bigr)$.
+\end{proposition}
+
+\begin{proof}
+Both sides are sums over the odd squarefree divisors $d>1$ of $m$ of odd-character expansions,
+and we compare them character by character. On the $\chi$-component the operator $U_p$ acts by
+$\chi(p)$, so the odd-prime part of $A_m$ acts by $\prod_{p\nmid d}p(p-2+\chi(p))/(p-1)^2$, and
+the identity $p(p-2+x)(1-x/p)=(p-1)^2-(1-x)^2$ turns it into
+$L(1,\chi)(1-\chi(2)/2)\prod_{2<q\nmid d}(1-(1-\chi(q))^2/(q-1)^2)$. The sawtooth coefficient is
+$-B_{1,\chi}=L(0,\chi)$ and the local weights give $\prod_{p\mid d}\alpha_p/\varphi(d)=\omega(d)$.
+On Myung's side, $\bar\chi(2)\bigl(2\chi(2)-\chi(2)^2\bigr)=2(1-\chi(2)/2)$ accounts for the
+factor at $2$ and for $r=2a$. The two coefficients agree, with $\chi$ and $\bar\chi$ exchanged,
+which does not change the real sum.
+\end{proof}
+
+As a check, $\Delta^*_6(2)=0.6260957$ computed from Myung's formula, the enclosure of
+$\Et_{\mu_3}F_3^2$ above gives $F_3(1)\in[0.6260956,\,0.6260958]$, and Proposition \ref{prop:trois} gives
+the exact value $F_3(1)=K_\infty$. Myung's main theorem then states that the
+residue-class means of the actual remainder $V$ on intervals converge to $\Delta^*_M(r)$ with
+error $O_{M,\varepsilon}(X^{-1/2+\varepsilon})$: our profiles are the interval conditional means of
+$V$ for every fixed modulus, the first-moment case of Remark \ref{rem:classe}. His Parseval identity is the uniform-law version of Proposition \ref{prop:strates}.
+His work constructs neither the limiting variable $Z$, nor its orthogonal expansion, nor its
+moments and tails, nor the transfer to intervals; those, together with the parity obstruction and
+the certified projection statistics, are what this paper contributes. We have not verified his
+proofs.
+
+\section{Status and points to be checked}\label{sec:statut}
+
+This work is a project submitted for independent verification. We state its scope precisely.
+
+\emph{What is established subject to verification.} Sections \ref{sec:objet} to \ref{sec:queues} (the wheel) use only exact identities, Mertens' theorem in progressions and operator-norm bounds. Sections \ref{sec:decompte} to
+\ref{sec:centrage} contain only exact identities and classical estimates: the count, Popoviciu's
+formula, sums over progressions, Stirling's formula, the simple pole of $\zeta$. The verification of
+the centring, that is, the simultaneous cancellation of the arithmetic terms $J_n-K_n$ and of the
+parameter $U$ between the boundary and the axis, is an identity and not an estimate. Sections
+\ref{sec:comparaison} to \ref{sec:loi} rest on the correlation estimate of Lemma \ref{lem:corr} and
+on the conditional decorrelation of Proposition \ref{prop:decorr}, whose exponents were chosen with
+a margin.
+
+\emph{Non-Gaussianity.} Theorem \ref{th:nongauss} is computer-assisted. The variance upper bounds
+rest on the orthogonal-support decomposition of Theorem \ref{th:limite} and on rational majorants rounded
+upwards; the moment lower bounds rest on the certified enclosures of Appendix \ref{app:C} and on Jensen.
+An independent floating-point check, by a different implementation of the operator identity, gives a
+maximal discrepancy of $4.63\cdot10^{-9}$ against a margin of $10^{-6}$. External review should
+address, as a priority, the operator identity, the mass factor $d_\nu(q)$ and the tail bound.
+
+\emph{Parallel work.} Myung \cite{Myung} proves unconditionally that the residue-class means of
+$V$ on intervals converge to explicit odd-character biases $\Delta^*_M(r)$, with error
+$O_{M,\varepsilon}(X^{-1/2+\varepsilon})$; by Proposition \ref{prop:myung} these biases are the conditional
+profiles of $Z$, so his theorem is the first-moment case of Remark \ref{rem:classe}, with a power
+saving that our transfer does not give. He also proves $X^{-1}\#\{m\le X:|R(2m)|>V\}\le
+Ce^{-c\sqrt V}$ and $\|R\|_{2k,X}\le Ck^2$ for his remainder $R$, which differs from $V$ by a
+constant. The moment bound is of the same order as Proposition \ref{prop:normes}; the tail bound,
+taken at $V=\delta\log X$, gives an exceptional set $\ll X\exp(-c\sqrt{\delta\log X})$, smaller than
+that of Corollary \ref{cor:exc}, which is therefore superseded. Finally his pointwise bound with
+exponent $8/9$, and the exponent $(1+4/\pi)/3$ proposed in \cite{ZkikV}, leave no exceptional
+set at all. What remains proper to the present paper is the existence and identification of the
+limiting law, the convergence of all fixed moments, the non-Gaussianity and the two-law comparison.
+We have not verified his proofs.
+
+\emph{What remains open.} A pointwise statement obtained by the averaging method of this paper,
+which Remark \ref{rem:isolee} shows to be out of reach. The determination of the law of $Z$ by its moments, which the proof of Corollary
+\ref{cor:loi} circumvents and which we do not address. The equivalence of moments at variable order,
+of which Proposition \ref{prop:ordrevar} gives only the ``norm bound'' half. The signs of the sixth
+and eighth cumulants of $Z$, as Remark \ref{rem:cumulants} explains. Finally, working notes propose
+extending the range of \eqref{eq:normvar} to $r\le c\sqrt{\log X/\log\log X}$ and improving the
+majorant of Corollary \ref{cor:exc} to $\exp\{-(1-o(1))\sqrt{\log X\,\log\log X}\}$; these
+improvements are not included here and have not been verified.
+
+\emph{Priority.} A priority study remains to be carried out, in particular on the connection with
+the dyadic family of U\u{g}urdo\u{g}an \cite{U} and on work concerning the distribution of sums of
+singular series.
+
+\subsection*{Points to be checked first}
+\begin{enumerate}
+\item The exact conditional projections and the operator limits (Theorem \ref{th:proj}, Lemma
+\ref{lem:Aq}), including the passage to the cotangent operator $L_q$.
+\item The verification of the centring (Section \ref{sec:centrage}): the simultaneous cancellation
+of $J_n-K_n$ and of the parameter $U$ between the boundary and the axis.
+\item The correlation estimate of Lemma \ref{lem:corr} and the conditional decorrelation of
+Proposition \ref{prop:decorr}, on which the comparison of intervals and wheels rests.
+\item The transfer of powers (Proposition \ref{prop:transfert}) and the interpolation of Section
+\ref{sec:moments}.
+\item For Theorem \ref{th:nongauss}: the operator identity, the mass factor $d_\nu(q)$, the tail
+bound and the certified enclosures of Appendix \ref{app:C}.
+\end{enumerate}
+
+\appendix
+
+\section{Two laws on a complete wheel}\label{app:A}
+The uniform law assigns each class $a$ modulo $P$ the mass $1/\varphi(P)$ on the units. The pair
+law assigns the gap $2n$ the mass $\Sigma_{[P]}(2n)/(2T)$, then chooses $a$ uniformly among the
+surviving starting positions. The two agree on the projections of Section \ref{sec:proj} --- the
+operation eliminating a coordinate is the same --- but differ in weighting: under $\mu$ the mass of
+$G_q$ is multiplied by $\prod_{p\mid q}(1-(p-1)^{-2})$. Both are symmetric, whence $Z$ is centred
+in either case.
+
+\section{Certified enclosures}\label{app:C}
+The $2{,}833$ supports $3\le q\le7000$ are evaluated in integer arithmetic at scale $10^{11}$:
+each cotangent coefficient is enclosed, each $I-P_p$ is contracted in quadratic norm, and fewer
+than $1000$ operations each add at most $10^{-11}$, whence a discrepancy from the exact vector
+below $10^{-6}$. For $q>7000$ the tail bound of Section \ref{sec:queues} is made effective by an
+integer sieve over $7000<q<2^{21}$, which adds only positive majorants rounded upwards and yields
+at most $0.018053479$, and then by the comparison $\sum_{q\le x}b(q)\le12x$ on the last range,
+which yields at most $0.004892931$. The total beyond $7000$ is therefore below $0.025$. An
+independent floating-point check, by a different implementation of the operator identity, gives a
+maximal discrepancy of $4.63\cdot10^{-9}$ against a margin of $10^{-6}$.
+
+\begin{thebibliography}{99}
+
+\bibitem{DLMF} F.~W.~J. Olver \emph{et al.} (eds.), \emph{NIST Digital Library of Mathematical
+Functions}, \url{https://dlmf.nist.gov/}, \S4.22.
+
+\bibitem{HL} G.~H. Hardy and J.~E. Littlewood, \emph{Some problems of `Partitio numerorum'; III:
+On the expression of a number as a sum of primes}, Acta Math. \textbf{44} (1923), 1--70.
+
+\bibitem{K} E.~Kowalski, \emph{Averages of Euler products, distribution of singular series and the
+ubiquity of Poisson distribution}, Acta Arith. \textbf{148} (2011), 153--187.
+
+\bibitem{Myung} W.~Myung, \emph{Dirichlet $L$-function asymptotics and modular biases for conditional
+singular series}, preprint, Zenodo, 2 December 2026,
+\href{https://doi.org/10.5281/zenodo.24746542}{doi:10.5281/zenodo.24746542}.
+
+\bibitem{U} B.~U\u{g}urdo\u{g}an, \emph{Fixed-endpoint triple singular series along a dyadic
+family}, preprint, arXiv:2611.37224 (2026).
+
+\bibitem{W} K.~S. Williams, \emph{Mertens' theorem for arithmetic progressions}, J. Number Theory
+\textbf{6} (1974), 353--359.
+
+\bibitem{ZkikI} M.~Zkik, \emph{The fixed-endpoint triple singular series, I: exact Fourier components}, unpublished manuscript, 2026.
+
+\bibitem{ZkikII} M.~Zkik, \emph{The fixed-endpoint triple singular series, II: the variance reduced to a single estimate}, unpublished manuscript, 2026.
+
+\bibitem{ZkikV} M.~Zkik, \emph{The logarithmic term of fixed-endpoint triple singular series: the exponent $(1+4/\pi)/3$}, preprint, 2026.
+
+\bibitem{ZkikVII} M.~Zkik, \emph{The fixed-endpoint triple singular series, VII: the coefficient $-1$ for almost every even gap}, unpublished manuscript, 2026.
+
+\end{thebibliography}
+
+\end{document}

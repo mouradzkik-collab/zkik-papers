@@ -1,0 +1,176 @@
+%=====================================================================
+\section{Outils : développement dual, borne absolue à trois fractions, noyaux ordonnés}\label{sec:outils}
+Les hypothèses (L2) et (L3) portent sur des sommes de la série singulière sur des triplets et des quadruplets \emph{ordonnés}. Je les ramène ici à des sommes duales prises en \emph{valeur absolue}, à trois fractions, que la preuve de Kuperberg \cite{K1} contrôle ; les §\,\ref{sec:L2} et §\,\ref{sec:L3} assemblent les pièces.
+
+\subsection{Développement dual exact}
+\begin{lemma}[développement dual]\label{lem:dual}
+Soient $y\ge5$, $k\ge2$ et $H=\{n_1,\dots,n_k\}\subset\ZZ$ ; soit $\Sing_0^{(y)}(H)=\E\prod_{j=1}^k\bigl(\ind[n_j\in S_y]/\rho_y-1\bigr)$ le cumulant de niveau $y$ de la roue idéale (modèle des résidus aléatoires, §\,\ref{sec:cadre}). Alors
+\[\Sing_0^{(y)}(H)=\sum_{q_1,\dots,q_k}\ \prod_{j=1}^k\frac{(-1)^{\omega(q_j)}}{\varphi(q_j)}\sum_{\substack{a_j\in(\ZZ/q_j\ZZ)^*\\ \sum_ja_j/q_j\in\ZZ}}e\Bigl(\sum_{j=1}^k\frac{a_jn_j}{q_j}\Bigr),\]
+où les $q_j>1$ parcourent les entiers sans facteur carré dont tous les facteurs premiers sont dans $[5,y]$.
+\end{lemma}
+\begin{proof}
+Pour $x\in\ZZ$ et un résidu $r_p$ tiré uniformément, $\dfrac{\ind[x\not\equiv r_p]}{1-1/p}-1=\dfrac1{p-1}\bigl(1-p\,\ind[x\equiv r_p]\bigr)=-\dfrac1{p-1}\sum_{a=1}^{p-1}e\Bigl(\dfrac{a(x-r_p)}p\Bigr)=:\xi_p(x)$. Donc $\ind[x\in S_y]/\rho_y-1=\sum_{q>1}\xi_q(x)$, avec $\xi_q=\prod_{p\mid q}\xi_p$ pour $q$ sans facteur carré ; par le théorème chinois, $\xi_q(x)=\frac{(-1)^{\omega(q)}}{\varphi(q)}\sum_{a\in(\ZZ/q)^*}e\bigl(a(x-r)/q\bigr)$, où $r$ est le résidu composé des $r_p$ ($p\mid q$). Je développe le produit sur $j$ ; l'espérance sur les $r_p$ indépendants est nulle sauf si, pour chaque premier $p$, la somme des numérateurs $p$-adiques des fractions $a_j/q_j$ dont le dénominateur contient $p$ est $\equiv0\pmod p$, c'est-à-dire sauf si $\sum_ja_j/q_j\in\ZZ$ ; elle vaut alors $1$.
+\end{proof}
+\textbf{Structure des contraintes.} Si $\sum_ja_j/q_j\in\ZZ$ et si les $q_j$ sont sans facteur carré, aucun premier ne divise un seul des $q_j$. Pour $k=3$ je note $g$ le produit des premiers qui divisent les trois $q_j$, et $x,y,z$ ceux qui divisent exactement deux d'entre eux, $x\mid q_2,q_3$, $y\mid q_1,q_3$, $z\mid q_1,q_2$ (notation de \cite{K1}) : $g,x,y,z$ sont premiers entre eux deux à deux et
+\[q_1=gyz,\quad q_2=gxz,\quad q_3=gxy,\qquad\varphi(q_1)\varphi(q_2)\varphi(q_3)=\varphi(g)^3\,\varphi(xyz)^2.\]
+La contrainte se factorise sur les premiers : un premier $p\mid g$ impose $b_1+b_2+b_3\equiv0\pmod p$ sur trois résidus non nuls, soit $(p-1)(p-2)$ choix ; un premier $p\mid x$, $y$ ou $z$ impose $b+b'\equiv0$ sur deux résidus non nuls, soit $p-1$ choix.
+
+\subsection{La borne absolue à trois fractions}
+Pour $h\ge4$ entier, soit $\mathcal P(h)$ l'ensemble des triplets $\bigl((q_j,a_j)\bigr)_{j=1,2,3}$ avec $q_j>1$ sans facteur carré, premiers à $6$, de facteurs premiers $\le h^4$, $a_j\in(\ZZ/q_j)^*$, $\sum_ja_j/q_j\in\ZZ$. Je pose $\alpha_j=a_j/q_j$, $w=\prod_j\varphi(q_j)^{-1}$, $E_j=E(\alpha_j)$ avec $E(\alpha)=E_h^+(\alpha)=1/(h^{-1}+\|\alpha\|)$, et, pour une fonction multiplicative $G$ sur les entiers sans facteur carré avec $0\le G(q)\le3^{\omega(q)}$ :
+\[A_G(h)=\sum_{\mathcal P(h)}w\,G(q_3)\,E_1E_2E_3,\qquad A(h)=A_{G\equiv1}(h).\]
+\begin{proposition}[borne duale absolue]\label{prop:K}
+Pour tout $\varepsilon>0$ : $A_G(h)\ll_\varepsilon h^{1+\varepsilon}$, uniformément en $G$. Pour $G\equiv1$ : $A(h)\ll h(\ln h)^5$.
+\end{proposition}
+\begin{proof}
+\textbf{(a) Réduction à la somme de Kuperberg.} Avec la notation $g,x,y,z$ et $\omega^*(g,x,y,z)=3^{\omega(gxyz)}$ j'ai $G(q_3)\le3^{\omega(gxy)}\le\omega^*$, et $E\le F:=\min\{h,\|\cdot\|^{-1}\}$. Comme les termes sont positifs, je peux majorer en oubliant « premier à $6$ » et en laissant parcourir à $g,x,y,z$ les diviseurs de $q=\prod_{p\le h^4}p$ :
+\[A_G(h)\le V^{\omega^*}:=\sum_{\substack{g,x,y,z\mid q\\ gxy,gxz,gyz>1}}\frac{\omega^*\,\mu(gxyz)^2}{\varphi(g)^3\varphi(xyz)^2}\sum_{a_1,a_2,a_3}F\Bigl(\frac{a_1}{gyz}\Bigr)F\Bigl(\frac{a_2}{gxz}\Bigr)F\Bigl(\frac{a_3}{gxy}\Bigr),\]
+la somme interne portant sur les $a_j$ réduits avec $\sum_ja_j/q_j\in\ZZ$. Pour $\omega^*\equiv1$ c'est exactement le membre de droite de l'inégalité~(8) de \cite{K1}, dont $V_3(q;h)$ est le premier membre.
+
+\textbf{(b) Recouvrement.} \cite[p.~10]{K1} définit $T_1$ (termes avec $gx\ge h$), $T_2$ ($gx,gy,gz<h$ et $\|a_2/q_2\|,\|a_3/q_3\|\ge1/h$) et $T_3$ ($gx,gy,gz<h$ et $\|a_j/q_j\|\le2/h$ pour $j=1,2,3$), et montre que tout terme de la somme~(8) appartient, \emph{à permutation près des indices}, à l'un des trois. Le poids $\omega^*$ est symétrique en $(x,y,z)$ ; donc $V^{\omega^*}\le6\bigl(T_1^{\omega^*}+T_2^{\omega^*}+T_3^{\omega^*}\bigr)$, où $T_i^{\omega^*}$ est $T_i$ avec le facteur $\omega^*$.
+
+\textbf{(c) $T_2$ et $T_3$.} Sur ces plages $g,x,y,z<h$, donc $\omega^*\le C_\varepsilon(gxyz)^{\varepsilon/4}\le C_\varepsilon h^{\varepsilon}$, et les lemmes~2.16 et~2.17 de \cite{K1}, $T_2,T_3\ll h(\ln h)^4(\ln\ln h)^2$, donnent $T_2^{\omega^*}+T_3^{\omega^*}\ll_\varepsilon h^{1+\varepsilon}(\ln h)^4(\ln\ln h)^2$.
+
+\textbf{(d) $T_1$.} Fixons $(g,x,y,z)$ avec $gx\ge h$ ; alors $q_2,q_3\ge h$. La preuve du lemme~2.15 de \cite[p.~20--21]{K1} établit, \emph{pour ces $(g,x,y,z)$ fixés} : (i) avec $\tilde q=\min(q,h)$ et $n(a,q)$ le « numérateur $h$-approché », $F(a/q)\le2\|n(a,q)/\tilde q\|^{-1}$ (claim~2.7) et $|a/q-n(a,q)/\tilde q|<1/h$, de sorte que $\|\sum_jn_j/\tilde q_j\|\le3/h$ ; (ii) le nombre de triplets $(a_j)$ admissibles de numérateurs approchés donnés $(n_j)$ est $\ll(q_1/h+1)\,(gx/h)$, par la congruence $a_1x+a_2y+a_3z\equiv0\pmod{gxyz}$ ; (iii) la somme sur les $(n_j)$ de $\prod_j\|n_j/\tilde q_j\|^{-1}$ sous $\|\sum_jn_j/\tilde q_j\|\le3/h$ est $\ll h^3$ si $q_1\ge h$ (lemme~2.12) et $\ll h^2q_1\ln h$ si $q_1<h$ (lemme~2.13). Avec $q_1=gyz$ et $gx\ge h$ il vient, pour chaque $(g,x,y,z)$,
+\[\sum_{a_1,a_2,a_3}F\,F\,F\ \ll\ h\,(\ln h)\,g^2xyz .\]
+Aucune de ces étapes ne somme sur $(g,x,y,z)$ : le poids $\omega^*$ passe tel quel. Il reste le produit eulérien
+\[\sum_{g,x,y,z\mid q}\frac{\omega^*\mu(gxyz)^2g^2xyz}{\varphi(g)^3\varphi(xyz)^2}=\prod_{p\le h^4}\Bigl(1+\frac{3p^2}{(p-1)^3}+\frac{9p}{(p-1)^2}\Bigr)\ll(\ln h)^{12},\]
+(le facteur $3$ vient de $\omega^*$ ; pour $\omega^*\equiv1$ je trouve $1+\frac{p^2}{(p-1)^3}+\frac{3p}{(p-1)^2}$ et $(\ln h)^4$), donc $T_1^{\omega^*}\ll h(\ln h)^{13}$, et $T_1\ll h(\ln h)^5$ pour $\omega^*\equiv1$.
+
+Je conclus : $A_G(h)\ll_\varepsilon h^{1+\varepsilon}$, et $A(h)\ll h(\ln h)^5+h(\ln h)^4(\ln\ln h)^2$.
+\end{proof}
+\textbf{Statut de lecture de \cite{K1} (arXiv:2109.03767v3, même numérotation que la version publiée ; la version~1 d'arXiv est numérotée autrement).} Lus dans le texte, sur le PDF de la v3 : le recouvrement $V_3\ll T_1+T_2+T_3$ et sa symétrie, la définition~2.6 et le claim~2.7, les lemmes~2.8, 2.10, 2.11 et~2.15 en entier, le début des lemmes~2.9 et~2.14, et les fins des preuves des lemmes~2.13, 2.16 et~2.17, qui aboutissent aux bornes énoncées ($\ll h^2q_1\ln h$, $T_2\ll h(\ln h)^4(\ln\ln h)^2$, $T_3\ll h(\ln h)^4(\ln\ln h)^2$). Le lemme~2.12 avait été lu pour la première version. Trois imprécisions d'écriture, sans effet : (i) lemme~2.10, la majoration $\sum_{n_3}1/n_3\le(\nu_2-\nu_1+1)/\lceil\nu_1-\alpha_1n_1+n_2\rceil$ n'a pas de sens quand ce dénominateur est $\le0$ ; mais les $n_1$ concernés, pour lesquels un $n_3\ge1$ reste admissible, sont au plus $(\nu_2-\nu_1)/\alpha_1+1$, et chacun contribue au plus $1+\ln(\nu_2-\nu_1+1)$, ce qui reste dans la borne énoncée dès que $\nu_2-\nu_1\le h$ (dans les applications, les intervalles sont de longueur $6$) ; (ii) lemme~2.11, la première somme est indexée par $n_i\le h/2$ au lieu de $n_i\le\nu-2$, ce qui est sans effet puisque $n_1+n_2+n_3=\nu$ impose $n_i\le\nu-2$ ; (iii) lemme~2.14, le lemme~2.8 est appliqué avec $h$ remplacé par $d_2$ (les plages $n_1\le d_1/2=d_2/(2f)$, $n_2,n_3\le d_2/2$ sont exactement celles du lemme~2.8 pour $h=d_2$), ce qui est licite pour $d_2\ge4$, les cas $d_2\in\{2,3\}$ étant des sommes finies. \emph{Lemme~2.15 et poids.} À $(g,x,y,z)$ et $(n_1,n_2,n_3)$ fixés, le nombre de triplets $(a_1,a_2,a_3)$ est $\ll(q_1/h+1)\,gx/h$ : je choisis $a_1$ dans un intervalle de longueur $\ll q_1/h+1$, puis $a_2$ est fixé modulo $z$ par $a_1x+a_2y+a_3z\equiv0\pmod{gxyz}$, d'où $\ll gx/h+1\ll gx/h$ relèvements, puis $a_3$ est déterminé. Cette borne ne dépend que de $(g,x,y,z)$. Un poids $\omega^*(gxyz)$ symétrique en $x,y,z$ s'insère donc dans $T_1$, et le recouvrement, qui procède par permutation des indices, reste valable pour un tel poids. C'est exactement l'étape~(d) de la proposition~\ref{prop:K}, qui est ainsi vérifiée par lecture.
+
+\emph{Seconde lecture (16 décembre 2026).} Une relecture indépendante, sur une copie de l'arXiv à l'ancienne numérotation (T$_1$, T$_2$, T$_3$ y sont les lemmes~2.9, 2.10 et~2.11, soit un décalage de $6$ avec la version~3 citée ici), confirme les trois points dont dépend la proposition~\ref{prop:K} : les bornes énoncées pour $T_1$, $T_2$ et $T_3$ ; le traitement de $(g,x,y,z)$ comme fixé dans la preuve de $T_1$, avec des constantes indépendantes de $(g,x,y,z)$ ; le passage aux valeurs absolues $|E(\alpha)|\le F(\alpha)$, qui rend positifs les termes bornés. Cette copie ne contient pas les lemmes~2.12 à~2.14 de la version~3, que cette seconde lecture ne vérifie donc pas. Elle présente aussi une incohérence d'écriture : la preuve de $T_3$ y aboutit à $(\ln\ln h)^3$ alors que l'énoncé donne $(\ln\ln h)^2$ ; la lecture de la version~3 ci-dessus a trouvé les bornes énoncées. Cette différence n'a pas d'effet ici, car le poids $\omega^*\le C_\varepsilon h^{\varepsilon}$ absorbe toute puissance de $\ln\ln h$. Que l'article ne dise pas explicitement qu'un poids de $(g,x,y,z)$ s'insère reste vrai : c'est une lecture de la structure de la preuve, d'où la question posée à l'autrice.
+
+\subsection{Noyaux ordonnés}
+Pour $\beta\in\mathbb R$ et $h\ge1$ je pose $a_h(\beta)=\min\bigl(h,\frac1{2\|\beta\|}\bigr)$ ($=h$ si $\beta\in\ZZ$). Toute somme géométrique $\sum_{u\le d<v}e(\beta d)$ de $\le h$ termes est de module $\le a_h(\beta)$, et $a_h(\beta)\le2E_h^+(\beta)$ (trois cas : $\|\beta\|\ge1/h$, $\frac1{2h}\le\|\beta\|<\frac1h$, $\|\beta\|<\frac1{2h}$).
+\begin{lemma}[noyaux à deux et trois fréquences]\label{lem:K}
+Pour $\gamma_j\in\mathbb R$, $h\ge1$, avec $a_j=a_h(\gamma_j)$ :
+\[\Bigl|\sum_{0\le d_1<d_2<h}e(\gamma_1d_1+\gamma_2d_2)\Bigr|\le2h\min(a_1,a_2),\qquad\Bigl|\sum_{0\le d_1<d_2<d_3<h}e\Bigl(\sum_j\gamma_jd_j\Bigr)\Bigr|\le2h\,a_2(a_1+a_3).\]
+\end{lemma}
+\begin{proof}
+Soit $L(d)=\sum_{0\le d_1<d}e(\gamma_1d_1)$ : $|L|\le a_1$ et $|L(d+1)-L(d)|=1$. La somme à deux fréquences vaut $\sum_de(\gamma_2d)L(d)$ ; les sommes partielles de $e(\gamma_2d)$ sont $\le a_2$ ; la sommation d'Abel donne $\le a_2(a_1+h)\le2ha_2$. En sommant dans l'autre ordre j'obtiens $\le2ha_1$. Pour trois fréquences, soit $L_1(d)=\sum_{d_1<d}e(\gamma_1d_1)$, $L_3(d)=\sum_{d<d_3<h}e(\gamma_3d_3)$ et $\Phi=L_1L_3$ : $|\Phi|\le a_1a_3$ et $|\Phi(d+1)-\Phi(d)|\le a_1+a_3$ ; le noyau est $\sum_de(\gamma_2d)\Phi(d)$, donc $\le a_2\bigl(a_1a_3+h(a_1+a_3)\bigr)\le2ha_2(a_1+a_3)$ puisque $a_1,a_3\le h$.
+\end{proof}
+\begin{lemma}[noyau à quatre fréquences]\label{lem:K4}
+Soient $\alpha_1,\dots,\alpha_4\in\mathbb R$ avec $\sum_j\alpha_j\in\ZZ$, $a_j=a_h(\alpha_j)$, $a_{12}=a_h(\alpha_1+\alpha_2)$. Alors
+\[\Bigl|\sum_{0\le n_1<n_2<n_3<n_4<h}e\Bigl(\sum_j\alpha_jn_j\Bigr)\Bigr|\le2h\,a_1a_4\bigl(a_{12}+\min(a_2,a_3)\bigr).\]
+\end{lemma}
+\begin{proof}
+Soit $G(n)=\sum_{n_1<n_2<n}e(\alpha_1n_1+\alpha_2n_2)$. Si $\|\alpha_1\|\ge\frac1{2h}$, alors $a_1=\frac1{2\|\alpha_1\|}$ et $\sum_{n_1<n_2}e(\alpha_1n_1)=\frac{e(\alpha_1n_2)-1}{e(\alpha_1)-1}$ avec $|e(\alpha_1)-1|\ge4\|\alpha_1\|$ ; ainsi $G(n)$ est $\frac1{e(\alpha_1)-1}$ fois une différence de deux sommes géométriques de fréquences $\alpha_1+\alpha_2$ et $\alpha_2$, et $|G(n)|\le\frac{a_1}2(a_{12}+a_2)$. Sinon $a_1=h$ et la sommation d'Abel de $e(\alpha_2n_2)$ contre $L_1(n_2)=\sum_{n_1<n_2}e(\alpha_1n_1)$ ($|L_1|\le h$, $|\Delta L_1|=1$) donne $|G(n)|\le2ha_2$. Dans les deux cas $|G(n)|\le2a_1(a_{12}+a_2)$. Le noyau est $\sum_{n_3<h}e(\alpha_3n_3)G(n_3)L_4(n_3)$ avec $L_4(n_3)=\sum_{n_3<n_4<h}e(\alpha_4n_4)$, $|L_4|\le a_4$ : il est borné par $2h\,a_1a_4(a_{12}+a_2)$ (sans usage de $\sum\alpha_j\in\ZZ$). Si $\sum_j\alpha_j\in\ZZ$, la symétrie $n\mapsto h-1-n$ envoie le noyau de $(\alpha_1,\dots,\alpha_4)$ sur celui de $(-\alpha_4,\dots,-\alpha_1)$ à un facteur de module $1$ près ; $a_{12}$ devient $a_h(\alpha_3+\alpha_4)=a_{12}$ et $a_2$ devient $a_3$.
+\end{proof}
+\begin{lemma}[transport à la roue]\label{lem:roue}
+Soient $s\ge6$, $k\in\{3,4\}$, $\mathbf c\in\{1,5\}^k$, $\alpha\in\mathbb R^k$ avec $\sum_j\alpha_j\in\ZZ$, $h=\lfloor(s-c_k)/6\rfloor+1$ (donc $\lfloor s/6\rfloor\le h\le\lfloor s/6\rfloor+1$) et $K_B^{\mathbf c}(\alpha)=\sum e(\sum_j\alpha_jn_j)$, somme sur les $1\le n_1<\dots<n_k\le s$ avec $n_j\equiv c_j\pmod6$. Avec $\beta=6\alpha$ et $a_J=a_h(\sum_{j\in J}\beta_j)$ :
+\begin{align*}
+k=3:\quad&|K_B^{\mathbf c}(\alpha)|\le2h\bigl[a_2(a_1+a_3)+a_1+a_3\bigr],\\
+k=4:\quad&|K_B^{\mathbf c}(\alpha)|\le2h\bigl[a_1a_4(a_{12}+\min(a_2,a_3))+a_3a_{12}+a_3a_4+a_1a_2+a_2a_{12}+a_{23}(a_1+a_4)+a_{12}\bigr].
+\end{align*}
+\end{lemma}
+\begin{proof}
+Écrivons $n_j=6m_j+c_j$ : $m_j\ge0$, et $n_k\le s$ équivaut à $m_k\le h-1$ (les autres bornes supérieures sont impliquées par l'ordre). Le facteur $e(\sum_j\alpha_jc_j)$ est de module $1$ et les fréquences en $m$ sont les $\beta_j$, de somme dans $\ZZ$. La condition $n_j<n_{j+1}$ s'écrit $m_j<m_{j+1}$, sauf si $(c_j,c_{j+1})=(1,5)$ où elle s'écrit $m_j\le m_{j+1}$ ; deux inégalités larges ne sont jamais adjacentes (elles exigeraient $c_{j+1}=5$ et $c_{j+1}=1$). Une inégalité large est la somme de l'inégalité stricte et de l'égalité, qui fusionne $\beta_j$ et $\beta_{j+1}$. Donc $K_B^{\mathbf c}$ est une somme de noyaux stricts de $\{0,\dots,h-1\}$, sans répétition : le noyau strict de $(\beta_1,\dots,\beta_k)$ et, selon les classes, ceux obtenus en fusionnant une ou deux paires voisines disjointes. Pour $k=3$ : $K_3(\beta)$, $K_2(\beta_1{+}\beta_2,\beta_3)$, $K_2(\beta_1,\beta_2{+}\beta_3)$ ; comme $\sum\beta_j\in\ZZ$, $\|\beta_1+\beta_2\|=\|\beta_3\|$ et $\|\beta_2+\beta_3\|=\|\beta_1\|$, d'où par le lemme~\ref{lem:K} les bornes $2h\,a_2(a_1+a_3)$, $2h\,a_3$, $2h\,a_1$ (au plus l'un des deux derniers est présent). Pour $k=4$ : $K_4(\beta)$ ($\le2h\,a_1a_4(a_{12}+\min(a_2,a_3))$ par le lemme~\ref{lem:K4}) ; $K_3(\beta_1{+}\beta_2,\beta_3,\beta_4)\le2h\,a_3(a_{12}+a_4)$ ; $K_3(\beta_1,\beta_2{+}\beta_3,\beta_4)\le2h\,a_{23}(a_1+a_4)$ ; $K_3(\beta_1,\beta_2,\beta_3{+}\beta_4)\le2h\,a_2(a_1+a_{12})$ (car $\|\beta_3+\beta_4\|=\|\beta_1+\beta_2\|$) ; $K_2(\beta_1{+}\beta_2,\beta_3{+}\beta_4)\le2h\,a_{12}$. La somme de ces cinq bornes est majorée par le membre de droite.
+\end{proof}
+
+\subsection{Sommes à une fraction et interpolation}
+\begin{lemma}[sommes à une fraction]\label{lem:S}
+Pour $G$ comme ci-dessus et $i,j\in\{1,2,3\}$ : $S_G(i;j):=\sum_{\mathcal P(h)}w\,G(q_j)\,E_i\ll(\ln h)^{11}$.
+\end{lemma}
+\begin{proof}
+Par renumérotation des indices je peux supposer $i=1$. Pour $a_1$ fixé, le nombre de $(a_2,a_3)$ admissibles est $\prod_{p\mid g}(p-2)\prod_{p\mid x}(p-1)\le g\,x$ (structure des contraintes). D'autre part, pour $q>1$ : $\sum_{a\in(\ZZ/q)^*}E(a/q)\le2\sum_{1\le k\le q/2}\min(h,q/k)\le2q(2+\ln h)$ (les $k\le q/h$ contribuent au plus $q$, les autres au plus $q(1+\ln h)$ par comparaison avec $\int dk/k$). Avec $q_1=gyz$ et $G(q_j)\le3^{\omega(q_j)}$,
+\[S_G(1;j)\le2(2+\ln h)\sum_{g,x,y,z}\frac{3^{\omega(q_j)}\mu(gxyz)^2\,g^2xyz}{\varphi(g)^3\varphi(xyz)^2}\le2(2+\ln h)\prod_{p\le h^4}\Bigl(1+\frac{3p^2}{(p-1)^3}+\frac{7p}{(p-1)^2}\Bigr)\ll(\ln h)^{11},\]
+car $q_j$ est divisible par $g$ et par deux des trois $x,y,z$ (poids $3$ chacun) ; le facteur local est $1+\frac{10}p+O(p^{-2})$.
+\end{proof}
+\begin{lemma}[interpolation]\label{lem:I}
+Soit $\Omega:\mathcal P(h)\to[0,\infty)$, $\{i,j,k\}=\{1,2,3\}$ et $1\le\Lambda\le h/2$. Alors
+\[\sum_{\mathcal P(h)}\Omega\,E_iE_j\le\frac1\Lambda\sum_{\mathcal P(h)}\Omega\,E_1E_2E_3+4\Lambda\sum_{\mathcal P(h)}\Omega\,(E_i+E_j).\]
+\end{lemma}
+\begin{proof}
+Terme à terme. Si $E_k\ge\Lambda$, $E_iE_j\le E_iE_jE_k/\Lambda$. Sinon $\|\alpha_k\|>\frac1\Lambda-\frac1h\ge\frac1{2\Lambda}$ ; comme $\alpha_k\equiv-\alpha_i-\alpha_j$, $\|\alpha_k\|\le\|\alpha_i\|+\|\alpha_j\|$, donc l'une de ces deux normes dépasse $\frac1{4\Lambda}$, ce qui donne $\min(E_i,E_j)\le4\Lambda$ et $E_iE_j\le4\Lambda(E_i+E_j)$.
+\end{proof}
+\begin{corollary}[paires]\label{cor:pair}
+$A^{\rm pair}(h):=\sum_{\mathcal P(h)}wE_1E_2\ \ll_\varepsilon\ h^{1/2+\varepsilon}$ ; il en est de même, par symétrie, de $\sum wE_1E_3$ et $\sum wE_2E_3$.
+\end{corollary}
+\begin{proof}
+Lemme~\ref{lem:I} avec $\Omega=w$ et $\Lambda=\sqrt h$ : $A^{\rm pair}\le A(h)/\sqrt h+8\sqrt h\,S_1(1;\cdot)\ll h^{1/2}(\ln h)^5$, par la proposition~\ref{prop:K} et le lemme~\ref{lem:S}.
+\end{proof}
+
+%=====================================================================
+\section{(L2) à partir de la borne absolue}\label{sec:L2}
+\begin{proposition}\label{prop:L2}
+Pour tous $c,c'\in\{1,5\}$ et $\varepsilon>0$ : $M_3^{c,c'}(s)\ll_\varepsilon s^{3/2+\varepsilon}$. Autrement dit (L2) est vraie.
+\end{proposition}
+\begin{proof}
+Soit $s$ grand, $y=s^3$ et $h$ comme au lemme~\ref{lem:roue} ; $h^4\ge y$ pour $s\ge2401$. \emph{Troncature.} Par le lemme~\ref{lem:zinf}, $|\Sing_0'-\Sing_0^{(y)}|\ll(\ln\ln s)^4/y$ sur chaque triplet de $[0,s]$ ; il y en a $\le s^3$, d'où une erreur $O((\ln\ln s)^4)$. \emph{Dualité.} Par le lemme~\ref{lem:dual} (avec $k=3$) et en sommant d'abord sur les $n_j$ de classes $c_j$ prescrites ($c_1=c$, $c_3=c'$, $c_2\in\{1,5\}$ libre) :
+\[M_3^{c,c'}(s)=\sum_{c_2}\ \sum_{\mathcal P_y}\Bigl(\prod_j(-1)^{\omega(q_j)}\Bigr)w\,e\Bigl(\sum_j\alpha_jc_j\Bigr)K_B^{\mathbf c}(\alpha)+O((\ln\ln s)^4),\]
+où $\mathcal P_y$ est l'ensemble des triplets de fractions réduites à dénominateurs $>1$, sans facteur carré, de facteurs premiers dans $[5,y]$, de somme entière. Par le lemme~\ref{lem:roue}, $a_h\le2E_h^+$ et $|\cdot|\le\sum$ :
+\[|M_3^{c,c'}(s)|\le Ch\sum_{\mathcal P_y}w\bigl(E_1E_2+E_2E_3+E_1+E_3\bigr)+O((\ln\ln s)^4),\]
+avec $E_j=E_h^+(6\alpha_j)$. L'application $a_j\mapsto6a_j\pmod{q_j}$ est une bijection de $(\ZZ/q_j)^*$ (les $q_j$ sont premiers à $6$) qui préserve la contrainte $\sum_ja_j/q_j\in\ZZ$ dans les deux sens (si $\sum_j6a_j'/q_j\in\ZZ$, la somme $\sum_ja_j'/q_j$ a un dénominateur premier à $6$ et appartient à $\frac16\ZZ$, donc à $\ZZ$) ; elle permute donc $\mathcal P_y$, et je peux lire $E_j=E_h^+(\alpha_j)$. De plus $\mathcal P_y\subseteq\mathcal P(h)$ puisque $y\le h^4$. Par symétrie, $\sum wE_2E_3=\sum wE_1E_2=A^{\rm pair}$ ; avec le corollaire~\ref{cor:pair} et le lemme~\ref{lem:S},
+\[|M_3^{c,c'}(s)|\ll h\bigl(h^{1/2+\varepsilon}+(\ln h)^{11}\bigr)+(\ln\ln s)^4\ll s^{3/2+\varepsilon}.\qedhere\]
+\end{proof}
+\begin{remark}\label{rem:L1}
+La démonstration ne demande pas la borne du théorème~1.2 de \cite{K2} (somme sans ordre) ; elle utilise seulement la preuve du théorème~2.1 de \cite{K1}, sous la forme de la proposition~\ref{prop:K}.
+\end{remark}
+
+%=====================================================================
+\section{(L3) à partir de la borne absolue avec poids $3^{\omega}$}\label{sec:L3}
+\subsection{Fusion de deux fractions}
+Soit $\Pi_y=\prod_{5\le p\le y}\frac p{p-1}$ ($\ll\ln y$) et $g(r)=\prod_{p\mid r}\frac{3p-4}p<3^{\omega(r)}$, multiplicative.
+\begin{lemma}[fusion]\label{lem:fusion}
+Pour $\delta\in\mathbb Q/\ZZ$ de dénominateur $r$ (sans facteur carré, premiers dans $[5,y]$),
+\[\sum_{\substack{(q_2,a_2),(q_3,a_3)\\ a_2/q_2+a_3/q_3\equiv\delta\ (1)}}\frac1{\varphi(q_2)\varphi(q_3)}=\Pi_y\,\frac{g(r)}{\varphi(r)},\]
+la somme portant sur les $q_2,q_3\ge1$ sans facteur carré de facteurs premiers dans $[5,y]$ (le cas $q=1$, $a=0$ étant inclus, avec le poids $1$).
+\end{lemma}
+\begin{proof}
+Par le théorème chinois la somme est un produit sur les premiers de sommes locales sur les couples $(b_2,b_3)\in(\ZZ/p)^2$ de somme $\delta_p$ (composante $p$-adique de $\delta$), avec le poids $1$ si $b=0$ et $\frac1{p-1}$ sinon. Si $\delta_p=0$ : $1+(p-1)\frac1{(p-1)^2}=\frac p{p-1}$. Si $\delta_p\ne0$ : $2\cdot\frac1{p-1}+(p-2)\frac1{(p-1)^2}=\frac{3p-4}{(p-1)^2}$. Le produit vaut $\prod_{p\nmid r}\frac p{p-1}\prod_{p\mid r}\frac{3p-4}{(p-1)^2}=\Pi_y\prod_{p\mid r}\frac{3p-4}{p(p-1)}=\Pi_y\frac{g(r)}{\varphi(r)}$.
+\end{proof}
+
+\subsection{Sommes sur les quadruplets}
+Soit $\mathcal P_4(y)$ l'ensemble des quadruplets de fractions réduites $\alpha_j=a_j/q_j$ ($q_j>1$ sans facteur carré, premiers à $6$, facteurs premiers $\le y$, $\sum_j\alpha_j\in\ZZ$), de poids $w_4=\prod_{j=1}^4\varphi(q_j)^{-1}$. Je pose $E_j=E_h^+(\alpha_j)$, $E_{12}=E_h^+(\alpha_1+\alpha_2)$, $E_{23}=E_h^+(\alpha_2+\alpha_3)$ et $y\le h^4$.
+\begin{lemma}[quadruplets fusionnés]\label{lem:fus4}
+Soit $\{i,j,k,l\}=\{1,2,3,4\}$ et $\mathcal O=\{\alpha_k+\alpha_l\not\equiv0\}$. Alors, pour tout $\varepsilon>0$,
+\begin{gather*}\text{(a)}\ \sum_{\mathcal P_4(y)\cap\mathcal O}w_4E_iE_j\ \ll h^{1/2+\varepsilon},\qquad\text{(b)}\ \sum_{\mathcal P_4(y)\cap\mathcal O}w_4E_i\,E_h^+(\alpha_k+\alpha_l)\ \ll h^{1/2+\varepsilon},\\\text{(c)}\ \sum_{\mathcal P_4(y)\cap\mathcal O}w_4E_h^+(\alpha_k+\alpha_l)\ \ll(\ln h)^{12}.\end{gather*}
+\end{lemma}
+\begin{proof}
+À $(\alpha_i,\alpha_j)$ fixés, $\gamma=\alpha_k+\alpha_l\equiv-(\alpha_i+\alpha_j)$ est déterminé, et il est non nul sur $\mathcal O$ ; soit $r>1$ son dénominateur. Le lemme~\ref{lem:fusion} majore la somme des poids $\varphi(q_k)^{-1}\varphi(q_l)^{-1}$ sur les couples $(\alpha_k,\alpha_l)$ de somme $\gamma$ par $\Pi_yg(r)/\varphi(r)$ (en incluant $q_k=1$ ou $q_l=1$, ce qui ne fait qu'augmenter). Le triplet $(\alpha_i,\alpha_j,\gamma)$ est dans $\mathcal P(h)$ (dénominateurs $>1$, premiers $\le y\le h^4$, somme entière), avec le poids $w\,g(q_3)$ si je numérote $\gamma$ en troisième ; l'application $(\alpha_i,\alpha_j)\mapsto$ triplet est injective. Donc, pour $\Omega=w\,g(q_3)$,
+\[\text{(a)}\le\Pi_y\sum_{\mathcal P(h)}\Omega E_1E_2,\qquad\text{(b)}\le\Pi_y\sum_{\mathcal P(h)}\Omega E_1E_3,\qquad\text{(c)}\le\Pi_y\,S_g(3;3),\]
+(en notant $E_3=E(\gamma)$, et $E(-\gamma)=E(\gamma)$). Le lemme~\ref{lem:I} avec $\Lambda=\sqrt h$ donne $\sum\Omega E_1E_2\le A_g(h)/\sqrt h+8\sqrt h\,\max S_g$ et de même pour $E_1E_3$, d'où (a), (b) par la proposition~\ref{prop:K} (avec $G=g\le3^\omega$), le lemme~\ref{lem:S} et $\Pi_y\ll\ln y\ll\ln h$. Enfin (c) est le lemme~\ref{lem:S}.
+\end{proof}
+\begin{lemma}[sommes diagonales]\label{lem:diag}
+Pour $q>1$ : $\sum_{a\in(\ZZ/q)^*}E(a/q)^2\le6q\min(q,h)$ et $\sum_aE(a/q)\le2q(2+\ln h)$. Par conséquent, pour $y\le h^4$,
+\[D_2:=\sum_{q>1}\frac{\sum_aE(a/q)^2}{\varphi(q)^2}\ll h\ln h,\qquad D_1:=\sum_{q>1}\frac{\sum_aE(a/q)}{\varphi(q)^2}\ll(\ln h)^2,\qquad D_0:=\sum_{q>1}\frac1{\varphi(q)}\ll\ln h,\]
+et $\sum_{q>1}\varphi(q)^{-4}\sum_aE(a/q)^2\ll1$ (sommes sur les $q$ sans facteur carré de facteurs premiers dans $[5,y]$).
+\end{lemma}
+\begin{proof}
+Pour $1\le a<q$, $E(a/q)\le\min\bigl(h,\frac q{\min(a,q-a)}\bigr)$. Si $q\le h$ : $\sum_aE^2\le2q^2\sum_{k\ge1}k^{-2}\le6q^2$. Si $q>h$ : les $k\le q/h$ donnent $\le2(q/h)h^2$ et les $k>q/h$ donnent $\le2q^2/\lfloor q/h\rfloor\le4qh$. Pour la seconde, voir la preuve du lemme~\ref{lem:S}. Ensuite $\sum_qq/\varphi(q)^2\le\prod_{p\le y}(1+\frac p{(p-1)^2})\ll\ln y$, d'où $D_2\le6h\sum_qq/\varphi(q)^2\ll h\ln h$ ; de même pour $D_1,D_0$ ; et $\sum_q\varphi(q)^{-4}6q^2$ converge.
+\end{proof}
+\begin{proposition}\label{prop:L3}
+Pour tous $c,c'\in\{1,5\}$ et $\varepsilon>0$ : $M_4^{c,c'}(s)\ll_\varepsilon s^{5/2+\varepsilon}$. Autrement dit (L3) est vraie.
+\end{proposition}
+\begin{proof}
+Soit $s$ grand, $y=s^3\le h^4$. La troncature coûte $O(s^4(\ln\ln s)^4/y)=O(s(\ln\ln s)^4)$ (lemme~\ref{lem:zinf}). Comme au §\,\ref{sec:L2} (lemmes~\ref{lem:dual}, \ref{lem:roue}, $a_h\le2E_h^+$, bijection $a\mapsto6a$ de $\mathcal P_4(y)$, quatre motifs de classes intermédiaires),
+\[|M_4^{c,c'}(s)|\le C\,h\,B_4+O(s(\ln\ln s)^4),\qquad B_4=\sum_{\mathcal P_4(y)}w_4\,\Theta,\]
+\[\Theta=E_1E_4\bigl(E_{12}+\min(E_2,E_3)\bigr)+E_3E_{12}+E_3E_4+E_1E_2+E_2E_{12}+E_{23}(E_1+E_4)+E_{12}.\]
+Il suffit de montrer $B_4\ll_\varepsilon h^{3/2+\varepsilon}$ : alors $|M_4^{c,c'}|\ll s^{5/2+\varepsilon}$. Pour chaque produit de $\Theta$ je sépare le cas \emph{hors diagonale} (la paire à fusionner a une somme non nulle) et le cas \emph{diagonal}.
+
+\emph{Termes principaux hors diagonale} ($\alpha_2+\alpha_3\not\equiv0$, équivalent à $\alpha_1+\alpha_4\not\equiv0$). Comme $E_{12},\min(E_2,E_3)\le h$ : $\le2h\sum w_4E_1E_4\ll h^{3/2+\varepsilon}$ par le lemme~\ref{lem:fus4}(a) avec $(i,j)=(1,4)$.
+
+\emph{Termes d'ordre inférieur hors diagonale.} $E_3E_4$ : (a) avec la paire $(1,2)$ fusionnée ; $E_1E_2$ : (a) avec $(3,4)$ ; $E_3E_{12}$, $E_2E_{12}$ : (b) avec les paires $(1,2)$, $(3,4)$ (noter $\alpha_3+\alpha_4\equiv-(\alpha_1+\alpha_2)$) ; $E_{23}E_1$, $E_{23}E_4$ : (b) avec $(2,3)$ ; $E_{12}$ : (c). Chacun est $\ll h^{1/2+\varepsilon}$.
+
+\emph{Diagonale en $(2,3)$} ($\alpha_3=-\alpha_2$, $\alpha_4=-\alpha_1$ ; poids $w_4=\varphi(q_1)^{-2}\varphi(q_2)^{-2}$, $E_4=E_1$, $E_3=E_2$, $E_{23}=h$). Le terme principal y vaut $E_1^2(E_{12}+E_2)$. D'abord $\sum w_4E_1^2E_2=D_2D_1\ll h(\ln h)^3$. Ensuite, pour $E_1^2E_{12}$ : si $\alpha_2=-\alpha_1$ (tous les $q_j$ égaux) j'ai $E_{12}=h$ et la somme est $\le h\sum_q\varphi(q)^{-4}\sum_aE(a/q)^2\ll h$ ; sinon $E_1\le h$ donne $E_1^2E_{12}\le h\,E_1E_{12}$ et, comme $q_{12}:=\mathrm{den}(\alpha_1+\alpha_2)$ divise $\mathrm{ppcm}(q_1,q_2)$, $\varphi(q_{12})\le\varphi(q_1)\varphi(q_2)$, donc $w_4\le\varphi(q_1)^{-1}\varphi(q_2)^{-1}\varphi(q_{12})^{-1}$, qui est le poids du triplet $(\alpha_1,\alpha_2,-(\alpha_1+\alpha_2))\in\mathcal P(h)$ ; l'application vers ces triplets est injective, et la somme est $\le h\,A^{\rm pair}(h)\ll h^{3/2+\varepsilon}$ (corollaire~\ref{cor:pair}). Les deux termes $E_{23}E_1$ et $E_{23}E_4$ valent $hE_1$ sur cette diagonale : somme $\le h\,D_1D_0\ll h(\ln h)^3$.
+
+\emph{Diagonale en $(1,2)$} ($\alpha_2=-\alpha_1$, $\alpha_4=-\alpha_3$ ; $w_4=\varphi(q_1)^{-2}\varphi(q_3)^{-2}$, $E_{12}=h$, $E_2=E_1$, $E_4=E_3$). Les termes $E_3E_4$, $E_1E_2$, $E_3E_{12}$, $E_2E_{12}$, $E_{12}$ valent $E_3^2$, $E_1^2$, $hE_3$, $hE_1$, $h$ ; leurs sommes sont $D_0D_2$, $D_0D_2$, $hD_0D_1$, $hD_0D_1$, $hD_0^2$, toutes $\ll h(\ln h)^3$.
+
+Au total $B_4\ll_\varepsilon h^{3/2+\varepsilon}$.
+\end{proof}
+
+\subsection{Bilan}
+\begin{theorem}[(T) pour la roue idéale, à partir de résultats publiés]\label{thm:bilan}
+Admettons : (I) les énoncés des lemmes~2.12, 2.13, 2.16, 2.17 de \cite{K1} et la preuve du lemme~2.15 de \cite{K1} sous la forme utilisée à l'étape (d) de la proposition~\ref{prop:K} ; (II) l'énoncé (MV) de Montgomery--Vaughan. Alors, pour la roue idéale $\{5\le p\le y\}$,
+\[R(m)=\tfrac13\ln m+\tfrac13\ln(2\pi)+O\!\Bigl(\frac1{(\ln\ln y)^2}\Bigr).\]
+\end{theorem}
+\begin{proof}
+Les propositions~\ref{prop:L2} et~\ref{prop:L3} donnent (L2) et (L3) ; (MV) est (II) ; j'applique le théorème~\ref{thm:principal}.
+\end{proof}
+\begin{statut}[Statut du théorème~\ref{thm:bilan}]
+\textbf{Ce qui est ancré dans la littérature :} (I) et (II). Ce sont des énoncés publiés, dont je n'ai pas relu toutes les démonstrations (§\,\ref{sec:outils}, statut de lecture ; (MV) : énoncé confirmé chez Bloom--Kuperberg et Montgomery--Soundararajan, transposition à $B$ démontrée, original non relu ; association négative : énoncés de Joag-Dev--Proschan vérifiés).\\
+\textbf{Ce qui est de moi :} toute la chaîne qui va de (I), (II) à la formule : le calcul de variance de fenêtre (§\,\ref{sec:S}), l'amincissement (§\,\ref{sec:amincissement}), le passage fenêtre $\to$ rang (§\,\ref{sec:A}), la lecture pondérée de la preuve de Kuperberg (proposition~\ref{prop:K}, étape (d)), les lemmes de noyaux, de fusion et d'interpolation. Chaque étape a été refaite à la main et la plupart sont testées numériquement (§\,\ref{sec:num}), mais \emph{personne d'autre n'a relu cette chaîne} ; elle n'est pas à tenir pour validée avant qu'un spécialiste l'ait fait.
+\end{statut}
+

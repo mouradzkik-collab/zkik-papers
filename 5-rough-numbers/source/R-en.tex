@@ -1,0 +1,197 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\tolerance=1500 \emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Sing}{\mathfrak{S}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\cN}{\mathcal N}
+
+\begin{document}
+
+\title[Class bias of consecutive rough numbers]{Class bias of consecutive rough numbers}
+
+\author{Mourad Zkik}
+\address{Brussels, Belgium}
+\email{mourad.zkik@gmail.com}
+\date{25 December 2026}
+
+\subjclass[2020]{11N25, 11N35, 11N36, 11N05}
+\keywords{Rough numbers, fundamental lemma of the sieve, consecutive primes, Lemke Oliver--Soundararajan bias, primorial wheel}
+
+\begin{abstract}
+Let $\cN_y(x)$ be the set of integers in $(x,2x]$ with no prime factor $\le y$. I show that, if $\ln x\ge C_0\ln\ln y\cdot\ln y$, the $k$-point correlations of $\cN_y(x)$ in progressions to a fixed modulus, for $k\le C\ln\ln y$, are those of the ideal wheel of level $y$, with relative error $(\ln y)^{-B}$; this is a direct consequence of the fundamental lemma of the sieve. Using a Poisson-type bound for the tails of the wheel (large sieve, negative dependence and the Montgomery--Vaughan theorem on moments of reduced residues), I deduce that the correlation of the classes of two consecutive elements of $\cN_y(x)$ modulo $q$ is that of the wheel up to $O((\ln y)^{-2}\ln\ln y)$. Combined with the Lemke Oliver--Soundararajan bias for the ideal wheel, proved in related work, this gives for $q=3$ the bias $\frac13\ln m+\frac13\ln2\pi+O(m^{-1/2+\varepsilon})$, $m\asymp\ln y$, for actual integers and without any hypothesis on the primes. I explain why the condition $u=\ln x/\ln y\gg\ln\ln y$ cannot be brought down to fixed $u$ by these methods: for $u<2$ the rough numbers are exactly the primes.
+\end{abstract}
+
+\maketitle
+
+\section{Statements}\label{sec:enonces}
+
+I fix $q\ge3$, a non-principal character $\chi$ modulo $q$ of conductor $f$, $M=\operatorname{lcm}(2,q)$, $B=\{n:\gcd(n,M)=1\}$ and $q'=M/\varphi(M)$. For $x\ge y\ge2$,
+\[\cN_y(x)=\{n\in(x,2x]:\ p\nmid n\ \text{for every prime }p\le y\}.\]
+As soon as $y$ exceeds the prime factors of $M$, $\cN_y(x)\subset B$. I write $\rho_y=\prod_{p\le y,\,p\nmid M}(1-\frac1p)$, $L=1/\rho_y$ and $m=L-1$; by Mertens, $m\sim\e^\gamma\ln y/q'$. For a finite set $H$ of integers, $\nu_p(H)$ is the number of classes modulo $p$ that it occupies.
+
+The \emph{ideal wheel of level $y$} is the model in which one draws, for each prime $p\le y$, $p\nmid M$, an independent uniform residue $r_p$, and $n\in B$ \emph{survives} if it avoids all the classes $r_p$. By the Chinese remainder theorem, the probability that $n+H$ survives entirely, for $n+H\subset B$, is
+\[\prod_{p\le y,\,p\nmid M}\Bigl(1-\frac{\nu_p(H)}p\Bigr).\]
+For a set $X\subset B$ (the rough numbers, or the survivors of the wheel) and two consecutive elements $n<n^+$ of $X$, I put
+\[C_1^X=\operatorname{mean}_{n\in X}\operatorname{Re}\bigl[\chi(n)\overline{\chi(n^+)}\bigr],\qquad R^X_\chi=-C_1^X\,(2m+1),\]
+the mean being over $n\in(x,2x]$ for the rough numbers and over a period (Palm measure) for the wheel. For $q=3$, $-C_1$ is the probability that two consecutive elements lie in different classes modulo~$3$ minus the probability that they lie in the same class.
+
+\begin{theorem}[Hardy--Littlewood for rough numbers]\label{thm:HL}
+For all $B_1,C\ge1$ there is $C_0=C_0(B_1,C,M)$ such that, if $y\ge y_0$ and $\ln x\ge C_0\ln\ln y\cdot\ln y$, then for every class $a\bmod M$, every $k\le C\ln\ln y$ and every $H=\{h_1,\dots,h_k\}\subset[0,x]$ with $a+H\subset B$,
+\[\#\{n\in(x,2x]:\ n\equiv a\ (M),\ n+H\subset\cN_y\}=\frac xM\prod_{\substack{p\le y\\p\nmid M}}\Bigl(1-\frac{\nu_p(H)}p\Bigr)\bigl(1+O((\ln y)^{-B_1})\bigr),\]
+where ``$n+H\subset\cN_y$'' means that no $n+h_i$ has a prime factor $\le y$.
+\end{theorem}
+
+\begin{theorem}[transfer]\label{thm:transfert}
+There is $C_0=C_0(q)$ such that, if $\ln x\ge C_0\ln\ln y\cdot\ln y$ and $y\to\infty$,
+\[C_1^{\cN_y(x)}=C_1^{\rm wheel}(y)+O\bigl((\ln y)^{-2}\ln\ln y\bigr),\qquad\text{hence}\qquad R_\chi^{\cN_y(x)}=R_\chi^{\rm wheel}(y)+O\Bigl(\frac{\ln m}m\Bigr).\]
+\end{theorem}
+
+Besides the sieve, this theorem uses only the Montgomery--Vaughan statement \cite{MV} on moments of reduced residues in short intervals (see Remark~\ref{rem:MV}). Combined with the bias of the ideal wheel proved in \cite{ZkikT}, it gives:
+
+\begin{corollary}[bias of consecutive rough numbers]\label{cor:biais}
+For $q=3$, under the inputs used in \cite{ZkikT} (a weighted reading of a lemma of Kuperberg \cite{K1} and the statement of \cite{MV}), if $\ln x\ge C_0\ln\ln y\cdot\ln y$,
+\[R^{\cN_y(x)}=\tfrac13\ln m+\tfrac13\ln2\pi+O_\varepsilon\bigl(m^{-1/2+\varepsilon}\bigr),\qquad m=\frac1{\rho_y}-1\sim\frac{\e^\gamma}3\ln y .\]
+For general $q$, the same conclusion with $\frac1{q'}\bigl[\ln m+\ln\frac{2\pi q'}f\bigr]$ follows from the version of \cite{ZkikT} for an arbitrary modulus, which is only sketched there.
+\end{corollary}
+
+This is a statement about \emph{actual integers}, with no hypothesis on the primes. It covers $y$ up to $\exp(\ln x/(C_0\ln\ln x))$, i.e.\ sets of density $\asymp\ln\ln x/\ln x$: only a factor $\ln\ln x$ above the density of the primes. The constant $\frac13\ln2\pi$ is the one predicted by the Lemke Oliver--Soundararajan conjecture \cite{LOS} for consecutive primes. These authors noted that ``it should be possible'' to prove unconditional analogues of their Main Conjecture for numbers free of small prime factors \cite[§1]{LOS}; Corollary~\ref{cor:biais} is one, in the range $u\gg\ln\ln y$. The ideal wheel is the random sieve model of Banks, Ford and Tao \cite{BFT}, stopped at level~$y$.
+
+\section{Correlations of rough numbers: proof of Theorem~\ref{thm:HL}}
+
+\begin{lemma}[fundamental lemma of the sieve, {\cite[Lemma~6.8 and Theorem~6.9]{FIop}}]\label{lem:fund}
+Let $\kappa\ge1$, $z\ge2$, $D=z^s$ with $s\ge9\kappa+1$, $\mathcal P$ a set of primes $<z$, $P(z)$ their product, and $g$ multiplicative with $0\le g(p)<1$ and
+\[\prod_{\substack{w\le p<z\\p\in\mathcal P}}(1-g(p))^{-1}\le K\Bigl(\frac{\ln z}{\ln w}\Bigr)^\kappa\qquad(2\le w<z).\]
+If $\#\{n\in\mathcal A:d\mid n\}=g(d)X+r_d$ for $d\mid P(z)$, then
+\[\#\{n\in\mathcal A:(n,P(z))=1\}=X\prod_{p\in\mathcal P}(1-g(p))\bigl(1+O(\e^{9\kappa-s}K^{10})\bigr)+O\Bigl(\sum_{d\mid P(z),\,d<D}|r_d|\Bigr),\]
+with absolute constants.
+\end{lemma}
+I use this statement as quoted by Matomäki--Teräväinen (arXiv:2301.07679, Lemma~9.1) and Helfgott--Radziwiłł (arXiv:2103.06853, Lemma~3.4), who also apply it with a growing dimension $\kappa$. I have not reread the proof in \cite{FIop}.
+
+\begin{lemma}[dimension condition for $k$-tuples]\label{lem:dimk}
+Let $H$ have $k$ elements with $a+H\subset B$, and $g(p)=\nu_p(H)/p$ for $p\nmid M$. There is an absolute constant $c_0$ such that the condition of Lemma~\ref{lem:fund} holds with $\kappa=k$ and $K=\e^{c_0k}$.
+\end{lemma}
+\begin{proof}
+For $p\le2k$: $\nu_p\le p-1$ (otherwise the product over $p$ vanishes and there is nothing to prove), so $(1-g(p))^{-1}\le p$, and $\prod_{p\le2k}p\le\e^{2.1k}$ (Chebyshev). For $p>2k$: $\nu_p\le k\le p/2$, and $-\ln(1-\frac kp)\le\frac kp+\frac{k^2}{p^2}\le-k\ln(1-\frac1p)+\frac{k^2}{p^2}$, with $\sum_{p>2k}k^2/p^2\le k/2$. Finally, by Mertens, $\prod_{w\le p<z}(1-\frac1p)^{-1}\le\e^{c}\frac{\ln z}{\ln w}$ for an absolute constant $c$, which gives the factor $(\ln z/\ln w)^k$ up to $\e^{ck}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:HL}]
+I sieve $\mathcal A=\{n\in(x,2x]:n\equiv a\ (M)\}$ by the primes $p\le y$, $p\nmid M$, applied to the product $\prod_i(n+h_i)$: by the Chinese remainder theorem, $g(d)=\nu(d)/d$ with $\nu(d)=\prod_{p\mid d}\nu_p(H)$, $X=x/M$ and $|r_d|\le\nu(d)\le k^{\omega(d)}$. The primes $p\mid M$ are excluded from the start by $a+H\subset B$. If $H$ is not admissible ($\nu_p=p$ for some $p\le y$), both sides vanish for $x>y$. Otherwise I apply Lemmas~\ref{lem:fund} and~\ref{lem:dimk} with $\kappa=k$, $z=y+1$ and $s=(9+10c_0)k+B_1\ln\ln y$: the factor $\e^{9k-s}K^{10}$ is $(\ln y)^{-B_1}$. The remainder is at most $\sum_{d<D}k^{\omega(d)}\le D\prod_{p\le y}(1+\frac kp)\le y^s(2\ln y)^k$, and the main term is at least $\frac xM\e^{-c_0k}(\ln2/\ln y)^k$ (same lemma with $w=2$). Their ratio is $\le x^{-1/2}$ as soon as $s\ln y+O(k\ln\ln y)\le\frac12\ln x$, which $\ln x\ge C_0\ln\ln y\cdot\ln y$ ensures since $k\le C\ln\ln y$.
+\end{proof}
+
+\begin{remark}
+Brun's pure sieve, which truncates the inclusion--exclusion at the same rank $r\asymp(\ln\ln y)^2$ for all primes, gives the same statement under the stronger condition $\ln x\ge C_0(\ln\ln y)^2\ln y$, by an entirely elementary argument.
+\end{remark}
+
+\section{Tails of the wheel}\label{sec:W}
+
+In this section the wheel is that of level $y$ and modulus $M$, and $\rho_w=\prod_{p\le w,\,p\nmid M}(1-\frac1p)$. Let $x\in B$, $T$ the window of the $\ell$ elements of $B$ following $x$, $b$ the element of $B$ following $T$ (or $b=\emptyset$, with $\xi_\emptyset=1$), $\xi_n$ the survival indicator, $N_T$ the number of survivors in $T$, $X\le q'\ell+M$ the number of integers in the interval containing $T$, and $\Delta=X+2M$. By Mertens there is $c_0>0$ with $\rho_w\ge c_0q'/\ln w$ as soon as $w$ exceeds the primes of $M$. I assume $\Delta<y$.
+
+\textbf{The large primes} $p\in(\Delta,y]$: two points of $\{x\}\cup T\cup\{b\}$ are never congruent modulo $p$. Given that $x$ (and $b$) survive $p$, $r_p$ is uniform on the $p-1$ (resp.\ $p-2$) other classes; an element of $T$ is removed by $p$ with probability $1/(p-1)$ (resp.\ $1/(p-2)$), and two elements are never removed by the same $p$. I write $\pi_e=\prod_{\Delta<p\le y}(1-\frac1{p-e})$ ($e=1,2$); then $\pi_e\le\rho_y/\rho_\Delta$ and, if $\Delta\ge4$, $\pi_e\ge c_1\rho_y/\rho_\Delta$ with $c_1=\prod_{p\ge5}\bigl(1-\frac2{(p-1)(p-2)}\bigr)>0$.
+
+\begin{lemma}[large sieve]\label{lem:LS}
+Let $\mathcal I$ be an interval of $X\ge4$ integers and, for each prime $p\le\sqrt X$, a class $a_p\bmod p$. The number of integers of $\mathcal I$ avoiding all the classes $a_p$ is at most $4X/\ln X$.
+\end{lemma}
+\begin{proof}
+The large sieve inequality (Montgomery's form, constant $X+Q^2$) with $Q=\sqrt X$ and one class removed per prime gives the bound $(X+Q^2)/J$ with $J=\sum_{q\le Q}\mu^2(q)/\varphi(q)\ge\sum_{n\le Q}\frac1n\ge\ln Q$. Hence $\le2X/\ln\sqrt X=4X/\ln X$.
+\end{proof}
+
+\begin{lemma}[urns: negative dependence]\label{lem:occup}
+Let independent balls be given; ball $p$ falls into urn $t\in\mathcal U$ with probability $a_{p,t}$ ($\sum_ta_{p,t}\le1$, and it falls nowhere with the remaining probability). For every $S\subseteq\mathcal U$, $\Pb(\text{all urns of }S\text{ are occupied})\le\prod_{t\in S}\Pb(t\text{ occupied})$.
+\end{lemma}
+\begin{proof}
+Induction on $|S|$. Let $t_0\in S$ and $A$ the event ``all urns of $S\setminus\{t_0\}$ are occupied'', increasing in the occupation of the urns $\ne t_0$. Given that $t_0$ is empty, the balls stay independent and ball $p$ falls into $t\ne t_0$ with probability $a_{p,t}/(1-a_{p,t_0})\ge a_{p,t}$. Coupling: I draw each ball according to the initial law; if it falls into $t_0$, I redraw it according to the conditional law. The result follows the conditional law, and the set of occupied urns $\ne t_0$ contains that of the initial draw; hence $\Pb(A\mid t_0\text{ empty})\ge\Pb(A)$, i.e.\ $\Pb(A\cap\{t_0\text{ occupied}\})\le\Pb(A)\Pb(t_0\text{ occupied})$. Induction concludes.
+\end{proof}
+
+\begin{proposition}[moments]\label{prop:W1}
+There is $C_W=C_W(M)$ such that, for all $x$, $T$, $b$ and every $j\ge0$, $\E\bigl[\xi_x\xi_b\binom{N_T}j\bigr]\le\E[\xi_x\xi_b]\,(C_W\rho_y\ell)^j/j!$. In particular $\E[\xi_x\xi_b2^{N_T}]\le\E[\xi_x\xi_b]\e^{C_W\rho_y\ell}$.
+\end{proposition}
+\begin{proof}
+Let $T'\subseteq T$ be the set of elements avoiding the classes $r_p$ of the small primes $p\le\sqrt X$; I forget the primes in $(\sqrt X,\Delta]$, which only increases $N_T$. Then $N_T\le\sum_{t\in T'}\xi^{\rm g}_t$, where $\xi^{\rm g}$ is survival of the large primes. Given the small residues and the survival of $x$ and $b$, for $J\subseteq T'$ of size $j$, $\Pb(J\text{ survives the large primes})=\prod_{\Delta<p\le y}(1-\frac j{p-2})\le\pi_2^{\,j}$ (Bernoulli), so $\E[\binom{N_T}j\mid\cdots]\le\binom{|T'|}j\pi_2^{\,j}\le(|T'|\pi_2)^j/j!$. By Lemma~\ref{lem:LS}, $|T'|\le\min(\ell,4X/\ln X)$ for \emph{all} residues. If $X\ge X_0(M)$: $|T'|\pi_2\le\frac{4X}{\ln X}\cdot\frac{\rho_y\ln\Delta}{c_0q'}\le\frac{16}{c_0}\rho_y\ell$; otherwise $|T'|\pi_2\le\ell\rho_y/\rho_\Delta\le C(M)\rho_y\ell$. I integrate over the small residues and multiply by $\E[\xi_x\xi_b]$.
+\end{proof}
+
+\begin{proposition}[tail]\label{prop:W2}
+With $b=\emptyset$, $\ell\ge1$ and $\rho_\Delta\ell\ge1$, under the Montgomery--Vaughan statement (Remark~\ref{rem:MV}),
+\[\Pb(\xi_x=1,\ N_T=0)\le\rho_y\Bigl[\e^{-c_1\rho_y\ell/2}+\frac{2^9C_8}{\rho_\Delta(\rho_\Delta\ell)^{4}}\Bigr].\]
+\end{proposition}
+\begin{proof}
+This time the small primes are all those in $[3,\Delta]$; let $T'$ be the elements of $T$ surviving them, $N'=|T'|$, $\E N'=\rho_\Delta\ell$. We have $\xi_x=\xi_x^{\rm p}\xi_x^{\rm g}$ with independent factors, $\E\xi_x^{\rm g}=\rho_y/\rho_\Delta$. \emph{If $N'<\frac12\rho_\Delta\ell$}: by the moment inequality of order $8$, $\Pb(N'<\frac12\rho_\Delta\ell)\le2^9C_8(\rho_\Delta\ell)^{-4}$; I bound $\xi_x^{\rm p}\le1$ and multiply by $\rho_y/\rho_\Delta$. \emph{If $N'\ge\frac12\rho_\Delta\ell$}: given the small residues and $\xi^{\rm g}_x=1$, the large primes form the urn model (urns $=T'$, probabilities $1/(p-1)$); $N_T=0$ means that all urns of $T'$ are occupied, and Lemma~\ref{lem:occup} gives $\Pb\le(1-\pi_1)^{N'}\le\e^{-c_1\rho_y\ell/2}$. The contribution is $\le\E[\xi^{\rm p}_x]\cdot\frac{\rho_y}{\rho_\Delta}\e^{-c_1\rho_y\ell/2}=\rho_y\e^{-c_1\rho_y\ell/2}$.
+\end{proof}
+
+\begin{remark}[the Montgomery--Vaughan statement]\label{rem:MV}
+I use it in the following form: for $k\in\{4,8\}$, every $w$ and every $\ell\ge1$, the number $N_\ell$ of survivors of level $w$ among $\ell$ consecutive elements of $B$ satisfies $\E|N_\ell-\rho_w\ell|^k\le C_k(\rho_w\ell+(\rho_w\ell)^{k/2})$. It follows from the bound $M_k(Q,h)\ll_kQ(x+x^{k/2})$, $x=h\varphi(Q)/Q$, of \cite{MV}, as reported by Bloom--Kuperberg \cite{BK} and Montgomery--Soundararajan \cite{MS}, through the transfer to $B$ described in \cite{ZkikT}; I have not read the original.
+\end{remark}
+
+\section{The transfer: proof of Theorem~\ref{thm:transfert}}
+
+I put $\rho=\rho_y$, $L=1/\rho$, $\lambda_0=A_1\ln L$ with $A_1=6/c_1$, $D=\lceil\lambda_0/\rho\rceil$ (a number of elements of $B$), $K=\lceil\e^2C_W\lambda_0\rceil$ (even), and $B_1\ge C_WA_1+3$. The tuples that occur have $k\le K+3\ll\ln\ln y$ and diameter $\le q'D+M\ll\ln y\ln\ln y\le x$; Theorem~\ref{thm:HL} therefore applies to all of them, with relative error $L^{-B_1}$. I write $\xi_n$ for the indicator of $\cN_y(x)$ and $\xi^{\rm r}_n$ for that of the survivors of the wheel.
+
+\emph{(1) Writing.} For $n\in B$, let $b_k$ be the $k$-th element of $B$ after $n$ and $T_k=\{b_1,\dots,b_{k-1}\}$. Then
+\[\xi_n\operatorname{Re}[\chi(n)\overline{\chi(n^+)}]=\sum_{k=1}^Dg_k(n)\,\xi_n\xi_{b_k}\prod_{t\in T_k}(1-\xi_t)+\tau(n),\qquad|\tau(n)|\le\xi_n\prod_{t\in T_{D+1}}(1-\xi_t),\]
+where $g_k(n)=\operatorname{Re}[\chi(n)\overline{\chi(b_k)}]$ depends only on $(n\bmod M,k)$; likewise for the wheel.
+
+\emph{(2) Bonferroni.} For indicators, $\bigl|\prod_{t\in T}(1-\xi_t)-\sum_{J\subseteq T,|J|\le K}(-1)^{|J|}\xi_J\bigr|\le\sum_{|J|=K+1}\xi_J$, and $\prod_{t\in T}(1-\xi_t)\le\sum_{|J|\le K}(-1)^{|J|}\xi_J$ since $K$ is even.
+
+\emph{(3) Main terms.} After summing over $n\in(x,2x]$ (rough numbers) or taking expectations (wheel), the terms $\sum_{k\le D}\sum_{|J|\le K}(-1)^{|J|}g_k\,\xi_n\xi_{b_k}\xi_J$ are sums of correlations of at most $K+2$ points. By Theorem~\ref{thm:HL}, each equals, for the rough numbers, $x/M$ times that of the wheel up to a factor $1+O(L^{-B_1})$. The total discrepancy is therefore, per element of $B$, at most
+\[L^{-B_1}\sum_{k\le D}\sum_{j\le K}\E\Bigl[\xi^{\rm r}_n\xi^{\rm r}_{b_k}\binom{N_{T_k}}j\Bigr]\le L^{-B_1}\sum_{k\le D}\E[\xi^{\rm r}_n\xi^{\rm r}_{b_k}]\,\e^{C_W\rho k}\ll L^{-B_1}\rho\lambda_0L^{C_WA_1},\]
+by Proposition~\ref{prop:W1} and $\sum_{k\le D}\E[\xi^{\rm r}_n\xi^{\rm r}_{b_k}]\ll\rho^2D\ll\rho\lambda_0$. (For the last bound: $\E[\xi^{\rm r}_n\xi^{\rm r}_{n+h}]=\rho^2f(h)$ with $f(h)=C\prod_{p\mid h,\,p\nmid M}(1+\frac1{p-2})$, $C\le1$, and $f=C(1*\gamma)$ with $\gamma(d)=\mu^2(d)\prod_{p\mid d}\frac1{p-2}$ gives $\sum_{h\le H}f(h)\le H\sum_d\gamma(d)/d\ll H$.)
+
+\emph{(4) Bonferroni remainders.} For the wheel, by Proposition~\ref{prop:W1}, $\sum_{k\le D}\E[\xi_n\xi_{b_k}\binom{N_{T_k}}{K+1}]\ll\rho\lambda_0\bigl(\frac{\e C_W\lambda_0}{K+1}\bigr)^{K+1}\le\rho\lambda_0\e^{-K}\le\rho\lambda_0L^{-\e^2C_WA_1}$. For the rough numbers, the same remainder is a sum of correlations of $K+3$ points, equal to that of the wheel up to a factor $1+O(L^{-B_1})$.
+
+\emph{(5) Tail.} For the wheel, Proposition~\ref{prop:W2} with $\ell=D$ and $\Delta\asymp D$ (so $\rho_\Delta\asymp1/\ln\ln y$ and $\rho_\Delta D\gg\ln y$) gives $\E|\tau|\le\rho(L^{-3}+O((\ln\ln y)^5L^{-4}))$. For the rough numbers, the Bonferroni upper bound of even order $K$ for $\prod_{t\in T_{D+1}}(1-\xi_t)$ reduces $\sum_n|\tau(n)|$ to a sum of correlations of at most $K+1$ points, equal to that of the wheel, which is $\Pb(\xi^{\rm r}_n=1,N_{T_{D+1}}=0)$ plus a Bonferroni remainder bounded as in~(4), up to $O(L^{-B_1}\rho L^{C_WA_1})$.
+
+\emph{Boundary.} For $n$ within $q'D+M$ of $2x$, the element $n^+$ may exceed $2x$; there are $O(D)$ such $n$, a proportion $O(D/(\rho x))$, which is negligible.
+
+\emph{(6) Normalisation.} The number of rough numbers in $(x,2x]$ is $x\,\rho\,\varphi(M)M^{-1}(1+O(L^{-B_1}))$ (Theorem~\ref{thm:HL} with $k=1$), and the wheel has density $\rho$ in $B$. Dividing (3)--(5) by $\rho$, the difference between the two values of $C_1$ is $O(\lambda_0[L^{C_WA_1-B_1}+L^{-\e^2C_WA_1}]+L^{-3})=O(L^{-2}\ln L)$. Since $2m+1\asymp L\asymp\ln y$, the difference on $R_\chi$ is $O(\ln m/m)$. \qed
+
+\section{Measurements, and why $u$ cannot be fixed}
+
+\textbf{Measurements.} For $q=3$, I computed $R$ for the rough numbers among $T=10^9$ consecutive integers starting at $x\in\{10^9,10^{12},10^{15},10^{18}\}$, with $y\in\{10^3,\dots,10^6\}$, and the standard error over $10$ blocks. The reference is $R$ for the wheel of level $y$, measured directly in \cite{ZkikT}.
+\begin{table}[h]
+\centering\footnotesize
+\caption{Bias $R$ of consecutive $y$-rough numbers ($q=3$) against the wheel of level $y$.}\label{tab:rough}
+\input{t_rough_en.tex}
+\end{table}
+For $u=\ln x/\ln y\ge3.6$ the agreement is within $1.2\,\sigma$. At $u=3$ deviations of $0.004$ to $0.01$ appear ($3$ to $5\,\sigma$), and for $u\le2.5$ the deviations become clear, up to $u=2$ ($x=10^{12}$, $y=10^6$, almost the primes), where the density is $0.8906\approx\e^\gamma/2$ times that of the wheel and $R=1.271$ instead of $1.397$. The condition $u\gg\ln\ln y$ of the theorem is thus much stronger than what the measurements suggest at these heights.
+
+\textbf{At fixed $u$ the wheel formula is false.} By Buchstab's theorem, $\#\cN_y(x)\sim\e^\gamma\omega(u)\rho_yx$, where $\omega$ is Buchstab's function, and $\e^\gamma\omega(u)\ne1$ at fixed $u$; in the table, the measured density follows $\e^\gamma\omega(u)$. Heuristically, the deviation on $R$ is of order $\ln m\cdot|\omega(u)-\e^{-\gamma}|$, and $|\omega(u)-\e^{-\gamma}|$ decreases like $u^{-u(1+o(1))}$; for it to be $\ll m^{-1/2}$ one needs roughly $u\ln u\gg\ln\ln y$. The proved condition would thus be optimal up to a factor $\ln u$. Gorodetsky \cite{Gor24} obtains, for the variance of rough numbers in short intervals, a range of validity corresponding to the same scale; his statement does not concern the classes of consecutive rough numbers.
+
+\textbf{For $u<2$ the rough numbers are the primes.} If $y^2\ge2x$ (that is, $u\le2-\ln2/\ln y$), an integer in $(x,2x]$ with no prime factor $\le y$ is prime, since a composite one would have two prime factors $>y$, hence would be $>2x$. Any asymptotic for the bias of consecutive rough numbers at fixed $u\in(1,2)$ \emph{is} therefore the Lemke Oliver--Soundararajan conjecture for primes, and any asymptotic for their correlations contains the twin prime conjecture. This is why Corollary~\ref{cor:biais} cannot be brought down to fixed $u$ by sieve methods; for $2\le u<3$ the correlations involve products of two large primes, with the same parity barrier.
+
+\textbf{Related work.} Gafni and Tao \cite{GaTa}, extended by Uğurdoğan \cite{Ugu}, study rough numbers (in Erdős's sense) in gaps between consecutive primes. The Lemke Oliver--Soundararajan bias has been studied for other sequences, for example sums of two squares \cite{DDNS}. I have not found the statement of Corollary~\ref{cor:biais} in the literature, but my search was limited.
+
+\section*{Acknowledgements}
+Research, computation and writing were carried out with the assistance of AI tools (ChatGPT, OpenAI; Claude, Anthropic). This text has not yet been read by a specialist.
+
+\begin{thebibliography}{99}
+\bibitem{BK} T.\,F.\ Bloom, V.\ Kuperberg, \emph{Odd moments and adding fractions}, arXiv:2312.09021v2; Proc.\ London Math.\ Soc.\ 131 (2025), e70068.
+\bibitem{BFT} W.\ Banks, K.\ Ford, T.\ Tao, \emph{Large prime gaps and probabilistic models}, Invent.\ Math.\ (2023), doi:10.1007/s00222-023-01199-0.
+\bibitem{DDNS} C.\ David, L.\ Devin, J.\ Nam, J.\ Schlitt, \emph{Lemke Oliver and Soundararajan bias for consecutive sums of two squares}, arXiv:2105.05048.
+\bibitem{FIop} J.\ Friedlander, H.\ Iwaniec, \emph{Opera de Cribro}, Amer.\ Math.\ Soc.\ Colloquium Publ.\ 57, 2010.
+\bibitem{GaTa} A.\ Gafni, T.\ Tao, \emph{Rough numbers between consecutive primes}, arXiv:2508.06463 (2025).
+\bibitem{Gor24} O.\ Gorodetsky, \emph{The variance of integers without small prime factors in short intervals}, arXiv:2111.00853.
+\bibitem{K1} V.\ Kuperberg, \emph{Odd moments in the distribution of primes}, Algebra Number Theory 19 (2025), no.~4, 617--666.
+\bibitem{LOS} R.\,J.\ Lemke Oliver, K.\ Soundararajan, \emph{Unexpected biases in the distribution of consecutive primes}, Proc.\ Natl.\ Acad.\ Sci.\ USA 113 (2016), E4446--E4454.
+\bibitem{MS} H.\,L.\ Montgomery, K.\ Soundararajan, \emph{Primes in short intervals}, Comm.\ Math.\ Phys.\ 252 (2004), 589--617.
+\bibitem{MV} H.\,L.\ Montgomery, R.\,C.\ Vaughan, \emph{On the distribution of reduced residues}, Ann.\ of Math.\ (2) 123 (1986), 311--333.
+\bibitem{Ugu} B.\ Uğurdoğan, \emph{Multiplicity constants for rough numbers in prime gaps}, arXiv:2610.10582.
+\bibitem{ZkikT} M.\ Zkik, \emph{The Lemke Oliver--Soundararajan bias for the ideal wheel}, preprint, 2026.
+\end{thebibliography}
+\end{document}

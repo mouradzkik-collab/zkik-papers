@@ -1,0 +1,64 @@
+%=====================================================================
+\section{Vérifications numériques}\label{sec:num}
+Tous les programmes ont été écrits pour ce travail.
+
+\subsection{La roue idéale : simulation directe de $R(m)$}
+Pour chaque $y$, je tire une fois pour toutes un résidu uniforme pour chaque premier $5\le p\le y$ ; je crible ensuite $T=3\cdot10^8$ valeurs consécutives de $t$, c'est-à-dire $6\cdot10^8$ éléments consécutifs $6t+1$, $6t+5$ de $B$ ; je relève les parités de $\sigma$ entre survivants consécutifs et je forme $\Delta=\E(-1)^\sigma$, avec une erreur standard calculée sur $20$ blocs de la même réalisation (elle ne tient pas compte de la variabilité due au tirage des résidus des plus grands premiers). Puis $R=\Delta(2m+1)$, $m=1/\rho_y-1$ et $F(m)=\frac13\ln m+\frac13\ln2\pi$.
+\begin{table}[h]
+\centering\footnotesize
+\caption{Roue idéale : $R(m)$ mesuré contre $F(m)$ ; $e=R-F$.}\label{tab:mc}
+\begin{tabular}{rrrrrrrr}
+\toprule $y$ & $m$ & survivants & $\Delta$ & $R$ & $F(m)$ & $e$ & $e\,m/\ln m$\\\midrule
+$10^3$ & $3{,}1170$ & $1{,}46\cdot10^8$ & $0{,}160569\pm0{,}000062$ & $1{,}1616\pm0{,}0005$ & $0{,}9916$ & $0{,}1700$ & $0{,}466$\\
+$10^4$ & $4{,}4748$ & $1{,}10\cdot10^8$ & $0{,}127050\pm0{,}000073$ & $1{,}2641\pm0{,}0007$ & $1{,}1121$ & $0{,}1520$ & $0{,}454$\\
+$10^5$ & $5{,}8372$ & $8{,}78\cdot10^7$ & $0{,}105669\pm0{,}000123$ & $1{,}3393\pm0{,}0016$ & $1{,}2007$ & $0{,}1386$ & $0{,}459$\\
+$10^6$ & $7{,}2025$ & $7{,}31\cdot10^7$ & $0{,}090662\pm0{,}000150$ & $1{,}3966\pm0{,}0023$ & $1{,}2708$ & $0{,}1259$ & $0{,}459$\\
+$10^7$ & $8{,}5693$ & $6{,}27\cdot10^7$ & $0{,}079826\pm0{,}000082$ & $1{,}4479\pm0{,}0015$ & $1{,}3287$ & $0{,}1192$ & $0{,}476$\\
+$10^8$ & $9{,}9362$ & $5{,}49\cdot10^7$ & $0{,}071450\pm0{,}000105$ & $1{,}4913\pm0{,}0022$ & $1{,}3780$ & $0{,}1133$ & $0{,}490$\\\bottomrule
+\end{tabular}
+\end{table}
+
+Lecture : l'écart $e$ décroît de $0{,}170$ à $0{,}113$ ; sur cette plage il vaut $0{,}46$ à $0{,}49$ fois $\ln m/m$, mais ce rapport n'est pas constant (remarque~\ref{rem:plafond}). Si la constante était $\frac13\ln2\pi+\kappa$ avec $\kappa\ne0$, $e(m)$ tendrait vers $-\kappa$ ; les données sont compatibles avec $\kappa=0$ mais, sur $m\le10$, ne la démontrent pas. Elles confirment le terme en $\frac13\ln m$.
+
+\subsection{Proposition S}
+$T(X)$ a été recalculé \emph{directement} à partir de sa définition ($C=0{,}880215754$, $F$ obtenu par crible) et comparé à $-\frac16[\ln X+\gamma+\ln2\pi-4]$ :
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Écart $T(X)-T_{\rm prédit}(X)$ (proposition~\ref{prop:S}).}\label{tab:S}
+\begin{tabular}{rrrrrrr}
+\toprule $X$ & $10^2$ & $10^3$ & $10^4$ & $10^5$ & $10^6$ & $10^7$\\\midrule
+écart & $-8{,}9\cdot10^{-4}$ & $+1{,}85\cdot10^{-3}$ & $-2{,}27\cdot10^{-4}$ & $+5{,}1\cdot10^{-6}$ & $-2{,}6\cdot10^{-6}$ & $+6{,}1\cdot10^{-7}$\\\bottomrule
+\end{tabular}
+\end{table}
+
+À $X=10^7$, $R_{\rm f}-\frac13\ln X=0{,}471696$ pour $c_{\rm f}=0{,}471698$ prédit. L'erreur observée décroît bien plus vite que la borne démontrée $X^{-1/4}$.
+
+\subsection{Lemmes de noyaux, d'interpolation, de fusion, énoncé (A)}
+\begin{table}[h]
+\centering\footnotesize
+\caption{Autres contrôles.}\label{tab:autres}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{8.8cm}>{\raggedright\arraybackslash}p{3.3cm}}
+\toprule Objet & Test & Résultat\\\midrule
+Lemme~\ref{lem:K} (trois fréquences) & noyau exact, $h\in\{16,64,257,1000\}$, $4\cdot10^4$ tirages chacun (dont fréquences proches de $0$ et de rationnels) & $\max|K|/\bigl(h(E_1E_2+E_2E_3)\bigr)=0{,}153$ (borne : $8$)\\
+Lemme~\ref{lem:I} & inégalité terme à terme sur les mêmes tirages & $\max\mathrm{gauche/droite}=0{,}25\le1$\\
+Lemme~\ref{lem:K4} & récurrence exacte, $h\in\{64,128,512\}$, quatre familles de fréquences ($\sum\alpha_j\in\ZZ$), $2\cdot10^4$ tirages chacune & $\max|K_4|/\mathrm{borne}=0{,}062$ (borne : $1$)\\
+Lemme~\ref{lem:roue} (noyau de la roue) & somme exacte sur $n_j\equiv c_j\pmod6$, $k=3,4$, tous les motifs de classes, $s\in\{61,200,601,1003\}$, $3000$ à $6000$ tirages par motif, cinq familles de fréquences ($\sum\alpha_j\in\ZZ$) & $\max|K_B|/\mathrm{borne}=0{,}069$ ($k=3$), $0{,}026$ ($k=4$) (borne : $1$)\\
+Proposition~\ref{prop:K}, étape~(d) & somme exacte $\sum_aF\,F\,F$ pour $gx\ge h$ fixés, $h\in\{8,16,64\}$, $41$ quadruplets $(g,x,y,z)$ premiers entre eux deux à deux avec solutions, comparée à $h\ln h\,g^2xyz$ & $\max$ rapport $=5{,}64$\\
+Fusion (lemme~\ref{lem:fusion}) & arithmétique rationnelle exacte, premiers $\{5,7,11,13\}$, $5005$ valeurs de $\delta$ & écart relatif $=0$\\
+Énoncé (A), $z=349$ & $8{,}56\cdot10^7$ survivants, $d(K)=(v_K-v_{\rm fen}(K/\rho))/\rho$ & $0{,}0859$ ($K=10$), $0{,}0375$ (40), $0{,}0194$ (80), $0{,}0065$ (150), $0{,}0057$ (300), $0{,}0008$ (600), $-0{,}0007$ (1000) ; bruit $\approx10^{-3}$\\\bottomrule
+\end{tabular}
+\end{table}
+Ces tests vérifient des \emph{inégalités} et des \emph{identités} ; aucun ne démontre un énoncé asymptotique. En particulier, la croissance en $h$ des sommes duales (proposition~\ref{prop:K}) ne se teste pas à $q$ fixé : les sommes saturent.
+
+%=====================================================================
+\section{Points à confirmer}\label{sec:reste}
+\begin{enumerate}
+\item \textbf{Proposition~\ref{prop:K} : vérifiée par lecture du lemme~2.15 et du recouvrement de \cite{K1} (§\,\ref{sec:outils}).} Une confirmation par l'autrice resterait utile ; question précise : \emph{``In the proof of Lemma 2.15, the bound for the inner sum over $(a_1,a_2,a_3)$ depends only on $(g,x,y,z)$; hence any weight depending only on $(g,x,y,z)$, e.g.\ $3^{\omega(gxyz)}$, can be inserted in $T_1$, and $T_2,T_3$ are supported on $g,x,y,z<h$. Is that correct, and is the covering of Section~2 compatible with such a symmetric weight?''}
+\item \textbf{(MV) : vérifié, original toujours non lu.} L'énoncé de Montgomery--Vaughan est rapporté de façon concordante par deux sources indépendantes : pour tout entier $k\ge1$ fixé, $M_k(q,h)=\sum_{n=1}^{q}\bigl(\#\{n\le m<n+h:\gcd(m,q)=1\}-\frac{\varphi(q)}qh\bigr)^k\ll_k q\bigl(x+x^{k/2}\bigr)$ avec $x=\frac{\varphi(q)}qh$, uniformément en $q$ \cite{BK} ; et $m_k(q;h)=q(\varphi(q)/q)^kV_k(q;h)$ (lemme~2 de \cite{MV}) avec $V_k\ll_k(hq/\varphi(q))^{k/2}$ à un facteur $1+O(h^{-1/(7k)}(q/\varphi(q))^{2^k+k/2})$ près \cite{MS}. \emph{Transposition à $B$.} Soit $q=6P_z$, $P_z=\prod_{5\le p\le z}p$. Par le théorème chinois, la roue idéale de niveau $z$ est la loi de $n$ uniforme modulo $q$, conditionnée à $n\in B$ ; un élément de $B$ survit si et seulement s'il est premier à $q$, et $\rho_z=3\varphi(q)/q$. Pour un départ $b\in B$ de classe $r\in\{1,5\}$ modulo $6$, les $\ell$ éléments consécutifs de $B$ à partir de $b$ forment exactement les entiers premiers à $6$ d'un intervalle $[b,b+h_r)$, où $h_r$ ne dépend que de $r$ et de $\ell$, avec $|h_r-3\ell|\le2$. Donc $N_\ell=\#\{m\in[b,b+h_r):\gcd(m,q)=1\}$. Les départs dans $B$ forment un tiers des $n$ modulo $q$ et les termes sont positifs ($k$ pair), donc $\E\bigl[|N_\ell-\frac{\varphi(q)}qh_r|^k\bigr]\le3\,M_k(q,h_r)/q\ll_k x+x^{k/2}$, où $x=\frac{\varphi(q)}qh_r=\rho_z\ell+O(\rho_z)$. Enfin $|\rho_z\ell-\frac{\varphi(q)}qh_r|\le\rho_z\le\rho_z\ell$, et $(a+b)^k\le2^{k-1}(a^k+b^k)$ donne (MV) pour $k=4$ et $8$, avec une constante absolue. Ce qui reste : l'original \cite{MV} n'a pas été relu ; l'énoncé utilisé est celui des deux sources citées.
+\item \textbf{Relecture externe des §\,\ref{sec:amincissement}, \ref{sec:S}, \ref{sec:A}, \ref{sec:compo} et~\ref{sec:v3}.} Ce sont des calculs, tous refaits ici ; les propositions~S et~S$'$ et les identités du lemme~\ref{lem:ident} sont ce qu'un relecteur contrôlera en premier.
+\item \textbf{Section~\ref{sec:Tchi}.} La transposition à un module quelconque n'est qu'esquissée ici ; les configurations de fusion modulo $M\ge10$ sont le point à vérifier.
+\item \textbf{Ce que je peux affirmer aujourd'hui.} (T) pour la roue idéale est démontrée \emph{sur le papier}, à partir de résultats publiés, par une chaîne que personne d'autre n'a vérifiée. Rien n'est dit des nombres premiers eux-mêmes. « Preuve complète sous réserve de relecture » est l'énoncé exact.
+\end{enumerate}
+\textbf{Pourquoi les voies élémentaires ne suffisent pas.} Le terme qui résiste est $\sum_j(-1)^jV_jx^j$ : la somme alternée est de taille $o(J'^{\,m-2})$ alors que ses termes valent chacun jusqu'à $J'^{\,m-2}$. Le noyau ordonné perd un facteur $h$ si je majore la fréquence médiane par $h$, et la borne triviale de la somme duale à quatre fractions perd exactement une puissance de $\ln$ à cause de la diagonale ; le gain demandé n'est que de puissances de $\ln\ln y$, mais il est de nature arithmétique (caractère modulo $3$ contre série singulière) et exige des bornes duales absolues à trois fractions, d'où le recours à \cite{K1}.
+

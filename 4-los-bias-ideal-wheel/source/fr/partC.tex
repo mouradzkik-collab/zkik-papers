@@ -1,0 +1,187 @@
+%=====================================================================
+\section{Passage de la fenêtre au rang : l'énoncé (A)}\label{sec:A}
+C'est la seule section où interviennent (L2), (L3) et (MV). Le niveau $z=(\ln y)^3$ est fixé ; je note
+\[\rho=\rho_z,\quad\theta=\frac{\rho_y}{\rho_z},\quad t=-\ln(1-\theta),\quad x=(1-\theta)^{\rho}=\e^{-t\rho},\quad J'=\frac1{\rho t}\quad(\text{donc }x^j=\e^{-j/J'}),\]
+et $J'=J_0(1+O(\theta))$ avec $J_0=1/\rho_y\asymp\ln y$.
+
+\subsection{Les objets et l'énoncé}
+Sous la mesure de Palm de niveau $z$ en un élément $b_0\in B$ (moyenne des deux classes), je note $b_j$ le $j$-ième élément de $B$ après $b_0$, $h_j=b_j-b_0=3j+\delta_j$ ($\delta_j=0$ si $j$ pair, $\pm1$ si $j$ impair), $s_j=\ind[b_j\in S_z]$, $N_j=\sum_{0<i<j}s_i$, $\lambda_j=\rho j$ et
+\[Y_j=1+N_j-\lambda_j,\qquad p_j=\Pb^0(s_j=1)=\rho\,\bar f(j),\qquad \bar f(j)=\tfrac12\bigl(f(h_j^{(1)})+f(h_j^{(5)})\bigr)\]
+(lemme~\ref{lem:paires} ; l'exposant est la classe de départ). La variance de fenêtre exacte du §\,\ref{sec:S}, prolongée aux $X$ réels, est
+\[v_{\rm fen}(X)=1-\rho+2\rho\sum_{j\ge1}(-1)^j\bigl(\bar f(j)-1\bigr)\Bigl(1-\frac jX\Bigr)^{\!+}=1-\rho\,R_{\rm f}(X),\]
+et je pose $d(K)=\bigl(v_K-v_{\rm fen}(K/\rho)\bigr)/\rho$ : écart entre la variance de $K$ survivants consécutifs et celle d'une fenêtre de $K/\rho$ éléments de $B$.
+\begin{proposition}[énoncé (A)]\label{prop:A}
+Soient $K_0=\lceil\theta^{-1/2}\rceil$ et $K_1=\lfloor\rho z/3\rfloor$. Sous (L2), (L3), (MV),
+\[\sum_{K_0<K\le K_1}P(K)\,d(K)=O\Bigl(\frac{(\ln\ln y)^{5/4}}{(\ln y)^{1/4}}\Bigr)\qquad(y\to\infty).\]
+\end{proposition}
+Le plan : trois lemmes élémentaires uniformes en $z$ (§\,\ref{ssec:elem}), deux identités exactes à $3$ et $4$ points (§\,\ref{ssec:ident}), la décomposition centrée (§\,\ref{ssec:centre}), puis les trois termes $E_3$ (moments), $E_1$ (ordre~$3$, (L2)) et $E_2$ (ordre~$4$, (L3)) (§§\,\ref{ssec:E3}--\ref{ssec:E2}) et la conclusion (§\,\ref{ssec:concl}).
+
+\subsection{Trois lemmes élémentaires, uniformes en $z$}\label{ssec:elem}
+\begin{lemma}[sommes de $f$]\label{lem:f}
+Il existe $C$ absolu tel que, pour tout $z\ge5$, tout $Y\ge3$ et toute classe $r\in\{0,2,4\}$ modulo $6$,
+\[\Bigl|\sum_{0<u\le Y,\ u\equiv r\,(6)}\bigl(f(u)-1\bigr)\Bigr|\le C\ln Y,\qquad \sum_{0<u\le Y,\ u\equiv r\,(6)}f(u)\le C\,Y,\qquad f(u)\le C\ln z.\]
+Conséquences : $\bigl|\sum_{j\le n}(-1)^j(\bar f(j)-1)\bigr|\le C'\ln(n+2)$, $\ \sum_{j\le n}\bar f(j)\le C'n$, et $\ \bigl|\sum_{j\ge1}(-1)^j(\bar f(j)-1)x^j\bigr|\le C''\ln(J'+2)$.
+\end{lemma}
+\begin{proof}
+J'écris $f(u)=C_z\sum_{d\mid u}\gamma(d)$, $\gamma(d)=\mu^2(d)\prod_{p\mid d}\frac1{p-2}$, $d$ parcourant les entiers premiers à $6$ dont tous les facteurs premiers sont $\le z$, et $C_z=\prod_{5\le p\le z}(1-(p-1)^{-2})\le1$ (lemme~\ref{lem:paires}). Pour $d$ premier à $6$, le nombre de $u\le Y$, $u\equiv r\ (6)$, $d\mid u$ vaut $\frac Y{6d}+\vartheta_d$ avec $|\vartheta_d|\le1$ si $d\le Y$ et vaut $0$ si $d>Y$. Donc
+\[\sum_{u\le Y,\,u\equiv r}f(u)=\frac Y6\,C_z\sum_{d\le Y}\frac{\gamma(d)}d+O\Bigl(\sum_{d\le Y}\gamma(d)\Bigr).\]
+Par \eqref{eq:locale}, $C_z\sum_d\gamma(d)/d=1$ (somme sur tous les $d$) ; donc le premier terme vaut $\frac Y6-\frac Y6C_z\sum_{d>Y}\gamma(d)/d$. Le nombre des $u\le Y$ de la classe est $\frac Y6+O(1)$. Il reste à majorer deux quantités. (i) $\sum_{d\le Y}\gamma(d)\le\prod_{5\le p\le Y}(1+\frac1{p-2})\ll\ln Y$. (ii) Par la méthode de Rankin avec $\delta=1/\ln Y$ :
+\[\sum_{d>Y}\frac{\gamma(d)}d\le Y^{-1+\delta}\sum_d\gamma(d)d^{-\delta}\le\e\,Y^{-1}\prod_{5\le p\le z}\Bigl(1+\frac{p^{-\delta}}{p-2}\Bigr)\ll Y^{-1}\ln Y,\]
+car $\sum_{p\le Y}\frac1{p-2}=\ln\ln Y+O(1)$ et $\sum_{p>Y}p^{-1-\delta}\ll1$ (comparaison avec $\int_Y^\infty\frac{\mathrm dv}{v^{1+\delta}\ln v}\le\frac{Y^{-\delta}}{\delta\ln Y}=\e^{-1}$). Les trois bornes en résultent ; la dernière vient de $f(u)\le\prod_{5\le p\le z}(1+\frac1{p-2})\ll\ln z$.
+
+Pour les conséquences : $h_j=3j$ ou $3j\pm1$, de sorte que $\sum_{j\le n}(-1)^j(f(h_j)-1)$ est la différence entre une somme sur une classe $0$ et une somme sur une classe $\pm2$ modulo $6$, jusqu'à $Y=3n+1$ ; je moyenne sur la classe de départ. Pour la dernière, sommation d'Abel : si $S_n=\sum_{j\le n}(-1)^j(\bar f(j)-1)$, alors $\sum_j(-1)^j(\bar f(j)-1)x^j=(1-x)\sum_nS_nx^n$, de module $\le C(1-x)\sum_n\ln(n+2)x^n\le C\ln\bigl(\frac1{1-x}+2\bigr)$ (Jensen), et $\frac1{1-x}\le2J'$.
+\end{proof}
+
+\begin{lemma}[niveau $z$ contre niveau $\infty$]\label{lem:zinf}
+Soient $5\le s<z$ et $H\subset[0,s]\cap\ZZ$, $|H|=m\le4$. Notons $\Sing_0^{(z)}$ le cumulant construit avec les premiers $5\le p\le z$ et $\Sing'_0$ celui de niveau $\infty$. Alors
+\[\bigl|\Sing_0^{(z)}(H)-\Sing'_0(H)\bigr|\le C\,\frac{(\ln\ln(s+3))^{4}}{z},\qquad\bigl|\Sing_0^{(z)}(H)\bigr|\le C(\ln z)^m.\]
+\end{lemma}
+\begin{proof}
+Pour $J\subseteq H$, $|J|=k$, aucune différence non nulle des éléments de $J$ n'est divisible par un $p>z>s$ : $\nu_p(J)=k$, et $\Sing'(J)=\Sing^{(z)}(J)\,c_k(z)$ avec $c_k(z)=\prod_{p>z}(1-\frac kp)(1-\frac1p)^{-k}$. Comme $\ln\bigl[(1-\frac kp)(1-\frac1p)^{-k}\bigr]=-\frac{k(k-1)}{2p^2}+O(k^3p^{-3})$, j'ai $|\ln c_k(z)|\le k^2\varepsilon_2\ll1/z$. Ensuite $\Sing'(J)\ll(\ln\ln(s+3))^k$ : les premiers qui ne divisent aucune différence ont un facteur $1+O(k^2p^{-2})$ de produit borné, et ceux qui en divisent au moins une sont au plus $\ll\ln s/\ln\ln s$, de facteur $\le(1-\frac1p)^{-k}$, de produit $\ll(\ln\ln s)^k$ (Mertens). Donc $|\Sing_0^{(z)}(H)-\Sing_0'(H)|\le\sum_{J\subseteq H}\Sing'(J)\,|c_{|J|}(z)^{-1}-1|\ll(\ln\ln s)^4/z$. Enfin $0<\Sing^{(z)}(J)\le\prod_{5\le p\le z}(1-\frac1p)^{-|J|}\ll(\ln z)^{|J|}$ et $\Sing_0^{(z)}$ est une somme de $2^m$ telles quantités.
+\end{proof}
+
+\begin{lemma}[identité de Fejér pour les sommes ordonnées]\label{lem:fejer}
+Soit $m\in\{3,4\}$, $c\in\{1,5\}$ une classe de départ et $\tau=3J'$. Pour $\Sing'_0$ de niveau $\infty$, soit $V_m^{(c)}(h)=\sum\Sing'_0(0,t_1,\dots,t_{m-2},h)$, somme sur les $0<t_1<\dots<t_{m-2}<h$ de $B-c$. Avec $h_j=3j+\delta_j$,
+\[\sum_{j\ge1}(-1)^jV_m^{(c)}(h_j)\,x^j=\sum_{c'\in\{1,5\}}\frac{\e^{(\delta+c)/\tau}\bigl(1-\e^{-6/\tau}\bigr)}{\tau}\int_0^\infty M_m^{c,c'}(s)\,\e^{-s/\tau}\,\mathrm ds,\]
+où $\delta=\delta(c,c')\in\{0,\pm1\}$ est tel que $h_j=3j+\delta$ pour les $j$ qui mènent de la classe $c$ à la classe $c'$, et $M_m^{c,c'}(s)=\sum\chi(n_1)\chi(n_m)\Sing'_0(n_1,\dots,n_m)$ (somme sur $n_1<\dots<n_m\le s$ dans $B$, $n_1\equiv c$, $n_m\equiv c'$ modulo $6$). En particulier, sous (L2), $\sum_{j\ge1}(-1)^jV_3^{(c)}(h_j)x^j\ll_\varepsilon J'^{\,1/2+\varepsilon}$ ; sous (L3), $\sum_{j\ge1}(-1)^jV_4^{(c)}(h_j)x^j\ll_\varepsilon J'^{\,3/2+\varepsilon}$.
+\end{lemma}
+\begin{proof}
+Par invariance par translation de $\Sing'_0$,
+\[M_m^{c,c'}(s)=\chi(c)\chi(c')\sum_{n_1\equiv c\,(6),\,n_1\ge0}\ \sum_{h\equiv c'-c\,(6)}V_m^{(c)}(h)\,\ind[n_1+h\le s].\]
+Or $\int_0^\infty\ind[n_1+h\le s]\,\e^{-s/\tau}\mathrm ds=\tau\,\e^{-(n_1+h)/\tau}$ et $\sum_{n_1\equiv c\,(6),\,n_1\ge0}\e^{-n_1/\tau}=\e^{-c/\tau}/(1-\e^{-6/\tau})$. Donc
+\[\int_0^\infty M_m^{c,c'}(s)\e^{-s/\tau}\mathrm ds=\chi(c)\chi(c')\,\frac{\tau\,\e^{-c/\tau}}{1-\e^{-6/\tau}}\sum_hV_m^{(c)}(h)\,\e^{-h/\tau}.\]
+Par \eqref{eq:chib}, $(-1)^j=\chi(c)\chi(c')$ pour les $j$ de la paire $(c,c')$ ; enfin $x^j=\e^{-j/J'}=\e^{\delta/\tau}\e^{-h_j/\tau}$. D'où l'identité. Pour la majoration, (L2) donne $|M_3^{c,c'}(s)|\ll s^{3/2+\varepsilon}$ et (L3) donne $|M_4^{c,c'}(s)|\ll s^{5/2+\varepsilon}$ ; $\int_0^\infty s^a\e^{-s/\tau}\mathrm ds=\Gamma(a+1)\tau^{a+1}$ ; et $\e^{(\delta+c)/\tau}(1-\e^{-6/\tau})/\tau\ll\tau^{-2}$. Donc la somme est $\ll\tau^{-2}\tau^{5/2+\varepsilon}=\tau^{1/2+\varepsilon}$ pour $m=3$ et $\ll\tau^{-2}\tau^{7/2+\varepsilon}=\tau^{3/2+\varepsilon}$ pour $m=4$.
+\end{proof}
+\begin{remark}
+La restriction des classes des deux extrémités est essentielle : sans elle, les facteurs $\e^{-c/\tau}$ dépendraient de la forme du quadruplet et l'erreur relative $O(1/J')$ sur une somme non signée de taille $J'^3$ ne serait pas $o(J'^2)$. C'est pourquoi (L2) et (L3) sont énoncées avec $n_1\equiv c$ et $n_m\equiv c'$.
+\end{remark}
+
+\subsection{Deux identités exactes}\label{ssec:ident}
+Pour un survivant en $b_0$ et en $b_j$, notons $T_j=B\cap(b_0,b_j)$ ($|T_j|=j-1$), identifié à ses distances à $b_0$, $f=f(h_j)$, et pour $t,t_1,t_2\in T_j$ (niveau $z$)
+\[u_t=\Sing_3(0,t,h_j)-f,\quad Q_j=\sum_{t}u_t,\quad v(t_1,t_2)=\Sing_4(0,t_1,t_2,h_j)-f-u_{t_1}-u_{t_2},\quad V_j=\sum_{t_1<t_2}v(t_1,t_2),\]
+où $\Sing_k(J)=\prod_{p\le z}(1-\nu_p(J)/p)(1-1/p)^{-k}$ : $\Pb(\text{tous les points de }J\text{ survivent})=\rho^{k}\Sing_k(J)$ (§\,\ref{sec:cadre}).
+\begin{lemma}[identités à $3$ et $4$ points]\label{lem:ident}
+Avec les notations ci-dessus, en moyennant sur la classe de départ,
+\[p_j\,\E[Y_j\mid b_0,b_j]=(1-\rho)\rho f+\rho^2Q_j,\qquad p_j\,\E[Y_j^2\mid b_0,b_j]=(1-\rho)\rho f\bigl[\rho(j-1)+1-\rho\bigr]+\rho^2(3-4\rho)Q_j+2\rho^3V_j .\]
+De plus $u_t=(f(t)-1)+(f(h_j-t)-1)+\Sing_0(0,t,h_j)$ et $v(t_1,t_2)=\Sing_0(t_1,t_2)+\Sing_0(0,t_1,t_2)+\Sing_0(t_1,t_2,h_j)+\Sing_0(0,t_1,t_2,h_j)$.
+\end{lemma}
+\begin{proof}
+Posons $P_t=\Pb(t\text{ survit}\mid b_0,b_j\text{ survivent})=\rho\Sing_3(0,t,h_j)/f=\rho+\rho u_t/f$ et $P_{t_1t_2}=\rho^2\Sing_4/f=\rho^2(f+u_{t_1}+u_{t_2}+v)/f$. Alors $\E N=\sum_tP_t=\rho(j-1)+\rho Q/f$, d'où $\E Y=(1-\rho)+\rho Q/f$ ; en multipliant par $p_j=\rho f$ : $p_j\E Y=\rho f(1-\rho)+\rho^2Q$. Pour la variance, $\Var N=\E N+2\sum_{t_1<t_2}P_{t_1t_2}-(\E N)^2$ et, comme chaque $u_t$ figure dans $j-2$ paires,
+\[\begin{aligned}f\Var N&=\rho(j-1)f+\rho Q+\rho^2\bigl[(j-1)(j-2)f+2(j-2)Q+2V\bigr]-f\bigl[\rho(j-1)+\rho Q/f\bigr]^2\\&=\rho(1-\rho)(j-1)f+\rho(1-2\rho)Q-\frac{\rho^2Q^2}f+2\rho^2V.\end{aligned}\]
+Ensuite $\E Y^2=\Var N+(\E Y)^2=\Var N+(1-\rho)^2+2(1-\rho)\rho Q/f+\rho^2Q^2/f^2$ ; en multipliant par $\rho f$ les termes en $Q^2/f$ se détruisent ($-\rho^3Q^2/f+\rho^3Q^2/f$) et il reste $\rho^2(1-\rho)(j-1)f+\rho f(1-\rho)^2+\bigl[\rho^2(1-2\rho)+2(1-\rho)\rho^2\bigr]Q+2\rho^3V$, qui est l'expression annoncée. Les deux formules en cumulants sont l'inversion de Möbius $\Sing_4(J)=\sum_{J'\subseteq J}\Sing_0(J')$ ($\Sing_0(\emptyset)=1$, $\Sing_0(\{x\})=0$) pour des ensembles de $3$ et de $4$ points.
+\end{proof}
+Je pose $V_j=V_{2,j}+V_{3a,j}+V_{3b,j}+V_{4,j}$ selon les quatre termes de $v$ ($V_2=\sum_{t_1<t_2}\Sing_0(t_1,t_2)$, $V_{3a}=\sum\Sing_0(0,t_1,t_2)$, $V_{3b}=\sum\Sing_0(t_1,t_2,h_j)$, $V_4=\sum\Sing_0(0,t_1,t_2,h_j)$), et $Q_j=a_j+b_j+c_j$ avec $a_j=\sum_t(f(t)-1)$, $b_j=\sum_t(f(h_j-t)-1)$, $c_j=\sum_t\Sing_0(0,t,h_j)$.
+
+\begin{lemma}[sommes alternées d'ordre $\le2$ et réductions]\label{lem:alt}
+Avec les moyennes sur la classe de départ et pour tout $z\ge5$ :
+\begin{enumerate}[label=(\alph*)]
+\item $\bigl|\sum_j(-1)^jx^j(a_j+b_j)\bigr|\le C\ln(J'+2)$ ;
+\item $\bigl|\sum_j(-1)^jx^jV_{2,j}\bigr|\le CJ'\ln(J'+2)$ ;
+\item $\sum_j(-1)^jx^jV_{3a,j}=-\frac x{1+x}\sum_j(-1)^jx^jc_j$, et $\sum_j(-1)^jx^jV_{3b,j}=\sum_j(-1)^jx^jV_{3a,j}$ ;
+\item $\sum_j(-1)^jj x^j=O(1)$ et $\bigl|\sum_j(-1)^j(j-1)x^j(\bar f(j)-1)\bigr|\le CJ'\ln(J'+2)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Si $(e_k)$ est une suite et $A_j=\sum_{i<j}e_i$, alors $\sum_{j\ge1}(-x)^jA_j=-\frac x{1+x}\sum_{k\ge1}(-x)^ke_k$ (échange des sommes). (a) $a_j=\sum_{k<j}(f(D_k^{(c_0)})-1)$, où $D_k^{(c)}$ est la distance entre un élément de classe $c$ et le $k$-ième suivant dans $B$ ; $b_j=\sum_{k<j}(f(b_j-b_{j-k})-1)$ et $b_j-b_{j-k}=D_k^{(c_{j-k})}$, $c_{j-k}$ étant la classe de $b_{j-k}$. Pour chaque $k$, $c_{j-k}$ parcourt $\{1,5\}$ quand la classe de départ $c_0$ le fait ; la moyenne de chaque terme est donc $\bar e_k=\frac12\sum_{c}(f(D_k^{(c)})-1)$, comme pour $a_j$ : $\bar b_j=\bar a_j=\sum_{k<j}\bar e_k$. Donc $\sum_j(-x)^j(\bar a_j+\bar b_j)=-2\frac x{1+x}\sum_k(-1)^k(\bar f(k)-1)x^k$, de module $\le C\ln(J'+2)$ par le lemme~\ref{lem:f}. (b) $V_{2,j+1}-V_{2,j}=b_j$ (le point $h_j$ entre dans $T_{j+1}$), $|\bar b_j|\le C\ln(j+2)$ (lemme~\ref{lem:f}), et l'échange ci-dessus donne $|\sum_j(-x)^jV_{2,j}|\le\frac12\sum_j|b_j|x^j\le CJ'\ln(J'+2)$. (c) $V_{3a,j+1}-V_{3a,j}=\sum_{t\in T_j}\Sing_0(0,t,h_j)=c_j$ ; même échange. Pour $V_{3b}$ : la symétrie $x\mapsto-x$ préserve $B$ (elle échange les classes $1$ et $5$) et $\Sing_0$ ; elle envoie le triplet $(b_{i_1},b_{i_2},b_j)$ sur un triplet de type $3a$ dont le départ est de classe $-c_j$ et dont l'arrivée est à la même distance $h_j$. Quand $c_0$ parcourt $\{1,5\}$, $-c_j$ le parcourt aussi, pour chaque $j$ : après moyenne, $\bar V_{3b,j}=\bar V_{3a,j}$. (d) $\sum_j(-1)^jjx^j=-x/(1+x)^2$ ; pour la seconde, sommation d'Abel avec $\varphi_j=(j-1)x^j$ ($\sum_j|\varphi_{j+1}-\varphi_j|\le CJ'$) et les sommes partielles $O(\ln n)$ du lemme~\ref{lem:f}.
+\end{proof}
+
+\subsection{Décomposition centrée}\label{ssec:centre}
+Reprenons $A=\sum_{k\ge1}C_k(1-\theta)^k$ et $A_{\rm fen}=\sum_{j\ge1}(-1)^jp_jx^j$. Comme $\varepsilon_0\varepsilon_k=(-1)^j$ lorsque le $k$-ième survivant après $b_0$ est $b_j$, et que $b_j$ est alors précédé de $N_j$ survivants intermédiaires, $k=1+N_j$ :
+\begin{equation}\label{eq:Apos}
+A=\sum_{j\ge1}(-1)^j\,\E^0\bigl[s_j(1-\theta)^{1+N_j}\bigr].
+\end{equation}
+\begin{lemma}[de la variance de rang à la variance de fenêtre]\label{lem:F0}
+$\E_K[v_K]-\E_K[v_{\rm fen}(K/\rho)]=2(A-A_{\rm fen})+O(\theta)$, uniformément en $z$.
+\end{lemma}
+\begin{proof}
+Par le lemme~\ref{lem:abel}, $\E_K[v_K]=1+2A$ et $\E_K\bigl[(1-j\rho/K)^+\bigr]=x^j(1+r_j)$, $0\le r_j\le\theta^2$. Donc $\E_K[v_{\rm fen}(K/\rho)]=1-\rho+2\rho\sum_j(-1)^j(\bar f(j)-1)x^j(1+r_j)=1+2A_{\rm fen}-\rho\frac{1-x}{1+x}+R_0$, avec $\sum_{j\ge1}(-1)^jx^j=-\frac x{1+x}$ et $|R_0|\le2\rho\theta^2\sum_j(\bar f(j)+1)x^j\le C\rho\theta^2J'=C\theta^2/t\le C'\theta$ (lemme~\ref{lem:f}). Enfin $\rho\frac{1-x}{1+x}\le\rho^2t\le2\rho^2\theta$.
+\end{proof}
+Comme $(1-\theta)^{1+N_j}=x^j\e^{-tY_j}$, \eqref{eq:Apos} donne $A-A_{\rm fen}=\sum_j(-1)^j\E^0\bigl[s_jx^j(\e^{-tY_j}-1)\bigr]$. Avec $\e^{-w}=1-w+\frac{w^2}2-R_3(w)$,
+\begin{equation}\label{eq:E123}
+\begin{gathered}
+A-A_{\rm fen}=E_1+E_2+E_3,\qquad E_1=-t\sum_j(-1)^jx^jp_j\E[Y_j],\\
+E_2=\frac{t^2}2\sum_j(-1)^jx^jp_j\E[Y_j^2],\qquad E_3=-\sum_j(-1)^jx^j\E^0\bigl[s_jR_3(tY_j)\bigr].
+\end{gathered}
+\end{equation}
+
+\subsection{Le reste $E_3$ : moments d'ordre $4$ et $8$}\label{ssec:E3}
+\begin{lemma}\label{lem:E3}
+Sous (MV) et pour $z\ge z_0$, $|E_3|\ll\theta^{1/2}\rho^{-7/4}+\theta^{3/2}\rho^{-5}+\theta^{1/4}$.
+\end{lemma}
+\begin{proof}
+\emph{Palm contre loi libre.} Pour $F\ge0$ fonction de la configuration, $\E^0[F]=\E[F\ind_{b_0\in S}]/\rho\le\E[F]/\rho$ ; $Y_j=(N_j-\rho(j-1))+(1-\rho)$ où $N_j$ compte les survivants de $j-1$ éléments consécutifs de $B$. Par (MV), $\E Y_j^4\ll1+\lambda_j^2$ et $\E Y_j^8\ll1+\lambda_j^4$ ; par le lemme~\ref{lem:V}, $\E Y_j^2\ll1+\lambda_j$ pour $j\le z/3$. Soit $j_1=\lceil\theta^{-1/2}\rceil$ (donc $\rho j_1\ge1$ pour $y$ grand).
+
+\emph{(a) $j\ge j_1$, sur $G_j=\{Y_j\ge-\lambda_j/2\}$.} Par la formule de Taylor, $|R_3(tY)|\le|tY|^3\e^{t\lambda/2}/6$ sur $G_j$, et $\e^{t\lambda/2}x^j=\e^{-t\lambda/2}$. Donc la contribution est $\le\frac{t^3}6\sum_{j\ge j_1}\e^{-t\lambda_j/2}\E^0|Y_j|^3\le\frac{t^3}6\sum_j\e^{-t\lambda_j/2}\bigl(\rho^{-1}\E Y_j^4\bigr)^{3/4}\ll t^3\rho^{-3/4}\sum_j\e^{-t\rho j/2}(1+\rho j)^{3/2}\ll t^{1/2}\rho^{-7/4}$ (la somme sur $j$ vaut $\ll J'+\rho^{3/2}J'^{5/2}\ll\rho^{-1}t^{-5/2}$, puisque $J'=1/(\rho t)$ et $t\le1$).
+
+\emph{(b) $j\ge j_1$, sur $G_j^c$.} Comme $N\ge0$, $Y>-\lambda$ et $x^j|R_3(tY)|\le2$. Par Markov d'ordre $8$, $\E^0[\ind_{G_j^c}]\le\rho^{-1}\Pb(|Y_j|>\lambda_j/2)\le\rho^{-1}2^8\lambda_j^{-8}\E Y_j^8\ll\rho^{-1}\lambda_j^{-4}$ pour $\lambda_j\ge1$ ; la somme sur $j\ge j_1$ est $\ll\rho^{-5}j_1^{-3}\ll\theta^{3/2}\rho^{-5}$.
+
+\emph{(c) $j<j_1$.} Je majore séparément les trois sommes $A-A_{\rm fen}$, $E_1$, $E_2$ restreintes à $j<j_1$ ; leur différence est la part de $E_3$. Comme $|(1-\theta)^{a}-(1-\theta)^{b}|\le t|a-b|$ pour $a,b\ge0$, la part de $A-A_{\rm fen}$ est $\le t\sum_{j<j_1}\E^0[s_j|Y_j|]$ et celle de $E_1$ aussi ; par Cauchy--Schwarz et $p_j\le1$, $\E^0[s_j|Y_j|]\le(\rho^{-1}\E Y_j^2)^{1/2}\ll\rho^{-1/2}(1+\rho j)^{1/2}$ ; donc $\ll tj_1\rho^{-1/2}(\rho j_1)^{1/2}=tj_1^{3/2}\ll\theta^{1/4}$. Pour $E_2$ : $\le\frac{t^2}2\sum_{j<j_1}\rho^{-1}\E Y_j^2\ll t^2j_1\rho^{-1}(1+\rho j_1)\ll\theta$.
+\end{proof}
+
+\subsection{Le terme $E_1$ : ordre trois, hypothèse (L2)}\label{ssec:E1}
+\begin{lemma}\label{lem:E1}
+Sous (L2) et pour $z\ge z_0$ : $\ |E_1|\ll\rho\bigl(\theta\ln\ln y+J_0^{-1/2+\varepsilon}\bigr)$.
+\end{lemma}
+\begin{proof}
+Par le lemme~\ref{lem:ident}, $E_1=-t(1-\rho)A_{\rm fen}-t\rho^2\sum_j(-1)^jx^jQ_j$. Premier terme : $A_{\rm fen}=\rho\sum_j(-1)^j\bar f(j)x^j=\rho\sum_j(-1)^j(\bar f(j)-1)x^j-\rho\frac x{1+x}=O(\rho\ln(J'+2))$ (lemme~\ref{lem:f}), donc $t(1-\rho)A_{\rm fen}\ll\theta\rho\ln\ln y$. Second terme : $\sum_j(-1)^jx^jQ_j=\sum_j(-1)^jx^j(a_j+b_j)+\sum_j(-1)^jx^jc_j$, où le premier est $O(\ln J')$ (lemme~\ref{lem:alt}(a)). Pour $L_c:=\sum_j(-1)^jx^jc_j$ je passe du niveau $z$ au niveau $\infty$ par le lemme~\ref{lem:zinf} : pour $j<j_z=\lfloor z/3\rfloor-1$, $h_j<z$ et l'écart par triplet est $\ll(\ln\ln z)^4/z$, avec $\le j$ triplets : au total $\ll J'^2(\ln\ln z)^4/z\ll1$ ; pour $j\ge j_z$, $|c_j|\ll j(\ln z)^3$ au niveau $z$ et $\ll j(\ln\ln j)^3$ au niveau $\infty$, de somme $\ll z^2\e^{-j_z/J'}$, négligeable puisque $z/J'\asymp(\ln y)^2$. Au niveau $\infty$, $\sum_j(-1)^jx^jc_j=\tfrac12\sum_c\sum_j(-1)^jx^jV_3^{(c)}(h_j)\ll J'^{1/2+\varepsilon}$ par le lemme~\ref{lem:fejer} et (L2). Donc $t\rho^2\bigl(O(\ln J')+O(J'^{1/2+\varepsilon})\bigr)\ll\rho\bigl(t\rho\ln J'+t\rho J'^{1/2+\varepsilon}\bigr)$, et $t\rho J'=1$.
+\end{proof}
+
+\subsection{Le terme $E_2$ : ordre quatre, hypothèse (L3)}\label{ssec:E2}
+\begin{lemma}\label{lem:E2}
+Sous (L2), (L3) et pour $z\ge z_0$ : $\ |E_2|\ll\rho\bigl(\theta\ln\ln y+J_0^{-1/2+\varepsilon}\bigr)$.
+\end{lemma}
+\begin{proof}
+Par le lemme~\ref{lem:ident},
+\[\frac2{t^2}E_2=(1-\rho)^2A_{\rm fen}+(1-\rho)\rho^2\sum_j(-1)^j(j-1)x^j\bar f(j)+\rho^2(3-4\rho)\sum_j(-1)^jx^jQ_j+2\rho^3\sum_j(-1)^jx^jV_j .\]
+Terme à terme : $A_{\rm fen}=O(\rho\ln J')$ ; la deuxième somme vaut $\sum_j(-1)^j(j-1)x^j(\bar f(j)-1)+\sum_j(-1)^j(j-1)x^j=O(J'\ln J')$ (lemme~\ref{lem:alt}(d)) ; la troisième est $O(\ln J'+J'^{1/2+\varepsilon})$ comme dans le lemme~\ref{lem:E1} ; enfin $\sum_j(-1)^jx^jV_j=O(J'\ln J')+(-\frac{2x}{1+x})\sum_j(-1)^jx^jc_j+\sum_j(-1)^jx^jV_{4,j}$ (lemme~\ref{lem:alt}(b),(c)), de module $\ll J'\ln J'+J'^{1/2+\varepsilon}+J'^{3/2+\varepsilon}$, la dernière somme étant traitée comme $L_c$ : transfert du niveau $z$ au niveau $\infty$ (lemme~\ref{lem:zinf}, écart $\ll J'^3(\ln\ln z)^4/z\ll(\ln\ln y)^4$ avec $\le j^2$ quadruplets par $j$), puis lemme~\ref{lem:fejer} et (L3). Ainsi $E_2\ll t^2\bigl[\rho\ln J'+\rho^2J'\ln J'+\rho^2J'^{1/2+\varepsilon}+\rho^3J'^{3/2+\varepsilon}\bigr]$ et, avec $t\rho J'=1$, $E_2\ll\rho\bigl[t^2\ln J'+t\ln J'+J'^{-3/2+\varepsilon}/\rho+J'^{-1/2+\varepsilon}\bigr]$ ; $\rho J'\to\infty$ donne le résultat.
+\end{proof}
+
+\subsection{Conclusion : preuve de la proposition~\ref{prop:A}}\label{ssec:concl}
+\begin{proof}[Démonstration de la proposition~\ref{prop:A}]
+Par le lemme~\ref{lem:F0} et \eqref{eq:E123},
+\[\begin{gathered}\E_K[v_K-v_{\rm fen}(K/\rho)]=2(E_1+E_2+E_3)+O(\theta)=O\bigl(\rho\,\epsilon_1(y)\bigr),\\ \epsilon_1=\theta^{1/4}\rho^{-1}+\theta^{1/2}\rho^{-11/4}+\theta^{3/2}\rho^{-6}+\theta\rho^{-1}\ln\ln y+J_0^{-1/2+\varepsilon},\end{gathered}\]
+(lemmes~\ref{lem:E3}, \ref{lem:E1}, \ref{lem:E2}). Pour passer à la plage $K_0<K\le K_1$ : $|v_K-1|\le K$ par \eqref{eq:vK-borne}, et $|v_{\rm fen}(K/\rho)-1|=\rho|R_{\rm f}(K/\rho)|\le C K$ car $|T(X)|\ll X$ par le lemme~\ref{lem:f} ; donc $\sum_{K\le K_0}P(K)|v_K-v_{\rm fen}|\ll\theta^2K_0^3\ll\theta^{1/2}$ et, pour $K>K_1$, $\ll\theta^{-1}(\kappa_1+1)^2\e^{-\kappa_1}$ avec $\kappa_1=tK_1\asymp(\ln y)^2$. En divisant par $\rho$ : $\sum_{K_0<K\le K_1}P(K)d(K)\ll\epsilon_1(y)+\theta^{1/2}\rho^{-1}$. Avec $\rho\asymp1/\ln\ln y$ et $\theta\asymp\ln\ln y/\ln y$ le terme dominant est $\theta^{1/4}\rho^{-1}\asymp(\ln\ln y)^{5/4}(\ln y)^{-1/4}$.
+\end{proof}
+\begin{remark}[mesure directe de (A)]
+Sur la roue $z=349$ ($\rho=0{,}28527$, $8{,}56\cdot10^7$ survivants), le calcul direct de $d(K)=(v_K-v_{\rm fen}(K/\rho))/\rho$ donne $0{,}0859$ ($K=10$), $0{,}0375$ ($40$), $0{,}0194$ ($80$), $0{,}0065$ ($150$), $0{,}0057$ ($300$), $0{,}0008$ ($600$), $-0{,}0007$ ($1000$), à un bruit statistique $\approx10^{-3}$ : $d(K)$ tend bien vers $0$, à peu près comme $K^{-0{,}85}$. Cette décroissance n'est pas démontrée et n'est pas nécessaire.
+\end{remark}
+
+%=====================================================================
+\section{Composition des constantes : démonstration du théorème~\ref{thm:principal}}\label{sec:compo}
+\begin{lemma}[$\E\ln K$]\label{lem:lnK}
+Pour $\theta\in\,]0,\frac12]$ : $\E_K[\ln K]=\ln\frac1\theta+1-\gamma+O\bigl(\theta\ln\frac1\theta\bigr)$.
+\end{lemma}
+\begin{proof}
+Soit $g(u)=u\theta^2(1-\theta)^{u-1}\ln u$ sur $[1,\infty[$ ; $g'/g=\frac1u+\frac1{u\ln u}-t$ change une seule fois de signe : $g$ est unimodale, donc $\bigl|\sum_{K\ge1}g(K)-\int_1^\infty g\bigr|\le2\max g\le C\theta\ln\frac1\theta$ (j'ai $u\,\e^{-t(u-1)}\le\e^{t}/(\e t)$ et le maximum est atteint pour $u\ll\theta^{-1}\ln\frac1\theta$). Ensuite $\int_0^1\theta^2u\,\e^{-t(u-1)}|\ln u|\,\mathrm du\le\theta^2$ et
+\[\int_0^\infty\theta^2u(1-\theta)^{u-1}\ln u\,\mathrm du=\Bigl(\frac\theta t\Bigr)^{\!2}\e^{t}\int_0^\infty we^{-w}(\ln w-\ln t)\,\mathrm dw=\Bigl(\frac\theta t\Bigr)^{\!2}\e^{t}\bigl[\Gamma'(2)+\ln\tfrac1t\bigr],\]
+avec $\Gamma'(2)=\psi(2)=1-\gamma$, $(\theta/t)^2\e^{t}=1+O(\theta^2)$ et $\ln\frac1t=\ln\frac1\theta+O(\theta)$.
+\end{proof}
+
+\begin{proof}[Démonstration du théorème~\ref{thm:principal}]
+\emph{Étape 1 : amincissement.} Par la proposition~\ref{prop:amincissement} et la remarque~\ref{rem:ordres},
+\[R=\Delta_y(2m+1)=\frac{1-\rho_y/2}{\rho_z(1-\theta)}\bigl(1-\E_Kv_K\bigr)+O\Bigl(\frac1{(\ln\ln y)^2}\Bigr),\]
+puisque $(2m+1)\frac{\theta}{2(1-\theta)}=\frac{(2-\rho_y)\theta}{2\rho_y(1-\theta)}=\frac{1-\rho_y/2}{\rho_z(1-\theta)}$.
+
+\emph{Étape 2 : $1-\E_Kv_K$.} J'écris $1-\E_Kv_K=\sum_KP(K)(1-v_K)$ et je découpe $K\le K_0$, $K_0<K\le K_1$, $K>K_1$. Hors de la plage centrale, $|1-v_K|\le K$ et la masse pondérée est $\ll\theta^{1/2}+\e^{-c(\ln y)^2}$ (démonstration de la proposition~\ref{prop:A}). Dans la plage centrale, $1-v_K=\rho R_{\rm f}(K/\rho)-\rho\,d(K)$ ; comme $X=K/\rho\ge K_0/\rho\ge1$ et $z\ge3X$ pour $K\le K_1$, la proposition~S donne $R_{\rm f}(K/\rho)=\frac13\ln K+\frac13\ln\frac1\rho+c_{\rm f}+O((K/\rho)^{-1/4})$, et $\E_K[(K/\rho)^{-1/4}]\ll\rho^{1/4}\theta^{1/4}=\rho_y^{1/4}$. Avec le lemme~\ref{lem:lnK} (la correction due aux plages exclues est $O(\theta\ln\frac1\theta+\theta\ln\frac1\rho)$) et $\theta\rho=\rho_y$ :
+\[\begin{gathered}1-\E_Kv_K=\rho_z\Bigl[\tfrac13\ln\tfrac1{\rho_y}+\tfrac{1-\gamma}3+c_{\rm f}+\varepsilon_*\Bigr],\qquad c_{\rm f}=\frac{\gamma+\ln2\pi-1}3,\\ \varepsilon_*=O\Bigl(\rho_y^{1/4}+\theta\ln\tfrac1\theta+\theta^{1/2}\rho_z^{-1}\Bigr)+O\Bigl(\Bigl|\sum_{K_0<K\le K_1}P(K)\,d(K)\Bigr|\Bigr).\end{gathered}\]
+\emph{Le point central :} $\frac{1-\gamma}3+\frac{\gamma+\ln2\pi-1}3=\frac13\ln2\pi$ --- la constante d'Euler disparaît exactement.
+
+\emph{Étape 3 : conclusion.} Comme $\ln\frac1{\rho_y}=\ln(1+m)=\ln m+O(1/m)$ et $\frac{1-\rho_y/2}{1-\theta}=1+O(\theta)$,
+\[R=\tfrac13\ln m+\tfrac13\ln2\pi+O\Bigl(\varepsilon_*+\theta\ln m+\frac1m+\frac1{(\ln\ln y)^2}\Bigr).\]
+Tous les termes sont des puissances négatives de $\ln y$ (avec des puissances de $\ln\ln y$), par la proposition~\ref{prop:A} pour la somme sur $d(K)$, sauf le dernier, qui est de l'ordre de $(\ln\ln y)^{-2}$ et domine.
+\end{proof}
+\begin{table}[h]
+\centering\footnotesize
+\caption{Les sources d'erreur sur $R$, pour $z=(\ln y)^3$.}\label{tab:erreurs}
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.2cm}}
+\toprule Source & Taille sur $R$ & Pour $z=(\ln y)^3$\\\midrule
+fenêtre $\ge z$ et événement $\{n_F<K_*\}$ & $\beta_0/\rho_y$ & $O((\ln\ln y)^2/(\ln y)^2)$\\
+couplage de Le Cam & $\varepsilon_2\ln(1/\varepsilon_2)/(\theta^2\rho_y)$ & $O(1/(\ln\ln y)^2)$ \textbf{(dominant)}\\
+$K\le K_0$ & $\theta^{1/2}/\rho_z$ & $O((\ln\ln y)^{3/2}(\ln y)^{-1/2})$\\
+$K>K_1$ & $\rho_y^{-1}\theta^{-1}(\kappa_1+1)^2\e^{-\kappa_1}$ & $\e^{-c(\ln y)^2}$\\
+proposition~S & $\rho_y^{1/4}$ & $O((\ln y)^{-1/4})$\\
+$\E\ln K$ & $\theta\ln(1/\theta)$ & $O((\ln\ln y)^2/\ln y)$\\
+facteur $\frac{1-\rho_y/2}{1-\theta}$ & $\theta\ln m$ & $O((\ln\ln y)^2/\ln y)$\\
+énoncé (A) : $E_1,E_2,E_3$ & $\theta^{1/4}\rho_z^{-1}+\dots$ & $O((\ln\ln y)^{5/4}(\ln y)^{-1/4})$\\\bottomrule
+\end{tabular}
+\end{table}

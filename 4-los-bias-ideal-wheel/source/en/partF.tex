@@ -1,0 +1,61 @@
+%=====================================================================
+\section{An arbitrary modulus: conjecture (T$_\chi$)}\label{sec:Tchi}
+\begin{statut}[Status of this section]
+Theorem~\ref{thm:Tchi} is \emph{sketched}: I indicate the links that change with respect to the case $q=3$ and I prove here the two that are new (Proposition~\ref{prop:Schi} and the constant). The line-by-line transposition of Sections~\ref{sec:classes}--\ref{sec:L3} has been carried out in my working notes for $q=4$, for prime $q$ and for composite moduli; it is not reproduced here and has not been read by anyone else. Proposition~\ref{prop:star} is proved.
+\end{statut}
+
+\subsection{Setting and statement}
+Let $q\ge3$, $\chi$ a non-principal character modulo $q$ with conductor $f$, $M=\operatorname{lcm}(2,q)$, $\varphi=\varphi(M)$ and $q'=M/\varphi$ ($q'=3$ for $q=3$, $q'=2$ for $q=4$, $q'=\frac52$ for $q=5$). The wheel is $B=\{n:\gcd(n,M)=1\}$, sieved by independent uniform residues modulo the primes $p\le y$, $p\nmid M$; $\rho_y=\prod(1-\frac1p)$ over these primes, $m=1/\rho_y-1$ is the mean number of elements of $B$ between two consecutive survivors $w_i<w_{i+1}$, and
+\[\Delta_\chi=-\E\operatorname{Re}\bigl[\chi(w_i)\overline{\chi(w_{i+1})}\bigr],\qquad R_\chi(m)=\Delta_\chi\,(2m+1).\]
+For $q=3$, Proposition~\ref{prop:classes} gives $\Delta_\chi=\Delta_y$ and $R_\chi=R$.
+\begin{theorem}[(T$_\chi$) on the wheel; sketched]\label{thm:Tchi}
+Assume (I) the statements of \cite{K1} in the form used in Sections~\ref{sec:outils}--\ref{sec:L3}, including the weighted reading of Lemma~2.15, and (II) the statement of Montgomery--Vaughan. With $z=(\ln y)^A$, $A\ge4$, and every $\varepsilon>0$,
+\[R_\chi(m)=\frac1{q'}\Bigl[\ln m+\ln\frac{2\pi q'}f\Bigr]+O_{q,\varepsilon}\bigl(m^{-1/2+\varepsilon}\bigr)\qquad(y\to\infty).\]
+\end{theorem}
+Special cases: $q=4$: $\frac12\ln m+\frac12\ln\pi$; $q=5$: $\frac25\ln m+\frac25\ln\pi$; $q=r$ prime: $\frac{r-1}{2r}\bigl[\ln m+\ln\frac{4\pi}{r-1}\bigr]$.
+
+\subsection{What changes in the chain}
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{Palm classes.} There are $\varphi$ starting classes modulo $M$ instead of two; the Palm measure is their mean, and Proposition~\ref{prop:classes} is replaced by the very definition of $\Delta_\chi$.
+\item \emph{Variance.} Lemma~\ref{lem:V} becomes $\Var N_\ell\le\rho\ell$ for every $\ell$ if $q=4$, and $\Var N_\ell\le(r-1)\rho\ell$ if $q=r$ is prime (same proof, with the $\varphi$ progressions of difference $M$).
+\item \emph{Thinning.} Lemmas~\ref{lem:echg} to~\ref{lem:lecam} do not depend on the modulus; only the parameters $K_*$ and $\ell_0$ change by a factor depending on $M$.
+\item \emph{Window variance.} Proposition~\ref{prop:Sprime} is replaced by Proposition~\ref{prop:Schi}, in which the conductor $f$ appears rather than $q$.
+\item \emph{Statement (A) and (L2), (L3).} The algebra of the three- and four-point identities is unchanged. Modulo $4$ or $6$, two non-strict inequalities are never adjacent; modulo $M\ge10$ they can be, and the corresponding merging configurations must be bounded by the same dual sums of \cite{K1}. This is the longest part of the transposition and the one that most needs refereeing.
+\end{itemize}
+
+\subsection{The window variance for a character}
+For even $D$, let $\bar w(D)=\frac1\varphi\sum_{c\bmod M,\ c,\,c+D\in B}\chi(c)\overline{\chi(c+D)}$, $f_z=C_zF$ the function of Lemma~\ref{lem:paires} (product over the primes $p\le z$, $p\nmid M$), and for $1\le X\le z/q'$
+\[T_\chi(X)=\sum_{\substack{0<D<q'X\\ D\text{ even}}}\Bigl(1-\frac D{q'X}\Bigr)\bar w(D)\bigl(f_z(D)-1\bigr),\qquad\mathcal R_\chi(X)=1-2T_\chi(X).\]
+For a window of $X$ consecutive elements of $B$, the variance of $\sum\chi(x)$ over its survivors is $\rho X[1-\rho\mathcal R_\chi(X)]+O(\rho\ln X)$, uniformly in the starting class.
+\begin{proposition}[S$_\chi$]\label{prop:Schi}
+For every $\varepsilon>0$, $z\ge10$ and $1\le X\le z/q'$,
+\[\mathcal R_\chi(X)=\frac1{q'}\Bigl[\ln X+\ln\frac{q'}f+\gamma+\ln2\pi-1\Bigr]+O_{q,\varepsilon}\bigl(X^{-1/2+\varepsilon}\bigr).\]
+\end{proposition}
+\begin{proof}[Sketch]
+At level $\infty$ and with $Y=q'X$, the Dirichlet series of $D\mapsto\bar w(D)f_\infty(D)$ is $\frac1{q'}\zeta(s)\zeta(s+1)B_f(s)$, where $B_f$ is the product of Dirichlet polynomials and an Euler product that converges absolutely for $\operatorname{Re}s>-\frac12$, with $B_f(0)=1$, $B_f'(0)=-\ln f$ and $B_f(1)=0$ (for an odd prime $q$, $\bar w(D)=c_q(D)/\varphi$ and the Ramanujan sum produces $\sum_{d\mid f}\mu(f/d)d^{-s}$, which vanishes at $s=1$; for a composite modulus only the conductor survives). Lemma~\ref{lem:C} gives
+\[\sum_{D<Y}\Bigl(1-\frac DY\Bigr)\bar w(D)f_\infty(D)=-\frac1{2q'}\Bigl[\ln Y-\ln f+\gamma+\ln2\pi-1\Bigr]+O(Y^{-1/2+\varepsilon}).\]
+On the other hand $\sum_{D<Y}(1-\frac DY)\bar w(D)=-\frac12+O(\frac1Y)$: for an odd prime $q$, $\bar w(D)=-\frac1\varphi+\frac q\varphi\ind_{q\mid D}$ and the formula for $S(v)$ in Lemma~\ref{lem:T} gives $\frac1\varphi[-\frac Y4+\frac12+\frac Y4-\frac q2]=-\frac{q-1}{2\varphi}=-\frac12$. Taking the difference and using $\ln Y=\ln X+\ln q'$, I obtain the statement at level $\infty$; the passage to level $z$ is step~(6) of Proposition~\ref{prop:S}.
+\end{proof}
+For $q=3$ ($q'=f=3$) this is Proposition~\ref{prop:Sprime}. The exact computation of $\mathcal R_\chi(X)$ at level $\infty$ ($F$ sieved up to $2\cdot10^7$), for all non-principal characters modulo $3,4,5,7,11$, gives $\max_\chi|\mathcal R_\chi(X)-\text{predicted}|\sqrt X\le0.45$ at $X=10$ and $0.038$ at $X=5\cdot10^6$.
+
+\subsection{The constant and its sign}
+The composition of Section~\ref{sec:compo} and of Theorem~\ref{thm:v3err} gives, with $\E_K\ln K=\ln\frac1\theta+1-\gamma+O(\theta\ln\frac1\theta)$, the constant
+\[\frac1{q'}\Bigl[(1-\gamma)+\Bigl(\gamma+\ln2\pi-1+\ln\frac{q'}f\Bigr)\Bigr]=\frac1{q'}\ln\frac{2\pi q'}f :\]
+Euler's constant again cancels exactly. For $q=r$ prime ($q'=\frac{2r}{r-1}$, $f=r$) it equals $\frac{r-1}{2r}\ln\frac{4\pi}{r-1}$: $0.6126$ ($r=3$), $0.4579$ ($r=5$), $0.3168$ ($r=7$), $0.1038$ ($r=11$), $0.0213$ ($r=13$), and it is \emph{negative from $r=17$ on} ($-0.1137$), since $r-1>4\pi$ is equivalent to $r\ge14$. This is not a contradiction: $R_\chi$ is a correlation, and the formula gives $R_\chi>0$ as soon as $m>\frac f{2\pi q'}$, i.e.\ $m>1.27$ for $r=17$. On the wheel of modulus $34$ ($z=10^5$, $2\cdot10^{10}$ elements of $B$, three characters modulo $17$), fitting $R_\chi-\frac1{q'}\ln m$ by $c_0+(a\ln m+b)/m$ on $24\le m\le1000$ gives $c_0=-0.1082$, $-0.1095$ and $-0.1064$ (standard errors $\le0.0008$) against $-0.1137$ predicted: the sign is confirmed, and the gap is of the size of the systematic deviations of this fitting method for $q\le12$.
+
+\subsection{Comparison with the Lemke Oliver--Soundararajan constants}
+Conjecture~1.1 of \cite{LOS} gives, for two consecutive primes $p_n,p_{n+1}\le x$ with residues $(a,b)$ modulo $q$, the probability $\varphi(q)^{-2}[1+c_1(a,b)\frac{\ln\ln x}{\ln x}+c_2(a,b)\frac1{\ln x}+\cdots]$, with, as I read them,
+\[c_2(a,a)=\frac{\varphi\ln\frac q{2\pi}+\ln2\pi}2-\frac\varphi2\sum_{p\mid q}\frac{\ln p}{p-1},\qquad c_2(a,b)+c_2(b,a)=\ln2\pi-\varphi\,\frac{\Lambda(q/(q,b-a))}{\varphi(q/(q,b-a))}\quad(a\not\equiv b),\]
+where $\varphi=\varphi(q)$. Substituting into $\E\operatorname{Re}[\chi(p_n)\overline{\chi(p_{n+1})}]$ and comparing with (T$_\chi$) with $\ln x\approx q'(m+1)$, the two predictions agree if and only if, for every non-principal $\chi$ of conductor $f$,
+\[\frac1{\varphi^2}\operatorname{Re}\sum_{a,b\in(\ZZ/q)^*}\chi(a)\overline{\chi(b)}\,c_2(a,b)=\frac12\ln\frac f{2\pi}.\tag{$\star$}\]
+\begin{proposition}[($\star$) for prime $q$]\label{prop:star}
+If $q$ is prime, ($\star$) holds for every non-principal $\chi$. For arbitrary $q$, the mean of ($\star$) over the non-principal characters is equivalent to the conductor--discriminant formula $\sum_{\chi\bmod q}\ln f_\chi=\varphi(q)\bigl(\ln q-\sum_{p\mid q}\frac{\ln p}{p-1}\bigr)$.
+\end{proposition}
+\begin{proof}
+For prime $q$, $\varphi=q-1$ and $f=q$: $c_2(a,a)=\frac12(\varphi-1)\ln\frac q{2\pi}$ since $\frac\varphi2\cdot\frac{\ln q}{q-1}=\frac12\ln q$; for $a\ne b$, $(q,b-a)=1$ and $c_2(a,b)+c_2(b,a)=\ln\frac{2\pi}q$ is constant. Since $\sum_{a\ne b}\operatorname{Re}\chi(a)\bar\chi(b)=|\sum_a\chi(a)|^2-\varphi=-\varphi$,
+\[\operatorname{Re}\sum_{a,b}\chi(a)\bar\chi(b)c_2(a,b)=\tfrac12\varphi(\varphi-1)\ln\tfrac q{2\pi}+\tfrac12\varphi\ln\tfrac q{2\pi}=\tfrac12\varphi^2\ln\tfrac q{2\pi}.\]
+For the mean: $\sum_\chi\chi(a)\bar\chi(b)=\varphi\ind_{a=b}$ and $\sum_{a,b}c_2(a,b)=0$ reduce the sum over the non-principal $\chi$ of the left-hand side to $c_2(a,a)$, and that of the right-hand side to $\frac12[\sum_\chi\ln f_\chi-(\varphi-1)\ln2\pi]$; their equality is the conductor--discriminant formula.
+\end{proof}
+\emph{Caveat.} The formulas for $c_2$ above come from an automatic extraction of the arXiv text of \cite{LOS}, which I have not checked against the original. An internal check supports them: $\sum_{a,b}c_2(a,b)=0$ up to $10^{-13}$, and ($\star$) holds up to $1.5\cdot10^{-14}$ for the $207$ non-principal characters of the moduli $3\le q\le29$, $q\not\equiv2\pmod4$, imprimitive ones included (a numerical check, not a proof, for composite $q$).
+
+\emph{What this establishes.} The constants of (T$_\chi$) are, up to this reading, the constants $c_2$ of the Lemke Oliver--Soundararajan conjecture for pairs; the dependence on the conductor $f$, and not on $q$, is the one forced by ($\star$). This proves nothing about primes: (T$_\chi$) concerns the wheel, and the agreement only says that the two predictions are compatible.

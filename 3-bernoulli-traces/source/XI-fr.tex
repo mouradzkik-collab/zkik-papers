@@ -1,0 +1,443 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\tolerance=1500 \emergencystretch=2em
+
+\newtheorem{theorem}{Théorème}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemme}
+\newtheorem{corollary}[theorem]{Corollaire}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remarque}
+
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Sing}{\mathfrak{S}}
+\DeclareMathOperator{\Et}{\mathbf{E}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rad}{rad}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\HS}{\mathrm{HS}}
+
+\begin{document}
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\abstractname}{Résumé}
+\renewcommand{\refname}{Références}
+\renewcommand{\keywordsname}{Mots-cl\'es}
+
+\title[Traces de Bernoulli sur les roues]{Traces de Bernoulli sur les roues}
+
+\author{Mourad Zkik}
+\address{Bruxelles, Belgique}
+\email{mourad.zkik@gmail.com}
+
+\date{25 décembre 2026}
+
+\subjclass[2020]{11N69, 11L03, 47B10}
+\keywords{Résidus réduits, sommes de Ramanujan, polynômes de Bernoulli, trace, déterminant de
+Fredholm, intervalles courts}
+
+\begin{abstract}
+Pour un entier $M\ge2$, soit $T_M$ la matrice indexée par les résidus réduits modulo $M$, d'entrées
+$\varphi(M)^{-1}b_0((u-v)/M)$, où $b_0$ est la dent de scie centrée, et soit $A_M=T_M^{\top}T_M$. Nous
+démontrons la formule exacte
+\[
+\Tr A_M=\frac1{12}-\frac1{4\varphi(M)}+\frac{2^{\omega(M)}}{6M\varphi(M)}
+\]
+pour tout $M$. Dans l'ordre des résidus, $T_M$ est la matrice de grille de la dent de scie plus une
+perturbation antisymétrique de rang deux dont la norme de Hilbert--Schmidt est connue exactement ; on en
+tire la discrépance quadratique moyenne des résidus réduits sous forme close, et $\det T_M$ en fonction
+d'une somme alternée des résidus réduits. Lorsque $M\to\infty$ le long de n'importe quelle suite, les valeurs
+singulières de $T_M$ tendent vers $1/(2\pi k)$, chacune deux fois, les moments $\Tr A_M^m$ vers
+$|B_{2m}|/(2m)!$, et $\det(I-zA_M)$ vers $(\sin(\sqrt z/2)/(\sqrt z/2))^2$, avec des erreurs explicites.
+Enfin, une identité exacte relie la trace à la variance du nombre de résidus réduits dans un intervalle
+court ; pour les modules primoriels, elle fait apparaître la constante $1-\gamma-\log2\pi$ de Montgomery
+et Soundararajan.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction et résultats}
+
+Dans tout l'article, $M\ge2$ est un entier, $U_M$ l'ensemble des résidus réduits $1\le u<M$,
+$N=\varphi(M)$, $\omega(M)$ le nombre de facteurs premiers de $M$ et $e(x)=e^{2\pi ix}$. Posons
+\[
+b(x)=\{x\}-\tfrac12,\qquad b_0(x)=\begin{cases}b(x),&x\notin\mathbb Z,\\0,&x\in\mathbb Z,\end{cases}
+\qquad B_2(x)=x^2-x+\tfrac16 .
+\]
+La fonction $b_0$ est impaire et $b_0(x)^2=B_2(\{x\})+\frac1{12}-\frac14\ind_{x\in\mathbb Z}$. Définissons
+\[
+T_M=\Bigl(\frac1N\,b_0\Bigl(\frac{u-v}M\Bigr)\Bigr)_{u,v\in U_M},\qquad A_M=T_M^{\top}T_M=-T_M^2 .
+\]
+La matrice $T_M$ est réelle et antisymétrique, $A_M$ est semi-définie positive, et
+$\Tr A_M=N^{-2}\sum_{u,v}b_0((u-v)/M)^2$ est le carré moyen de la dent de scie sur tous les couples
+ordonnés de résidus réduits.
+
+\begin{theorem}[trace exacte]\label{thm:trace}
+Pour tout entier $M\ge2$,
+\[
+\Tr A_M=\frac1{12}-\frac1{4\varphi(M)}+\frac{2^{\omega(M)}}{6M\varphi(M)} .
+\]
+\end{theorem}
+
+Les trois termes ont des origines distinctes : $1/12=\int_0^1b^2$ est l'énergie continue ; $-1/(4N)$
+provient de la diagonale, où $b_0$ s'annule alors que $b^2$ donnerait $1/4$ ; le dernier terme est la masse
+de Parseval de la mesure des unités, calculée par un produit eulérien sur les sommes de Ramanujan. Sur
+la grille complète $\mathbb Z/M\mathbb Z$, le même calcul donne $\frac1{12}-\frac1{4M}+\frac1{6M^2}$
+(remarque \ref{rem:grid}).
+
+\begin{corollary}[roues primorielles]\label{cor:prim}
+Soient $P_n=p_1\cdots p_n$, $N_n=\varphi(P_n)$, $E_n=\Tr A_{P_n}$ et $r_n=2^n/P_n$. Alors
+\[
+E_{n+1}-E_n=\frac{p-2}{(p-1)N_n}\Bigl(\frac14-\frac{r_n(p+1)}{6p}\Bigr)>0\qquad(p=p_{n+1},\ n\ge1),
+\]
+de sorte que $E_n$ croît strictement vers $1/12$, et le déficit $d_n=\frac1{12}-E_n$ vérifie
+$N_nd_n=\frac14-\frac{r_n}6\to\frac14$.
+\end{corollary}
+
+\begin{proof}
+Par le théorème \ref{thm:trace}, $E_n=\frac1{12}-\frac1{N_n}\bigl(\frac14-\frac{r_n}6\bigr)$. On insère
+$N_{n+1}=(p-1)N_n$ et $r_{n+1}=2r_n/p$, puis on soustrait. Pour $n\ge1$ on a $r_n\le1$ et $p\ge3$, donc
+le crochet vaut au moins $\frac14-\frac4{18}=\frac1{36}$.
+\end{proof}
+
+Ordonnons les résidus réduits en $a_1<\dots<a_N$, posons $x_i=(i-\frac12)/N$ et $d_i=a_i/M-x_i$, et
+soit $\mathbf e=(1,\dots,1)$. Soit $G_N=(N^{-1}b_0((i-j)/N))_{1\le i,j\le N}$ la matrice de grille : elle est
+circulante, de valeurs propres $-i\cot(\pi k/N)/(2N)$, $0\le k<N$ (lues comme $0$ pour $k=0$).
+
+\begin{theorem}[décomposition sur la grille]\label{thm:grid}
+Dans l'ordre $a_1<\dots<a_N$,
+\[
+T_M=G_N+R_M,\qquad R_M=\frac1N\bigl(d\,\mathbf e^{\top}-\mathbf e\,d^{\top}\bigr).
+\]
+De plus $\sum_id_i=0$ et
+\[
+\frac1N\sum_{i=1}^N\Bigl(\frac{a_i}M-\frac{i-\frac12}N\Bigr)^2=\frac1{12N}\Bigl(\frac{2^{\omega(M)}}M-\frac1N\Bigr),
+\qquad \|R_M\|_\HS^2=\frac{2^{\omega(M)}}{6M\varphi(M)}-\frac1{6\varphi(M)^2}.
+\]
+\end{theorem}
+
+La première identité donne la distance quadratique moyenne entre les résidus réduits normalisés et la
+grille des milieux. Posons $\eta_M=(2^{\omega(M)}/6M\varphi(M))^{1/2}$, de sorte que
+$\|R_M\|_\HS\le\eta_M$. Comme $2^{\omega(M)}=M^{o(1)}$, $\eta_M\to0$ lorsque $M\to\infty$ le long de
+toute suite. Soit $T$ l'opérateur sur $L^2(\T)$, $\T=\mathbb R/\mathbb Z$, défini par
+$Tf(x)=\int_0^1b(x-y)f(y)\,dy$. Une intégration par parties donne $\widehat b(k)=i/(2\pi k)$ pour $k\ne0$
+et $\widehat b(0)=0$ : l'opérateur $T$ est normal, de valeurs propres $i/(2\pi k)$ sur $e(kx)$ et $0$ sur les
+constantes, et $A=T^*T$ a pour valeurs propres $1/(4\pi^2k^2)$, chacune deux fois.
+
+\begin{theorem}[limite spectrale]\label{thm:spec}
+Notons $s_1\ge s_2\ge\cdots$ les valeurs singulières de $T_M$, complétées par des zéros, et
+$N=\varphi(M)$. Il existe une constante absolue $C$ telle que :
+\begin{enumerate}
+\item pour $1\le k<N/2$, $|s_{2k-1}-\frac1{2\pi k}|$ et $|s_{2k}-\frac1{2\pi k}|$ sont au plus
+$\eta_M+\frac{2k}{\pi N^2}$ ;
+\item pour tout $m\ge2$,
+\[
+\Bigl|\Tr A_M^m-\frac{|B_{2m}|}{(2m)!}\Bigr|\le4^m\eta_M^2+\frac{Cm}{N^2} ;
+\]
+\item pour tout complexe $z$,
+\[
+\Bigl|\det(I-zA_M)-\Bigl(\frac{\sin(\sqrt z/2)}{\sqrt z/2}\Bigr)^2\Bigr|\le C|z|e^{|z|/6}\Bigl(\eta_M+\frac1N\Bigr) ;
+\]
+\item pour toute fonction $f$ lipschitzienne sur $[0,\infty)$, de constante $L$, avec $f(0)=0$,
+$\bigl|\Tr f(A_M)-2\sum_{k\ge1}f(1/(4\pi^2k^2))\bigr|\le CL(\eta_M+1/N)$.
+\end{enumerate}
+\end{theorem}
+
+Pour $m=1$, la valeur exacte est le théorème \ref{thm:trace}. Les premiers moments sont
+$\frac1{12},\frac1{720},\frac1{30240},\frac1{1209600},\frac1{47900160}$. Dans (2), la grille seule donne
+$\Tr A_{G_N}^2=(N^4-20N^2+45N-26)/(720N^4)$, soit une correction $-1/(36N^2)+O(N^{-3})$ ; numériquement,
+l'erreur pour $A_M$ vaut environ $0{,}78$ fois cette correction de grille (table \ref{tab:spec}). Nous n'avons pas de formule
+exacte pour cette correction sur les modules sans facteur carré.
+
+La trace est aussi liée à l'arithmétique des intervalles courts. Posons
+\[
+F_M(t)=\frac1N\sum_{u\in U_M}b\Bigl(t-\frac uM\Bigr),\qquad C_M(z)=\int_0^1F_M(t)F_M(t+z)\,dt,
+\]
+et, pour un entier $s\ge1$, notons $D_s(a)$ le nombre de résidus réduits modulo $M$ dans $(a,a+s]$.
+
+\begin{theorem}[trace et intervalles courts]\label{thm:var}
+Soient $a$ uniforme modulo $M$ et $d=M/\varphi(M)$. Alors $C_M(0)=2^{\omega(M)}/(12M\varphi(M))$, de sorte
+que $\Tr A_M=\frac1{12}-\frac1{4\varphi(M)}+2C_M(0)$, et
+\[
+d^2\Var D_s=M^2\bigl(2C_M(0)-2C_M(s/M)\bigr)=\frac{M^2}{\pi^2}\sum_{k\ge1}
+\Bigl(\frac{c_M(k)}{\varphi(M)}\Bigr)^2\frac{1-\cos(2\pi ks/M)}{k^2},
+\]
+où $c_M$ est la somme de Ramanujan. Par conséquent, pour $M=\prod_{p\le y}p$ avec $y\ge s^4$ et
+$B=1-\gamma-\log2\pi$,
+\[
+\frac{M^2}{s}\Bigl(\Tr A_M-\frac1{12}+\frac1{4\varphi(M)}-2C_M\Bigl(\frac sM\Bigr)\Bigr)
+=d-\log s+B+O_\varepsilon(s^{-1/2+\varepsilon}).
+\]
+\end{theorem}
+
+La constante $B$ est celle de Montgomery et Soundararajan \cite{MS}.
+
+\emph{Une loi des paires.} Soit $M=2T$, avec $T$ impair sans facteur carré. Pour deux unités
+indépendantes uniformes $u,v$ modulo $2T$, la demi-différence $n=(u-v)/2$ modulo $T$ suit la loi $\mu$ qui met, en chaque
+$p\mid T$, la masse $1/(p-1)$ en $0$ et $(p-2)/(p-1)^2$ en chaque unité ; c'est la loi induite par le
+poids $\Sing(\{0,2n\})$ sur les écarts pairs \cite{ZkikLL}. Comme $(u-v)/(2T)=n/T$, le théorème
+\ref{thm:trace} s'écrit
+\[
+\Et_\mu\bigl[b_0(n/T)^2\bigr]=\frac1{12}-\frac1{4\varphi(T)}+\frac{2^{\omega(T)}}{6T\varphi(T)} .
+\]
+
+Les sections 2 à 5 démontrent les théorèmes ; la section~\ref{sec:num} donne les contrôles numériques.
+
+\section{Sommes de Ramanujan et mesure des unités}
+
+Soit $\nu_M=N^{-1}\sum_{u\in U_M}\delta_{u/M}$ sur $\T$, de coefficients de Fourier
+$\widehat\nu_M(k)=N^{-1}\sum_{u}e(-ku/M)=c_M(k)/N$, fonction réelle et paire de $k$.
+
+\begin{lemma}\label{lem:fourier}
+Écrivons $M=DP$ avec $P=\rad M$. Alors
+\[
+\widehat\nu_M(k)=\ind_{D\mid k}\prod_{p\mid P,\ p\nmid k/D}\frac{-1}{p-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Par la formule de Hölder, $c_M(k)=\mu(M/g)\varphi(M)/\varphi(M/g)$ avec $g=(M,k)$. Le facteur
+$\mu(M/g)$ est non nul exactement lorsque $M/g$ est sans facteur carré, c'est-à-dire lorsque
+$p^{a-1}\mid k$ pour tout $p^a\Vert M$, soit $D\mid k$. Les premiers de $M/g$ sont alors les $p\mid P$ tels
+que $p^a\nmid k$, soit $p\nmid k/D$, et $\mu(M/g)/\varphi(M/g)=\prod(-1/(p-1))$ sur ces premiers.
+\end{proof}
+
+\begin{lemma}\label{lem:parseval}
+$\displaystyle\sum_{k\ge1}\frac{\widehat\nu_M(k)^2}{k^2}=\zeta(2)\,\frac{2^{\omega(M)}}{M\varphi(M)}$.
+\end{lemma}
+
+\begin{proof}
+Supposons d'abord $M=P$ sans facteur carré. Le terme général ne dépend de $k$ que par l'ensemble des
+$p\mid P$ qui divisent $k$ ; la série se factorise donc en
+$\zeta(2)\prod_{p\mid P}\bigl[p^{-2}+(1-p^{-2})(p-1)^{-2}\bigr]$. Chaque crochet vaut
+$\frac{(p-1)+(p+1)}{p^2(p-1)}=\frac2{p(p-1)}$, et le produit vaut $2^{\omega(P)}/(P\varphi(P))$. Pour
+$M=DP$ quelconque, le lemme \ref{lem:fourier} donne $\widehat\nu_M(Dk')=\widehat\nu_P(k')$ et zéro
+ailleurs ; la série vaut donc $D^{-2}$ fois la précédente. Enfin $D^2P\varphi(P)=M\varphi(M)$, car
+$\varphi(M)=D\varphi(P)$, et $\omega(M)=\omega(P)$.
+\end{proof}
+
+\section{La trace exacte}
+
+\begin{proof}[Démonstration du théorème \ref{thm:trace}]
+Par $b_0^2=B_2(\{\cdot\})+\frac1{12}-\frac14\ind_{\mathbb Z}$, et puisque $u-v\equiv0\pmod M$ seulement
+sur la diagonale,
+\[
+\Tr A_M=\frac1{12}-\frac1{4N}+\frac1{N^2}\sum_{u,v\in U_M}B_2\Bigl(\Bigl\{\frac{u-v}M\Bigr\}\Bigr).
+\]
+La série de Fourier $B_2(\{x\})=\pi^{-2}\sum_{k\ge1}k^{-2}\cos(2\pi kx)$ converge absolument, et
+$\sum_{u,v}e(k(u-v)/M)=N^2\widehat\nu_M(k)^2$. Le dernier terme vaut donc
+$\pi^{-2}\sum_{k\ge1}\widehat\nu_M(k)^2/k^2$, soit $2^{\omega(M)}/(6M\varphi(M))$ par le lemme
+\ref{lem:parseval}.
+\end{proof}
+
+\begin{remark}[la grille]\label{rem:grid}
+Pour la matrice $(M^{-1}b_0((i-j)/M))_{i,j\in\mathbb Z/M\mathbb Z}$ sur tous les résidus, la même preuve
+avec $\widehat\nu(k)=\ind_{M\mid k}$ donne la trace $\frac1{12}-\frac1{4M}+\frac1{6M^2}$. La roue remplace
+le terme $1/(6M^2)$ de la grille par $2^{\omega(M)}/(6M\varphi(M))$, plus grand d'un facteur
+$2^{\omega(M)}M/\varphi(M)$.
+\end{remark}
+
+\section{Décomposition sur la grille et limite spectrale}
+
+\begin{proof}[Démonstration du théorème \ref{thm:grid}]
+Pour $i>j$, $(a_i-a_j)/M$ et $(i-j)/N$ sont tous deux dans $(0,1)$, où $b_0(y)=y-\frac12$ ; pour $i<j$,
+ils sont dans $(-1,0)$, où $b_0(y)=y+\frac12$. Dans les deux cas
+$N(T_M)_{ij}-N(G_N)_{ij}=(a_i-a_j)/M-(i-j)/N=d_i-d_j$, et les deux diagonales sont nulles. La réflexion
+$a_{N+1-i}=M-a_i$ donne $d_{N+1-i}=-d_i$, donc $\sum d_i=0$.
+
+Les lignes de $G_N$ ont pour somme $N^{-1}\sum_{s=1}^{N-1}(s/N-\frac12)=0$, donc $G_N\mathbf e=0$, et
+$G_N^{\top}=-G_N$. Ainsi
+$\langle G_N,R_M\rangle_\HS=N^{-1}(d^{\top}G_N\mathbf e-\mathbf e^{\top}G_Nd)=0$ et
+$\|R_M\|_\HS^2=N^{-2}\sum_{i,j}(d_i-d_j)^2=2N^{-1}\sum d_i^2$. La remarque \ref{rem:grid}, avec $N$ à la
+place de $M$, donne $\|G_N\|_\HS^2=\frac1{12}-\frac1{4N}+\frac1{6N^2}$. La comparaison de
+$\Tr A_M=\|G_N\|_\HS^2+\|R_M\|_\HS^2$ avec le théorème \ref{thm:trace} donne les deux formules. Les
+valeurs propres de $G_N$ découlent de $\sum_{s=1}^{N-1}s\,e(sk/N)=N/(e(k/N)-1)$ pour $k\not\equiv0$.
+\end{proof}
+
+\begin{proposition}[déterminant]\label{prop:det}
+Soient $M\ge3$ et $\alpha_M=\bigl|N^{-1}\sum_{j=1}^N(-1)^jd_j\bigr|=|2\sum_j(-1)^ja_j-M|/(2MN)$. Alors
+\[
+\det T_M=\alpha_M^2\,(2N)^{-(N-2)}.
+\]
+En particulier $T_M$ est inversible dès que $4\nmid M$ : si $M$ est impair, $2\sum_j(-1)^ja_j-M$ est
+impair ; si $M\equiv2\pmod4$, tous les $a_j$ sont impairs, les écarts sont pairs, et
+$2\sum_j(-1)^ja_j\equiv0\not\equiv M\pmod4$.
+\end{proposition}
+
+\begin{proof}
+Soient $\phi_k(j)=N^{-1/2}e(jk/N)$ et $c_k=\langle d,\phi_k\rangle$ ; ainsi $c_0=0$ et
+$|c_{N/2}|^2/N=\alpha_M^2$. Dans cette base unitaire, $G_N=\mathrm{diag}(\lambda_k)$ avec
+$\lambda_k=-i\cot(\pi k/N)/(2N)$, et $R_M$ n'a d'entrées non nulles que dans la ligne et la colonne $0$ :
+$(R_M)_{k0}=c_k/\sqrt N$, $(R_M)_{0k}=-\overline{c_k}/\sqrt N$. La matrice est en flèche, de coin nul, donc
+$\det T_M=\sum_{k\ne0}(|c_k|^2/N)\prod_{l\ne0,k}\lambda_l$. Comme $\lambda_{N/2}=0$, seul le terme
+$k=N/2$ subsiste. L'appariement de $l$ avec $N-l$ donne $\lambda_l\lambda_{N-l}=\cot^2(\pi l/N)/(4N^2)$, et
+$\prod_{1\le l<N/2}\cot(\pi l/N)=1$ en appariant $l$ avec $N/2-l$. Enfin $\sum_j(-1)^jx_j=\frac12$ pour
+$N$ pair, ce qui donne la seconde expression de $\alpha_M$.
+\end{proof}
+
+\begin{proof}[Démonstration du théorème \ref{thm:spec}]
+Écrivons $G=G_N$, $R=R_M$ et $g_k=\cot(\pi k/N)/(2N)$. Les valeurs singulières de $G$ sont les $g_k$,
+$1\le k<N/2$, chacune deux fois, suivies de deux zéros ($k=0$ et $k=N/2$ ; $N$ est pair pour $M\ge3$). La
+fonction $x\mapsto(1/x-\cot x)/x$ croît de $1/3$ à $4/\pi^2$ sur $(0,\pi/2]$, donc
+\[
+0\le\frac1{2\pi k}-g_k\le\frac{2k}{\pi N^2}\qquad(1\le k<N/2).
+\]
+
+(1) L'inégalité de Weyl donne $|s_j(T_M)-s_j(G)|\le\|R\|\le\|R\|_\HS\le\eta_M$.
+
+(2) Comme $A_M=-T_M^2$ et $A_G:=G^{\top}G=-G^2$, on a
+$\Tr A_M^m-\Tr A_G^m=(-1)^m(\Tr(G+R)^{2m}-\Tr G^{2m})$. Développons en mots en $G$ et $R$. Un mot
+contenant exactement un $R$ a pour trace $\Tr(G^{2m-1}R)$ par cyclicité, qui est nulle car
+$\mathbf e^{\top}G^{2m-1}=0$ et $G^{2m-1}\mathbf e=0$. Un mot contenant $j\ge2$ lettres $R$ a une trace
+au plus $\|R\|_\HS^2\|R\|^{j-2}\|G\|^{2m-j}\le\eta_M^2$, puisque $\|G\|=g_1\le1/(2\pi)$ et
+$\|R\|\le\eta_M\le1$. Il y a moins de $4^m$ mots. Pour la grille,
+$\frac{|B_{2m}|}{(2m)!}-\Tr A_G^m=2\sum_{k<N/2}\bigl((2\pi k)^{-2m}-g_k^{2m}\bigr)+2\sum_{k\ge N/2}(2\pi k)^{-2m}$.
+La première somme est au plus $\sum_k2m(2\pi k)^{1-2m}\cdot2k/(\pi N^2)\ll m/N^2$, car $m\ge2$, et la
+seconde est $O(N^{-3})$.
+
+(3) Les matrices $A_M$ et $A_G$ sont $N\times N$, et
+$\|A_M-A_G\|_1=\|GR+RG+R^2\|_1\le2\|G\|_\HS\|R\|_\HS+\|R\|_\HS^2\le2\eta_M$. Pour $X,Y$ à trace, on a
+$|\det(I+X)-\det(I+Y)|\le\|X-Y\|_1e^{1+\|X\|_1+\|Y\|_1}$ \cite[th.~3.4]{Simon}, avec
+$\|zA_M\|_1,\|zA_G\|_1\le|z|/12$. Ensuite $\det(I-zA_G)=\prod_{k<N/2}(1-zg_k^2)^2$ et
+$\det(I-zA)=\prod_{k\ge1}(1-z/(4\pi^2k^2))^2=(\sin(\sqrt z/2)/(\sqrt z/2))^2$. Avec
+$|\prod(1+\alpha_k)-\prod(1+\beta_k)|\le\sum|\alpha_k-\beta_k|\,e^{\sum|\alpha_k|+\sum|\beta_k|}$ et
+\[
+\sum_{k<N/2}\Bigl(\frac1{4\pi^2k^2}-g_k^2\Bigr)+\sum_{k\ge N/2}\frac1{4\pi^2k^2}\le\frac C N,
+\]
+la différence des deux produits est $O(|z|e^{|z|/12}/N)$ ; le passage aux carrés coûte un facteur
+$2e^{|z|/24}$.
+
+(4) Pour des matrices hermitiennes, l'inégalité de Lidskii--Mirsky
+$\sum_j|\lambda_j^\downarrow(X)-\lambda_j^\downarrow(Y)|\le\|X-Y\|_1$ donne
+$|\Tr f(A_M)-\Tr f(A_G)|\le2L\eta_M$, et
+$|\Tr f(A_G)-2\sum_kf((2\pi k)^{-2})|\le2L\bigl(\sum_{k<N/2}((2\pi k)^{-2}-g_k^2)+\sum_{k\ge N/2}(2\pi k)^{-2}\bigr)\le CL/N$ ;
+la condition $f(0)=0$ règle le cas des valeurs propres nulles.
+\end{proof}
+
+\begin{remark}
+Le choix $f(t)=\sqrt{1+gt}-1$, $g\ge0$, dans le théorème \ref{thm:spec}(4) donne
+$\Tr(\sqrt{I+gA_M}-I)\to2\sum_{k\ge1}(\sqrt{1+g/(4\pi^2k^2)}-1)$, série absolument convergente. Pour
+$|g|<4\pi^2$, elle vaut $\sum_{m\ge1}\binom{1/2}m g^m|B_{2m}|/(2m)!=\frac g{24}-\frac{g^2}{5760}+\cdots$. Aucune
+régularisation zêta n'intervient.
+\end{remark}
+
+\section{Intervalles courts}
+
+\begin{proof}[Démonstration du théorème \ref{thm:var}]
+Les coefficients de Fourier de $F_M=b*\nu_M$ valent $\widehat b(k)\widehat\nu_M(k)=i\widehat\nu_M(k)/(2\pi k)$
+pour $k\ne0$ ; par Parseval,
+\[
+C_M(z)=\sum_{k\ne0}\frac{\widehat\nu_M(k)^2}{4\pi^2k^2}e(kz),\qquad C_M(0)=\frac1{2\pi^2}\sum_{k\ge1}\frac{\widehat\nu_M(k)^2}{k^2}
+=\frac{2^{\omega(M)}}{12M\varphi(M)}
+\]
+par le lemme \ref{lem:parseval} ; la comparaison avec le théorème \ref{thm:trace} donne la première
+identité.
+
+Pour tout réel $y$, $\lfloor y\rfloor=y-\frac12-b(y)$. Le nombre de $x\in(a,a+s]$ tels que
+$x\equiv u\pmod M$ vaut donc $s/M-b((a+s-u)/M)+b((a-u)/M)$ et, en sommant sur $u\in U_M$,
+\[
+D_s(a)=\frac sd+N\bigl(F_M(a/M)-F_M((a+s)/M)\bigr).
+\]
+La fonction $g(t)=F_M(t)-F_M(t+s/M)$ est de pente nulle et tous ses sauts sont sur la grille
+$M^{-1}\mathbb Z$ ; elle est donc constante sur chaque $[j/M,(j+1)/M)$. La moyenne uniforme sur les
+entiers $a$ de toute fonction de $g(a/M)$ est ainsi égale à son intégrale sur $\T$. Comme $\int g=0$ et
+$\int g^2=2C_M(0)-2C_M(s/M)$ (la fonction $C_M$ est paire), $\Var D_s=N^2(2C_M(0)-2C_M(s/M))$ ; on
+multiplie par $d^2=M^2/N^2$. La forme en série découle du développement de Fourier de $C_M$.
+
+Pour l'asymptotique, soient $M=\prod_{p\le y}p$ et $\Sing$ la série singulière. Pour $1\le i,j\le s$
+distincts, la probabilité que $a+i$ et $a+j$ soient tous deux des résidus réduits vaut
+$\rho^2\prod_{p\le y}(1-\nu_p/p)(1-1/p)^{-2}$, $\rho=1/d$, et pour $y\ge s^4$ les facteurs omis ont un
+produit $1+O(1/y)$. Donc $d^2\Et(D_s)_2=F_2(s)(1+O(s^{-4}))$, où $(D)_2=D(D-1)$ et
+$F_2(s)=\sum_{i\ne j}\Sing(\{i,j\})$. Montgomery et Soundararajan \cite[(17)]{MS} donnent
+$F_2(s)=s^2+s(B-\log s)+O_\varepsilon(s^{1/2+\varepsilon})$. Avec $\Et D_s=s/d$,
+\[
+d^2\Var D_s=d^2\Et(D_s)_2+d\,s-s^2=s(d+B-\log s)+O_\varepsilon(s^{1/2+\varepsilon}).
+\]
+On insère l'identité exacte et on divise par $s$.
+\end{proof}
+
+\begin{remark}
+L'asymptotique utilise à la fois la trace et la corrélation décalée $C_M(s/M)$ ; aucune des deux ne
+détermine $B$ à elle seule. L'expression en série de $d^2\Var D_s$ est du type étudié par Hausman et
+Shapiro \cite{HS}.
+\end{remark}
+
+\section{Contrôles numériques}\label{sec:num}
+
+Le théorème \ref{thm:trace} a été vérifié en arithmétique rationnelle exacte pour $2\le M\le12$ et
+$M\in\{18,24,27,30,36,45,60,105,210\}$, modules non sans facteur carré compris ; l'identité du
+théorème \ref{thm:var} pour $M=30,210$ et $s=1,2,5,7,11$ ; l'identité de discrépance du théorème
+\ref{thm:grid} pour $M\in\{3,5,7,8,9,12,30,36,45,105,210,2310,30030\}$ ; la proposition \ref{prop:det}
+pour $M\in\{12,30,36,45,210,2310\}$ par comparaison des log-déterminants ; et le corollaire
+\ref{cor:prim} pour $n\le11$. La table \ref{tab:trace} donne des valeurs exactes.
+
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrcc}
+\toprule
+$P_n$ & $N_n$ & $\Tr A_{P_n}$ & $N_n(\frac1{12}-\Tr A_{P_n})$\\
+\midrule
+6 & 2 & 0,013888888889 & 0,138889\\
+30 & 8 & 0,057638888889 & 0,205556\\
+210 & 48 & 0,078389550265 & 0,237302\\
+2310 & 480 & 0,082817310005 & 0,247691\\
+30030 & 5760 & 0,083289992222 & 0,249645\\
+510510 & 92160 & 0,083330621113 & 0,249958\\
+9699690 & 1658880 & 0,083333182632 & 0,249996\\
+223092870 & 36495360 & 0,083333326483 & 0,250000\\
+\bottomrule
+\end{tabular}
+\caption{Traces exactes sur les roues primorielles (théorème \ref{thm:trace}).}\label{tab:trace}
+\end{table}
+
+La table \ref{tab:spec} provient de la diagonalisation complète de $A_M$ en double précision.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{rrcccc}
+\toprule
+$M$ & $N$ & $2\pi s_1$ & $2\pi\cdot3\,s_5$ & $\Tr A_M^2-\frac1{720}$ & $\Tr A_M^3-\frac1{30240}$\\
+\midrule
+210 & 48 & 0,99901 & 0,98869 & $-8{,}94\cdot10^{-6}$ & $-2{,}14\cdot10^{-7}$\\
+2310 & 480 & 0,99999 & 0,99989 & $-9{,}38\cdot10^{-8}$ & $-2{,}15\cdot10^{-9}$\\
+30030 & 5760 & 1,00000 & 1,00000 & $-6{,}55\cdot10^{-10}$ & $-1{,}49\cdot10^{-11}$\\
+\bottomrule
+\end{tabular}
+\caption{Spectre de $A_M$. Les erreurs sur les moments décroissent comme $N^{-2}$ ; pour $m=2$, elles
+valent $0{,}777$, $0{,}782$ et $0{,}782$ fois la correction de grille $\Tr A_{G_N}^2-\frac1{720}$.}\label{tab:spec}
+\end{table}
+
+\section{Travaux voisins}
+
+Les sommes de Ramanujan et la répartition des résidus réduits dans les intervalles courts remontent à
+Hausman et Shapiro \cite{HS} pour la variance et à Montgomery et Vaughan \cite{MV} pour les moments des
+écarts. La constante $B$ est celle de Montgomery et Soundararajan \cite{MS}. Nous n'avons pas trouvé le
+théorème \ref{thm:trace} énoncé sous cette forme ; c'est une conséquence courte de l'évaluation
+classique des sommes de Ramanujan. Les faits utilisés sur les opérateurs sont classiques \cite{Simon}.
+Aucune priorité n'est revendiquée, et les résultats sont proposés à une relecture indépendante.
+
+\section*{Remerciements}
+La recherche, les calculs et la rédaction ont été menés avec l'aide d'outils d'IA (ChatGPT, OpenAI ;
+Claude, Anthropic).
+
+\begin{thebibliography}{99}
+\bibitem{HS} M.~Hausman et H.~N. Shapiro, \emph{On the mean square distribution of primitive roots of
+unity}, Comm. Pure Appl. Math. \textbf{26} (1973), 539--547.
+\bibitem{MS} H.~L. Montgomery et K.~Soundararajan, \emph{Primes in short intervals}, Comm. Math. Phys.
+\textbf{252} (2004), 589--617.
+\bibitem{MV} H.~L. Montgomery et R.~C. Vaughan, \emph{On the distribution of reduced residues}, Ann. of
+Math. \textbf{123} (1986), 311--333.
+\bibitem{Simon} B.~Simon, \emph{Trace ideals and their applications}, 2e éd., Mathematical Surveys and
+Monographs 120, Amer. Math. Soc., 2005.
+\bibitem{ZkikLL} M.~Zkik, \emph{Une loi limite pour les séries singulières de triplets à extrémités
+fixées : roues, intervalles et non-gaussianité}, prépublication, 2026.
+\end{thebibliography}
+
+\end{document}

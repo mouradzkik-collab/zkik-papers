@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use these papers, please cite the Zenodo DOI of the paper concerned (listed in README.md)."
+title: "Papers — Mourad Zkik: singular series, primorial wheels and consecutive-prime biases"
+type: dataset
+authors:
+  - family-names: Zkik
+    given-names: Mourad
+    email: mourad.zkik@gmail.com
+    city: Brussels
+    country: BE
+license: CC-BY-4.0
+repository-code: "https://github.com/mouradzkik-collab/zkik-papers"
+date-released: 2026-12-25
+keywords:
+  - singular series
+  - prime gaps
+  - primorial wheel
+  - Lemke Oliver–Soundararajan bias
+  - rough numbers
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25632812
+    description: "The logarithmic term of fixed-endpoint triple singular series: the exponent (1+4/π)/3"
+  - type: doi
+    value: 10.5281/zenodo.25629867
+    description: "A limiting law for fixed-endpoint triple singular series: wheels, intervals and non-Gaussianity"
+  - type: doi
+    value: 10.5281/zenodo.25632211
+    description: "Bernoulli traces on wheels"
+  - type: doi
+    value: 10.5281/zenodo.25631648
+    description: "The Lemke Oliver–Soundararajan bias for the ideal wheel"
+  - type: doi
+    value: 10.5281/zenodo.25632527
+    description: "Class bias of consecutive rough numbers"

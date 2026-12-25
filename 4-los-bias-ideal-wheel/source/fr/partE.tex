@@ -1,0 +1,90 @@
+%=====================================================================
+\section{L'erreur en $m^{-1/2+\varepsilon}$}\label{sec:v3}
+Avec $z=(\ln y)^3$, trois maillons plafonnent : le couplage de Le Cam (terme $(\ln\ln y)^{-2}$, remarque~\ref{rem:ordres}), la proposition~S (exposant $\frac14$, issu d'un déplacement de contour) et le seuil $j_1=\lceil\theta^{-1/2}\rceil$ du lemme~\ref{lem:E3}. Je prends $z=(\ln y)^A$ avec $A\ge4$, je remplace la proposition~S par une voie élémentaire qui donne l'exposant $\frac12$, et je rééquilibre $j_1$ ; le reste de la chaîne est inchangé. Les notations sont celles du §\,\ref{sec:A}.
+
+\subsection{Une somme de Fejér élémentaire}
+Pour $k\ge1$ soit $\sigma_{-1}(k)=\sum_{d\mid k}\frac1d$ ; pour $u>0$ réel,
+\[T(u)=\sum_{1\le k<u}\Bigl(1-\frac ku\Bigr)\sigma_{-1}(k)\qquad(T(u)=0\text{ si }u\le1).\]
+\begin{lemma}[$T(u)$]\label{lem:T}
+Il existe $C$ absolu tel que, pour $u\ge1$,
+\[T(u)=\frac{\zeta(2)}2\,u-\frac12\ln u-\frac12\bigl(\gamma+\ln2\pi-1\bigr)+E(u),\qquad|E(u)|\le C\,u^{-1/2}.\]
+\end{lemma}
+\begin{proof}
+\emph{(1) Réduction.} En écrivant $k=dn$ : $T(u)=\sum_{d<u}\frac1d\,S(u/d)$ avec $S(v)=\sum_{1\le n<v}(1-\frac nv)$. Soit $N=\lceil v\rceil-1$ ; $S(v)=N-\frac{N(N+1)}{2v}$, et avec $v=N+\eta$, $\eta\in\,]0,1]$, $S(v)=\frac{v-1}2+\frac{\psi(v)}{2v}$, où $\psi(v)=\{v\}(1-\{v\})$ ; la formule vaut aussi pour $v$ entier et pour $0<v\le1$. Donc
+\[T(u)=\frac u2\sum_{d<u}\frac1{d^2}-\frac12\sum_{d<u}\frac1d+\frac1{2u}\sum_{d<u}\psi\Bigl(\frac ud\Bigr).\]
+\emph{(2) Les deux premières sommes} valent $\frac{\zeta(2)}2u-\frac12+O(\frac1u)$ et $-\frac12(\ln u+\gamma)+O(\frac1u)$.
+
+\emph{(3) $\sum_{d<u}\psi(u/d)=\kappa u+O(\sqrt u)$ avec $\kappa=\int_1^\infty\psi(w)w^{-2}\,\mathrm dw$.} Les $d\le\sqrt u$ contribuent $O(\sqrt u)$ ($0\le\psi\le\frac14$). Pour $\sqrt u<d<u$ je groupe par $m=\lfloor u/d\rfloor<\sqrt u$ : sur chaque bloc, $d\mapsto\psi(u/d)$ est unimodale de variation totale $\le\frac12$, donc la somme vaut l'intégrale $u\int_m^{m+1}\psi(w)w^{-2}\,\mathrm dw$ à $O(1)$ près ; il y a au plus $\sqrt u$ blocs, et les blocs $m>\sqrt u$ ajoutent $O(\sqrt u)$ à l'intégrale complète.
+
+\emph{(4) $\kappa=2-\ln2\pi$.} Sur $[n,n+1]$, $\int_n^{n+1}\psi(w)w^{-2}\mathrm dw=(2n+1)\ln(1+\frac1n)-2$ ; la somme jusqu'à $N$ vaut $(2N+1)\ln(N+1)-2\ln N!-2N$, qui tend vers $2-\ln2\pi$ par la formule de Stirling.
+
+\emph{(5)} $-\frac12+\frac\kappa2-\frac\gamma2=-\frac12(\gamma+\ln2\pi-1)$.
+\end{proof}
+\emph{Contrôle numérique} ($\sigma_{-1}$ calculé jusqu'à $4\cdot10^6$) : $|E(u)|\sqrt u\le0{,}128$ sur $200\,000$ valeurs de $u\in[2,4\cdot10^6[$ tirées au hasard, le maximum étant atteint près de $u=2$ ; la somme partielle de $\kappa$ à $2\cdot10^6$ termes vaut $0{,}16212285$ pour $2-\ln2\pi=0{,}16212293$.
+
+\begin{lemma}[convolution]\label{lem:C}
+Soit $b:\NN\to\mathbb C$ et $\delta\in\,]0,\frac14]$ avec $N_\delta(b)=\sum_n|b(n)|\,n^{1/2-\delta}<\infty$, et $B(s)=\sum_nb(n)n^{-s}$. Pour $Y\ge2$,
+\[\sum_{1\le k<Y}\Bigl(1-\frac kY\Bigr)(b*\sigma_{-1})(k)=\frac{\zeta(2)}2B(1)\,Y-\frac12B(0)\bigl[\ln Y+\gamma+\ln2\pi-1\bigr]-\frac12B'(0)+O_\delta\bigl(N_\delta(b)\,Y^{-1/2+2\delta}\bigr).\]
+\end{lemma}
+\begin{proof}
+La somme vaut $\sum_{n<Y}b(n)\,T(Y/n)$. J'applique le lemme~\ref{lem:T} à chaque $T(Y/n)$ : l'erreur totale est $\le CY^{-1/2}\sum_{n<Y}|b(n)|n^{1/2}\le CN_\delta Y^{-1/2+\delta}$. Je complète ensuite les sommes des termes principaux à tous les $n\ge1$ : pour $n\ge Y$, $\frac1n\le n^{1/2-\delta}Y^{-3/2+\delta}$ et $\ln n+C\ll n^{1/2-\delta}Y^{-1/2+2\delta}$. Enfin $\sum_nb(n)=B(0)$, $\sum_nb(n)/n=B(1)$ et $\sum_nb(n)\ln n=-B'(0)$.
+\end{proof}
+
+\subsection{La proposition~S avec l'exposant $\frac12$}
+\begin{proposition}[S$'$]\label{prop:Sprime}
+Pour tout $\varepsilon>0$, $X\ge1$ et $z\ge3X$ : $R_{\rm f}(X)=\frac13\ln X+c_{\rm f}+O_\varepsilon\bigl(X^{-1/2+\varepsilon}\bigr)$.
+\end{proposition}
+\begin{proof}
+Je reprends les étapes~(1), (2) et~(6) de la démonstration de la proposition~\ref{prop:S} et je remplace (3)--(5). Au niveau $\infty$, avec $Y=3X$, il faut évaluer $\sum_{D\ \mathrm{pair}}w(D)\bigl(CF(D)-1\bigr)(1-D/Y)^+$ à $O(Y^{-1/2+\varepsilon})$ près. La série de Dirichlet de $D\mapsto w(D)CF(D)$ est
+\[\tfrac12\bigl(3^{1-s}-1\bigr)2^{-s}\zeta(s)\,C\Phi(s)=\zeta(s)\zeta(s+1)B(s),\qquad B(s)=\tfrac12\bigl(3^{1-s}-1\bigr)2^{-s}\bigl(1-2^{-1-s}\bigr)\bigl(1-3^{-1-s}\bigr)C\Psi(s),\]
+par l'étape~(3) de la démonstration de la proposition~\ref{prop:S}. Le facteur local de $\Psi$ en $p\ge5$ vaut $1+\frac{2p^{-s}}{p(p-2)}-\frac{p^{-2s}}{p(p-2)}$, de sorte que ses coefficients vérifient $\sum|b|\,n^{1/2-\delta}<\infty$ pour tout $\delta>0$ ; les autres facteurs sont des polynômes de Dirichlet. Donc $N_\delta(b)<\infty$, et $w\,CF=b*\sigma_{-1}$. Les valeurs sont $B(1)=0$ (zéro de $3^{1-s}-1$), $B(0)=\frac12\cdot2\cdot\frac12\cdot\frac23\cdot C\Psi(0)=\frac13$ (car $C\Psi(0)=1$) et
+\[\frac{B'}B(0)=-\tfrac32\ln3-\ln2+\ln2+\tfrac12\ln3+\frac{\Psi'}\Psi(0)=-\ln3 .\]
+Le lemme~\ref{lem:C} donne $\sum_{D<Y}(1-\frac DY)w(D)CF(D)=-\frac16[\ln Y+\gamma+\ln2\pi-1]+\frac16\ln3+O(Y^{-1/2+\varepsilon})=-\frac16[\ln X+\gamma+\ln2\pi-1]+O(X^{-1/2+\varepsilon})$. Pour la somme sans $F$ : $w(D)=\frac32\ind_{3\mid D}-\frac12$, $\sum_{D\ \mathrm{pair}<Y}(1-\frac DY)=S(\frac Y2)$ et $\sum_{D\ \mathrm{pair},\,3\mid D,\,D<Y}(1-\frac DY)=S(\frac Y6)$, avec $S(v)=\frac{v-1}2+O(\frac1v)$ (étape~(1) du lemme~\ref{lem:T}) ; d'où $\sum_{D<Y}(1-\frac DY)w(D)=\frac32\bigl(\frac Y{12}-\frac12\bigr)-\frac12\bigl(\frac Y4-\frac12\bigr)+O(\frac1Y)=-\frac12+O(\frac1Y)$. Par différence, et avec $\varrho=O(\ln Y/Y)$ (étape~(1)), $T(X)=-\frac16[\ln X+\gamma+\ln2\pi-4]+O(X^{-1/2+\varepsilon})$, puis $R_{\rm f}=1-2T$. Le passage au niveau $z\ge3X$ est l'étape~(6).
+\end{proof}
+L'argument n'utilise aucune borne sur $\zeta$ : le déplacement de contour de la proposition~\ref{prop:S} est limité à l'exposant $\frac13$ par la convexité, et ne dépasserait pas $\frac12$ même sous l'hypothèse de Lindelöf. Le calcul direct de la remarque~\ref{rem:Snum} montre une décroissance bien plus rapide que $X^{-1/2}$.
+
+\subsection{Le terme $E_3$ rééquilibré et l'erreur finale}
+\begin{lemma}[$E_3$ avec $j_1$ libre]\label{lem:E3v3}
+Sous (MV), pour $z\ge z_0$ et tout entier $j_1\ge1$ avec $\rho j_1\ge1$,
+\[|E_3|\ll t^{1/2}\rho^{-7/4}+\rho^{-5}j_1^{-3}+t\,j_1^{3/2}+t^2j_1^2 .\]
+Avec $j_1=\lceil(\rho^5t)^{-2/9}\rceil$ et $z=(\ln y)^A$ : $|E_3|\ll\theta^{1/2}\rho^{-7/4}+\theta^{2/3}\rho^{-5/3}$.
+\end{lemma}
+\begin{proof}
+C'est la démonstration du lemme~\ref{lem:E3} en gardant $j_1$ libre. La partie~(a) ne dépend pas de $j_1$ (je majore la somme sur $j\ge j_1$ par la somme sur tous les $j$) ; la partie~(b) donne $\rho^{-5}j_1^{-3}$ (Markov d'ordre $8$, il faut $\rho j_1\ge1$) ; la partie~(c) donne $tj_1^{3/2}$ et $t^2j_1^2$. L'égalisation $\rho^{-5}j_1^{-3}=tj_1^{3/2}$ donne $j_1=(\rho^5t)^{-2/9}$ et la valeur $t^{2/3}\rho^{-5/3}$ ; le terme $t^2j_1^2=t^{14/9}\rho^{-20/9}$ lui est inférieur dès que $t^{8/5}\le\rho$, ce qui est le cas puisque $t\asymp\ln\ln y/\ln y$ et $\rho\asymp1/\ln\ln y$.
+\end{proof}
+Dans le lemme~\ref{lem:E3}, le seuil $j_1=\lceil\theta^{-1/2}\rceil$ donnait le terme $\theta^{1/4}\rho^{-1}$ de $\epsilon_1$, qui était dominant. Le nouveau bilan de la proposition~\ref{prop:A} est
+\[\epsilon_1'=\theta^{1/2}\rho^{-11/4}+\theta^{2/3}\rho^{-8/3}+\theta\rho^{-1}\ln\ln y+\rho_y^{1/2-\varepsilon},\]
+le dernier terme venant de $E_1$ et $E_2$ sous (L2), (L3). La coupure $K_0=\lceil\theta^{-1/2}\rceil$ est conservée : les rangs $K\le K_0$ coûtent $\theta^{1/2}\rho^{-1}$, déjà contenu dans $\epsilon_1'$.
+
+\begin{theorem}[erreur en $m^{-1/2+\varepsilon}$]\label{thm:v3err}
+Soit $z=(\ln y)^A$ avec $A\ge4$ fixé. Sous (L2), (L3), (MV), pour tout $\varepsilon>0$, quand $y\to\infty$,
+\[R(m)=\tfrac13\ln m+\tfrac13\ln2\pi+O_\varepsilon\bigl(m^{-1/2+\varepsilon}\bigr).\]
+\end{theorem}
+\begin{proof}
+Je suis la démonstration du théorème~\ref{thm:principal}, avec $\ell=\ln y$, $L=\ln\ln y$, $\rho_z\asymp1/(AL)$, $\rho_y\asymp1/\ell$, $\theta\asymp AL/\ell$ et $m\asymp\ell$. Quatre changements.
+(1) \emph{Amincissement.} Les trois termes de la proposition~\ref{prop:amincissement}, multipliés par $2m+1\asymp1/\rho_y$, donnent un terme exponentiellement petit, $A^2L^2\ell^{1-A}$ et $\ell^{3-A}/(A^2L^2)$ ; c'est le choix $A\ge4$ qui rend ce dernier $\le\ell^{-1}$ (pour $A=3$ on retrouve $L^{-2}$).
+(2) \emph{Variance de fenêtre.} Pour $K_0<K\le K_1$, $X=K/\rho\le z/3$ et la proposition~\ref{prop:Sprime} donne une erreur $O((K/\rho)^{-1/2+\varepsilon})$, avec $\E_K[(K/\rho)^{-1/2+\varepsilon}]\ll(\rho\theta)^{1/2-\varepsilon}=\rho_y^{1/2-\varepsilon}$.
+(3) \emph{Passage fenêtre $\to$ rang} : l'énoncé~(A) a l'erreur $O(\rho\,\epsilon_1')$.
+(4) \emph{Composition} : inchangée ; $\gamma$ et le $-1$ disparaissent exactement. Le tableau~\ref{tab:budget} donne la taille de chaque terme ; le plus grand est $(AL)^{13/4}\ell^{-1/2}\ll_\varepsilon m^{-1/2+\varepsilon}$.
+\end{proof}
+\begin{table}[h]
+\centering\footnotesize
+\caption{Bilan des erreurs du théorème~\ref{thm:v3err} avec $z=\ell^A$, $A\ge4$ ($\ell=\ln y$, $L=\ln\ln y$).}\label{tab:budget}
+\begin{tabular}{>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.2cm}}
+\toprule Terme & Taille & Origine\\\midrule
+(A) $E_3$, partie $\theta^{1/2}\rho^{-11/4}$ & $(AL)^{13/4}\ell^{-1/2}$ & lemme~\ref{lem:E3v3}(a)\\
+(A) $\theta^{2/3}\rho^{-8/3}$ (seuil $j_1$ rééquilibré) & $(AL)^{10/3}\ell^{-2/3}$ & lemme~\ref{lem:E3v3}(b)(c)\\
+(A) $\theta\rho^{-1}\ln\ln y$ ($E_1,E_2$, $K_0$) & $A^2L^3\ell^{-1}$ & inchangé\\
+(A) $J_0^{-1/2+\varepsilon}$ & $\ell^{-1/2+\varepsilon}$ & (L2), (L3)\\
+proposition~S$'$ & $\rho_y^{1/2-\varepsilon}\asymp\ell^{-1/2+\varepsilon}$ & proposition~\ref{prop:Sprime}\\
+$\E\ln K$ et facteur $\frac{1-\rho_y/2}{1-\theta}$ & $AL^2\ell^{-1}$ & composition\\
+$\ln(1+m)-\ln m$ & $\ell^{-1}$ & composition\\
+Le Cam & $\ell^{3-A}/(A^2L^2)$ & amincissement\\
+Tchebychev, $\beta_0/\rho_y$ & $A^2L^2\ell^{1-A}$ & amincissement\\
+rangs $K>K_1$ ; $\e^{-\theta K_*/2}/\rho_y$ & $\e^{-c\ell^{A-1}}$ & queue de la loi du rang\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[ce qui plafonne à $m^{-1/2}$]\label{rem:plafond}
+Le plancher $\ell^{-1/2}$ vient de deux endroits : la partie~(a) du lemme~\ref{lem:E3} (le terme $t^{1/2}\rho^{-7/4}$ vient du moment d'ordre $4$ de $Y_j$ et n'a pas de levier en $j_1$), et les exposants de (L2), (L3). Descendre plus bas demande un contrôle plus fin de $E_3$ \emph{et} de meilleurs exposants dans (L2), (L3). L'erreur réelle est bien plus petite : des mesures sur la roue amincie jusqu'à $m=500$ (environ $10^{10}$ survivants par valeur de $m$) donnent $e(m)=R-F\simeq(0{,}79\ln m-1{,}0)/m$ sur $40\le m\le500$. Le rapport $e\,m/\ln m$, voisin de $0{,}46$--$0{,}49$ pour $m\le10$ (tableau~\ref{tab:mc}), n'est donc pas constant : il vaut $0{,}564$ à $m=100$ et $0{,}619$ à $m=500$. Ce terme suivant n'est que mesuré.
+\end{remark}

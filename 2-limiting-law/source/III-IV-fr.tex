@@ -1,0 +1,1620 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\tolerance=1500 \emergencystretch=2em
+
+\newtheorem{theorem}{Théorème}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemme}
+\newtheorem{corollary}[theorem]{Corollaire}
+\theoremstyle{definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{remark}[theorem]{Remarque}
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\abstractname}{Résumé}
+\renewcommand{\refname}{Références}
+
+\newcommand{\Sing}{\mathfrak{S}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\sw}{\rho}
+\newcommand{\Jr}{\mathcal{J}}
+\DeclareMathOperator{\Et}{\mathbf{E}}
+\DeclareMathOperator{\Var}{Var}
+
+\makeatletter
+\renewcommand{\keywordsname}{Mots-cl\'es}
+\@namedef{subjclassname@2020}{Classification math\'ematique par sujets (2020)}
+\@xp\let\@xp\subjclassname\csname subjclassname@2020\endcsname
+\makeatother
+
+\begin{document}
+
+\title[Une loi limite pour les séries singulières de triplets]
+      {Une loi limite pour les séries singulières de triplets\\
+       à extrémités fixées : roues, intervalles et non-gaussianité}
+
+\author{Mourad Zkik}
+\address{Bruxelles, Belgique}
+\email{mourad.zkik@gmail.com}
+
+\date{25 décembre 2026}
+
+\subjclass[2020]{11N05, 11N37, 11N36, 11K65, 60F05}
+\keywords{Série singulière de Hardy--Littlewood, écarts entre premiers, résidus réduits, roue
+primorielle, loi limite, caractères impairs, moments, non-gaussianité, preuve assistée par ordinateur}
+
+\begin{abstract}
+Soit $\Sing$ la série singulière de Hardy--Littlewood et soit $M_1(2n)$ la somme des
+$\Sing(\{0,j,2n\})/\Sing(\{0,2n\})$ pour $0<j<2n$, nombre attendu de premiers strictement
+intérieurs à un intervalle de longueur $2n$ à extrémités premières. Nous étudions la fluctuation
+$V(n)=M_1(2n)-2n+\log(2n)+\gamma+\log(2\pi)$. Sur les roues primorielles complètes, nous calculons
+exactement toutes les projections finies du reste tronqué et obtenons une limite $Z$ symétrique
+non dégénérée, avec un développement orthogonal sur les supports impairs sans carré, la convergence
+de tous les moments et des queues quantitatives. Le profil est orthogonal à toute combinaison de
+sommes de Ramanujan non décalées, et sa projection modulo $3$ a la forme close
+$\pm\frac{\pi}{2\sqrt3}\prod_{p\equiv2\,(3)}(1-4/(p-1)^2)=\pm0{,}6260957\ldots$ Nous proposons ensuite
+une démonstration, soumise à vérification indépendante, de la convergence en loi de $V$ sur
+$(X/2,X]$ vers $Z$, avec convergence de tous les moments entiers, sous le poids naturel
+$\Sigma(2n)$ et, avec une autre limite, sous la probabilité uniforme. Une coupure sur les deux
+diviseurs d'un décompte exact sépare une fluctuation impaire d'un terme de bord, qui produit le
+centrage $-\log(2n)-\gamma-\log(2\pi)$. Un calcul certifié montre que $Z$ n'est pas gaussienne : son
+quatrième cumulant est strictement positif sous les deux lois.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction et énoncé}\label{sec:intro}
+
+\subsection{Le problème}
+Pour un ensemble fini $E\subset\ZZ$, notons $\nu_p(E)$ le nombre de classes de $E$ modulo $p$ et
+\[
+  \Sing(E)=\prod_p\Bigl(1-\frac{\nu_p(E)}{p}\Bigr)\Bigl(1-\frac1p\Bigr)^{-|E|}
+\]
+la série singulière de Hardy--Littlewood. Écrivons $\Sigma(2n)=\Sing(\{0,2n\})$ et
+\begin{equation}\label{eq:M1}
+  M_1(2n)=\sum_{0<j<2n}\frac{\Sing(\{0,j,2n\})}{\Sing(\{0,2n\})}.
+\end{equation}
+La quantité $M_1(2n)$ est le premier moment du nombre de premiers intérieurs à un intervalle
+d'extrémités premières, tel que le prédit la conjecture de Hardy--Littlewood : si les deux
+extrémités d'un intervalle de longueur $2n$ sont premières, $M_1(2n)$ est le nombre attendu de
+premiers strictement intérieurs. Son comportement est donc celui d'un comptage de premiers,
+observé à travers les seules densités locales.
+
+On sait \cite{ZkikI,ZkikII} que $M_1(2n)-2n$ est de
+taille $\log n$, et \cite{ZkikVII} établit
+\begin{equation}\label{eq:coeff}
+  \frac{M_1(2n)-2n}{\log(2n)}\longrightarrow-1
+\end{equation}
+pour presque tout écart pair, hors d'un ensemble exceptionnel de cardinal
+$\ll X\exp\{-\tfrac12\sqrt{\log X}/(\log\log X)^2\}$ dans $(X,2X]$ . Myung \cite{Myung} a démontré \eqref{eq:coeff} pour tout écart pair, avec un reste
+$O((\log n)^{8/9}(\log\log n)^B)$, et \cite{ZkikV} propose l'exposant $(1+4/\pi)/3$. Ces travaux
+portent sur le terme principal.
+Le présent travail porte sur ce qui reste quand on l'a retiré.
+
+\subsection{La fluctuation et la roue}
+Posons
+\begin{equation}\label{eq:V}
+  V(n)=M_1(2n)-2n+\log(2n)+\gamma+\log(2\pi),
+\end{equation}
+où $\gamma$ est la constante d'Euler. Sur $n\in I=(X/2,X]$ nous considérons deux probabilités :
+la probabilité uniforme, et la probabilité de densité proportionnelle au poids $\Sigma(2n)$,
+pour laquelle nous écrivons $\langle\cdot\rangle_X$. La seconde est la probabilité naturelle du
+problème, puisque $\Sigma(2n)$ est précisément la densité avec laquelle les intervalles de
+longueur $2n$ apparaissent avec deux extrémités premières ; c'est elle qui rend les formules
+exactes. Les deux probabilités donnent deux variables limites différentes, de variances différentes ;
+la remarque \ref{rem:num} revient sur ce point, qui explique un écart apparent avec les mesures
+numériques de \cite{ZkikI}.
+
+Pour chaque premier impair $p$, soit $\mu_p$ la loi sur $\ZZ/p\ZZ$ qui donne la masse
+$1/(p-1)$ à zéro et la masse $(p-2)/(p-1)^2$ à chacune des $p-1$ unités ; la masse totale vaut
+\[
+  \frac1{p-1}+(p-1)\cdot\frac{p-2}{(p-1)^2}=\frac{1+(p-2)}{p-1}=1 .
+\]
+Posons $\mu=\bigotimes_{p>2}\mu_p$, loi produit sur $\widehat{\ZZ}^{\mathrm{impair}}$. La loi
+$\mu$ est exactement la loi induite par le poids $\Sigma(2n)$ : le poids est proportionnel à
+$\prod_{p|n,\,p>2}(p-1)/(p-2)$, de sorte que la probabilité pondérée de l'événement $p\mid n$
+vaut
+\[
+  \frac{\tfrac1p\cdot\tfrac{p-1}{p-2}}{\tfrac1p\cdot\tfrac{p-1}{p-2}+\tfrac{p-1}{p}}
+  =\frac{\tfrac1{p-2}}{\tfrac1{p-2}+1}=\frac1{p-1}.
+\]
+Sous la probabilité uniforme on obtient de même la loi produit uniforme.
+
+Pour $y\ge3$, soit $T=\prod_{2<p\le y}p$ et soit $M_{1,y}$ la quantité obtenue en tronquant aux
+premiers $p\le y$ le quotient local qui définit \eqref{eq:M1}, le facteur en $2$ étant conservé.
+Posons
+\begin{equation}\label{eq:RT}
+  R_T=M_{1,y}(2n)-2n+\frac{2T}{\varphi(T)} .
+\end{equation}
+
+\subsection{Énoncé}
+
+\begin{theorem}[roues]\label{th:A}
+Sous $\mu$, les restes $R_T$, $T=T_y$, convergent quand $y\to\infty$, en loi et dans tout
+$L^r$, $1\le r<\infty$, vers une variable aléatoire $Z$ symétrique non dégénérée. Elle admet un
+développement orthogonal $Z=\sum_qZ_q$ sur les $q>1$ impairs sans carré, à composantes explicites
+(théorème \ref{th:limite}), et $\|Z-\sum_{q\le Q}Z_q\|_r\ll_{r,\varepsilon}Q^{-1/2+\varepsilon}$
+(proposition \ref{prop:queues}). Ses profils conditionnels sachant $n\bmod q$ sont explicites
+(théorème \ref{th:proj}), $Z$ est orthogonale à toute combinaison de sommes de Ramanujan non
+décalées (proposition \ref{prop:parite}), et
+\[
+\Et_\mu[Z\mid n\equiv\pm1\ (3)]=\pm K_\infty,\qquad
+K_\infty=\frac{\pi}{2\sqrt3}\prod_{p\equiv2\,(3)}\Bigl(1-\frac4{(p-1)^2}\Bigr)=0{,}6260957\ldots
+\]
+(corollaire \ref{cor:trois} et proposition \ref{prop:trois}).
+\end{theorem}
+
+\begin{theorem}[proposé]\label{th:main}
+Soit $Z$ la variable du théorème \ref{th:A}. Quand $X\to\infty$,
+\[
+  V\Longrightarrow Z,\qquad
+  \langle V^j\rangle_X\longrightarrow\Et_\mu Z^j\quad(j\ge1\ \text{entier fixé}).
+\]
+La même conclusion vaut pour la probabilité uniforme sur $I$, en remplaçant $\mu$ par la loi
+produit uniforme, y compris dans la définition de la limite. Les variances diffèrent.
+\end{theorem}
+
+Le cas $j=1$ du théorème fournit la valeur du centrage, à savoir
+$\langle M_1(2n)-2n+\log(2n)\rangle_X\to-\gamma-\log(2\pi)$, puisque $Z$ est symétrique donc
+d'espérance nulle. Le cas $j=2$ fournit la variance. La convergence en loi fournit
+\eqref{eq:coeff} en densité, et la borne de norme de la section \ref{sec:moments} en fournit une
+version quantitative.
+
+\begin{corollary}\label{cor:exc}
+Pour tout $\delta>0$ fixé, sous chacune des deux probabilités sur $I$,
+\[
+  \Pr_I\Bigl[\,\Bigl|\frac{M_1(2n)-2n}{\log(2n)}+1\Bigr|>\delta\,\Bigr]
+  \le\exp\{-c_\delta(\log X)^{2/5}\log\log X\}
+\]
+pour $X$ assez grand, avec $c_\delta>0$ dépendant de $\delta$ seul.
+\end{corollary}
+
+\begin{remark}[portée]\label{rem:portee}
+L'énoncé concerne les séries singulières et ne contient aucune assertion sur le nombre effectif
+de triplets de premiers : c'est un théorème sur les densités locales, pas sur les premiers. Par
+ailleurs le majorant du corollaire \ref{cor:exc} reste supérieur à $1/X$, de sorte qu'une
+exception isolée dans $I$ est compatible avec l'énoncé. L'énoncé ponctuel \eqref{eq:coeff} pour
+tout écart pair est dû à Myung \cite{Myung}, par une méthode toute différente, que nous n'utilisons pas.
+\end{remark}
+
+\subsection{Plan et idée de la preuve}
+Les sections \ref{sec:objet} à \ref{sec:queues} travaillent sur la roue complète. L'écriture du
+reste tronqué comme une somme de dents de scie montre qu'il est impair ; le théorème chinois donne
+alors exactement toutes ses projections conditionnelles comme produits d'opérateurs qui commutent,
+et leurs limites vivent sur le sous-espace impair, où apparaissent les caractères de Dirichlet
+impairs et $L(1,\chi)$. On obtient ainsi le théorème \ref{th:A}. La section \ref{sec:calculs} donne
+des calculs exacts et certifiés sur les premières roues.
+
+La difficulté est que $M_1(2n)$ est une somme de $2n$ termes dont chacun dépend de la
+factorisation de $j$, de $n$ et de $n-j$ simultanément. La section \ref{sec:decompte} la
+remplace par un décompte exact : après développement du quotient local sur les diviseurs, le
+nombre de termes devient le nombre $N$ de solutions positives d'une équation linéaire
+$ki+tj=m$, et la formule de Popoviciu exprime $N-m/(kt)$ au moyen de la fonction en dents de
+scie $\sw$. Il reste une somme sur les triplets $(k,t,h)$, que l'on coupe en un carré
+$k,t\le U$ et deux bandes.
+
+Les sections \ref{sec:densite} et \ref{sec:centrage} traitent les bandes : elles sont de nature
+abélienne, et produisent exactement le centrage $-\log n-\log(2\pi)$, les termes arithmétiques
+$J_n-K_n$ qui y apparaissent étant annulés par l'axe $k=1$ du carré. C'est là que la constante
+$\gamma+\log(2\pi)$ est produite, par la formule de Stirling.
+
+Les sections \ref{sec:comparaison} à \ref{sec:roues} traitent le carré. La somme $A_U$ qui y
+subsiste est une somme de dents de scie dont les périodes divisent $T$ ; c'est donc une
+fonction de la réduction de $n$ modulo $T$, c'est-à-dire une variable aléatoire sur la roue.
+Deux estimations relient les deux mondes : la relation \eqref{eq:un} compare $V$ à sa troncature
+$P_D$ en norme $L^2$ sur l'intervalle, et la relation \eqref{eq:deux} transfère les moments de
+$P_D$ de l'intervalle à la roue. La section \ref{sec:roues} montre la convergence sur la roue
+elle-même, par une estimation de corrélation conditionnelle. La section \ref{sec:moments}
+combine le tout par interpolation, et la section \ref{sec:loi} identifie la loi.
+
+\section{L'objet et deux limites à distinguer}\label{sec:objet}
+
+Pour un ensemble fini $D$ d'entiers, soit $\nu_p(D)$ son nombre de classes de résidus modulo $p$.
+Pour $H$ pair positif, écrivons
+\[
+  \Sing(D)=\prod_p\frac{1-\nu_p(D)/p}{(1-1/p)^{|D|}},\qquad
+  \Sigma(H)=\Sing(\{0,H\}),\qquad
+  M_1(H)=\sum_{0<j<H}\frac{\Sing(\{0,j,H\})}{\Sigma(H)} .
+\]
+Ce sont les facteurs locaux de la conjecture des $k$-uplets premiers \cite{HL}. Un indice $[P]$
+restreint les produits aux premiers divisant $P$. Le nombre de décalages entiers distincts au
+dénominateur n'est pas modifié par les collisions modulo un premier.
+
+Soient $T$ impair sans facteur carré, $P=2T$, $d_T=P/\varphi(P)$ et $1\le n\le T$. Choisissons
+$n$ avec probabilité $\Sigma_{[P]}(2n)/(2T)$. Conditionnellement à cet écart, choisissons $a$
+uniformément parmi les résidus modulo $P$ pour lesquels $a$ et $a+2n$ sont des unités. Si
+$D(a,n)$ compte les unités strictement comprises entre ces extrémités, le théorème des restes
+chinois donne
+\begin{equation}\label{eq:RTw}
+  M_{1,[P]}(2n)=d_T\,\Et[D(a,n)\mid n],\qquad
+  R_T(n)=M_{1,[P]}(2n)-2n+d_T .
+\end{equation}
+Chaque probabilité locale conditionnelle est en effet la fraction des positions de départ
+survivantes après ajout d'un décalage intérieur. De façon équivalente, on choisit deux unités
+indépendantes uniformes et l'on prend leur différence orientée modulo $P$, en représentant zéro
+par $P$ ; le comptage des paires par différence donne exactement la loi affichée. Le terme $d_T$
+est le poids des deux demi-extrémités.
+
+\begin{remark}[deux expériences distinctes]\label{rem:deux}
+La loi de $R_T$ sur une période complète diffère de l'échantillonnage de la série non tronquée
+sur un intervalle croissant. Les sections \ref{sec:objet} à \ref{sec:queues}
+construisent l'objet limite sur les roues ; le transfert aux intervalles est l'objet des sections
+\ref{sec:decompte} à \ref{sec:loi}. Kowalski \cite{K} étudie la répartition des séries singulières lorsque les uplets
+varient ; notre variable est une somme centrée de facteurs de triplets normalisés à deux
+extrémités prescrites. Aucune conjecture sur les comptages de premiers, ni sur le coefficient
+logarithmique ponctuel de $M_1$, n'est supposée.
+\end{remark}
+
+\section{Projections conditionnelles exactes}\label{sec:proj}
+
+Pour $p$ premier impair, posons
+\[
+  s_p(a)=\frac{p\,(p-|\{0,a\}\bmod p|)}{(p-1)^2},\qquad
+  f_p(i,a)=\frac{p\,(p-|\{0,i,a\}\bmod p|)}{(p-1)\,(p-|\{0,a\}\bmod p|)} .
+\]
+Identifions $a=n\bmod T$ à ses coordonnées premières par le théorème des restes chinois : les
+coordonnées $a_p$ sont indépendantes, de loi $s_p(a_p)/p$. Soit $\psi(t)=1/2-\{t\}$ hors des
+entiers et zéro aux entiers, et $f_T=\prod_{p\mid T}f_p$. Le facteur en $2$ restreint les
+positions aux entiers pairs, de sorte que
+\begin{equation}\label{eq:dent}
+  R_T(a)=2\sum_{1\le i<n}f_T(i,a)-2n+\frac{2T}{\varphi(T)}
+        =4\sum_{i\bmod T}\psi(i/T)\,f_T(i,a).
+\end{equation}
+En effet $f_T(i,a)=f_T(a-i,a)$, sa somme en $i$ vaut $T$ et ses valeurs aux extrémités valent
+$T/\varphi(T)$. En moyennant la dent contre sa réflexion, la somme des deux dents est
+l'indicatrice de l'arc ouvert de $0$ à $n$, plus un demi-poids à chaque extrémité, moins $n/T$ ;
+pour $n=T$ on prend l'arc complet avec les deux demi-poids en zéro. \emph{En particulier $R_T$
+est impaire.}
+
+Pour $q\mid T$ et $(b,q)=1$, écrivons $U_bF(a)=F(b^{-1}a\bmod q)$ ; c'est une isométrie pour la
+norme du supremum comme pour la norme quadratique pondérée. Posons
+\[
+  A_p=\frac{p}{(p-1)^2}\bigl((p-2)I+U_p\bigr)\qquad(p\nmid q).
+\]
+
+\begin{theorem}\label{th:proj}
+Le profil conditionnel de $R_T$ sachant $a\bmod q$ vaut
+\[
+  F_{q,T}=\prod_{p\mid T/q}A_p\,R_q,
+\]
+et pour un seul premier $q$, $R_q(a)=4q\psi(a/q)/((q-1)(q-2))$.
+\end{theorem}
+
+\begin{proof}
+Moyenner $f_p(i,a)$ sur la loi locale de l'extrémité donne $s_p(i)$ : multiplier par $s_p(a)$,
+puis moyenner le facteur de triplet obtenu sur la dernière position. Écrivons
+$s_p(i)=p(p-2)(1+\ind_{p\mid i}/(p-2))/(p-1)^2$ et développons sur $b\mid T/q$. En posant
+$i=bj$, les facteurs restants sont $f_q(j,b^{-1}a)$. Sommer la dent centrée sur les $T/(bq)$
+relèvements de chaque classe $j$ modulo $q$ redonne $\psi(j/q)$ par la formule de
+multiplication, saut compris. D'où le produit. Pour $q$ premier et $a$ non nul, seul l'excès de
+poids en $i=a$ subsiste dans la somme des dents ; en zéro on utilise l'imparité.
+\end{proof}
+
+\subsection{Produits infinis sur le sous-espace impair}
+Soit $T_y$ le produit des premiers impairs au plus $y$. Pour $q>1$ fixé et $F$ impaire modulo
+$q$, posons
+\[
+  L_qF=\frac{\pi}{2q}\sum_{\substack{1\le j<q\\(j,q)=1}}\cot(\pi j/q)\,U_jF .
+\]
+
+\begin{lemma}\label{lem:Aq}
+Sur les fonctions impaires, les produits $\prod_{p\mid T_y,\,p\nmid q}A_p$ ont une norme
+d'opérateur pour le supremum $O(\log(2q))$ uniformément en $y$, et convergent, à $q$ fixé, vers
+\[
+  A_q=\Bigl(\prod_{p>2,\,p\nmid q}\Bigl(I-\frac{(I-U_p)^2}{(p-1)^2}\Bigr)\Bigr)(I-U_2/2)\,L_q .
+\]
+\end{lemma}
+
+\begin{proof}
+La multiplication par $I-U_p/p$ donne le facteur local entre crochets, dont la distance à
+l'identité est au plus $4/(p-1)^2$. Il reste à borner les facteurs réciproques. Pour $s>1$,
+$\sum_{(j,q)=1}U_j/j^s$ est leur produit de Dirichlet complet, $2$ compris. En $s\ge1$ il est de
+norme $O(\log(2q))$ sur les fonctions impaires : sommer jusqu'à $q$ absolument, puis appliquer
+une sommation partielle au reste, les périodes complètes étant de somme nulle. En $s=1$,
+l'appariement de $j$ et $q-j$ et le développement en fractions partielles de la cotangente
+\cite{DLMF} donnent $L_q$.
+
+Pour $y\ge3$, prenons $s=1+1/\log y$. Retirer les premiers au-dessus de $y$ coûte au plus
+$\exp(\sum_{p>y}p^{-s})=O(1)$ par Chebyshev et sommation partielle. Ramener les facteurs
+conservés de $s$ à $1$ coûte au plus
+$\exp\bigl(2(\log y)^{-1}\sum_{p\le y}(\log p)/p\bigr)\ll1$. Tous les opérateurs commutent ; on
+retire $2$ par multiplication par $I-U_2/2$. À $q$ fixé, le théorème de Mertens en progressions
+\cite{W} donne la convergence de $\sum_{p\nmid q}U_p/p$ sur le sous-espace impair, puisque la
+somme de toutes les translations unités y est nulle. Les termes logarithmiques d'ordre supérieur
+convergent absolument, et la continuité d'Abel identifie la limite à la série de Dirichlet en
+$1$.
+\end{proof}
+
+\section{Une loi limite sur les roues complètes}\label{sec:limite}
+
+Fixons un entier impair $q>1$ sans facteur carré, et soit $G_q$ l'ensemble des $a$ modulo $q$
+premiers à $q$. Pour $p\mid q$, soit $P_p$ l'opérateur qui moyenne la coordonnée $p$ sur les
+unités, et posons
+\[
+  \Pi_q=\prod_{p\mid q}(I-P_p),\qquad \alpha(q)=\prod_{p\mid q}\frac{p}{(p-1)(p-2)},\qquad
+  f(a)=4\psi(a/q).
+\]
+
+\begin{theorem}\label{th:limite}
+Avec $y\to\infty$ et $T=T_y$, la suite $R_T$ converge en loi vers une variable aléatoire $Z$
+symétrique non dégénérée, et tous ses moments convergent. On a le développement orthogonal
+\[
+  Z=\sum_{\substack{q>1\ \mathrm{impair}\\ \mu^2(q)=1}}Z_q,\qquad
+  Z_q=\alpha(q)\prod_{p>2,\,p\nmid q}C_p\;\Pi_qH_qf \quad\text{sur }G_q,
+\]
+où $C_p=I-(I-U_p)^2/(p-1)^2$, $H_q$ représente $(I-U_2/2)L_q$ sur les fonctions impaires, et
+$Z_q$ s'annule hors de $G_q$. La variance vaut
+$\Var Z=\sum_q d(q)\,\|Z_q\|^2_{G_q}$, où $d(q)$ est la masse de $G_q$.
+\end{theorem}
+
+\begin{proof}
+Le théorème \ref{th:proj} écrit le profil conditionnel en $q$ comme un produit d'opérateurs
+appliqué à $R_q$. Le lemme \ref{lem:Aq} donne la convergence de ces produits sur le sous-espace
+impair, uniformément bornée par $O(\log 2q)$. L'imparité de $R_T$ (section \ref{sec:proj})
+place toute la masse sur ce sous-espace. Les supports distincts sont orthogonaux : si $p$ divise
+un support et pas l'autre, la moyenne en la coordonnée $p$ annule le produit, car
+$\Pi_q$ retire la moyenne de chaque coordonnée de $q$. La somme des carrés des normes converge
+par le lemme \ref{lem:correctif} ci-dessous, d'où la convergence dans $L^2$, puis dans tout $L^r$
+par la borne de norme de la section \ref{sec:queues}. La non-dégénérescence résulte du calcul du
+terme $q=3$, strictement non nul.
+\end{proof}
+
+\subsection{L'obstruction de parité}\label{sec:parite}
+
+\begin{proposition}\label{prop:parite}
+Soit $G$ une combinaison linéaire quelconque, finie ou convergente dans $L^2$, de sommes de
+Ramanujan non décalées $a\mapsto c_m(a)$, $m\ge1$. Alors $\Et[ZG]=0$ et par conséquent
+\[
+  \Et|Z-G|^2=\Et Z^2+\Et|G|^2 .
+\]
+Aucune telle combinaison n'approche $Z$ mieux que zéro.
+\end{proposition}
+
+\begin{proof}
+Chaque $c_m$ est paire : $c_m(-a)=c_m(a)$. La loi de $a$ est invariante par $a\mapsto-a$, et $Z$
+est impaire d'après \eqref{eq:dent}. Le produit $ZG$ est donc impair pour une loi symétrique, et
+sa moyenne est nulle. La seconde égalité est le théorème de Pythagore.
+\end{proof}
+
+Cette orthogonalité est \emph{exacte} et ne dégrade pas : elle n'est pas un petit terme d'erreur
+mais une annulation complète. Elle explique pourquoi une analyse de Fourier menée sur la base des
+sommes de Ramanujan non décalées ne peut rien dire de $Z$, et elle impose de travailler sur le
+sous-espace impair. La base de remplacement est fournie par les caractères impairs : pour $q$
+sans facteur carré, les fonctions $a\mapsto\chi(a)$, $\chi$ impair modulo $q$, engendrent
+exactement le sous-espace où vit $Z_q$.
+
+\begin{proposition}[formule sur les strates]\label{prop:strates}
+Pour $m$ sans facteur carré impair et $\ell$ premier à $m$, la projection $\pi_{m,\ell}$ de $Z$
+sur la strate $\{a\equiv\ell\ (m)\}$ admet le développement
+\[
+  \pi_{m,\ell}=\sum_{\chi\ \mathrm{impair}\ (m)}c_{\ell,\chi}\,\overline{\chi(\ell)},\qquad
+  c_{\ell,\chi}=\frac1{\varphi(m)}\sum_{a\in G_m}\chi(a)\,\Et[Z\mid a] ,
+\]
+et $c_{\ell,\chi}=0$ pour tout $\chi$ pair. Les coefficients se calculent par le théorème
+\ref{th:proj} appliqué à $q=m$.
+\end{proposition}
+
+Le facteur $\psi$ fournit en effet, par la formule de multiplication, exactement les sommes de
+Gauss des caractères impairs, les caractères pairs n'ayant aucune contribution.
+
+\subsection{Le module trois sous forme close}\label{sec:trois}
+Soit $\chi$ le caractère non principal modulo $3$.
+
+\begin{corollary}\label{cor:trois}
+Soit $T$ impair sans facteur carré avec $3\mid T$. Sous la loi de la section \ref{sec:objet}, $n\bmod3$
+prend les valeurs $0,1,2$ avec probabilités $\frac12,\frac14,\frac14$, et
+\[
+\Et[R_T\mid n\equiv0,1,2]=0,\ K_T,\ -K_T,\qquad
+K_T=\prod_{p\mid T,\ p>3}\frac{p\,(p-2+\chi(p))}{(p-1)^2}.
+\]
+En particulier $\Var R_T\ge K_T^2/2$.
+\end{corollary}
+
+\begin{proof}
+Les masses sont $s_3(a)/3$, soit $\frac12$ en $0$ et $\frac14$ en chaque unité. Le théorème \ref{th:proj}
+avec $q=3$ donne $R_3(a)=6\psi(a/3)$, égal à $0,1,-1$ en $a=0,1,2$. Cette fonction est impaire modulo
+$3$, donc $U_pR_3=\chi(p)R_3$ et $A_p$ agit par $p(p-2+\chi(p))/(p-1)^2$. La minoration de la variance
+découle de $\Et R_T=0$ et de $\Var R_T\ge\sum_r\Pr(r)\,\Et[R_T\mid r]^2$.
+\end{proof}
+
+\begin{proposition}\label{prop:trois}
+Lorsque $y\to\infty$,
+\[
+K_{T_y}\longrightarrow K_\infty=\frac{\pi}{2\sqrt3}\prod_{p\equiv2\bmod3}\Bigl(1-\frac4{(p-1)^2}\Bigr)
+=0{,}6260957\ldots,
+\]
+et le profil limite modulo $3$ vaut $F_3(\pm1)=\pm K_\infty$.
+\end{proposition}
+
+\begin{proof}
+L'identité $p(p-2+x)(1-x/p)=(p-1)^2-(1-x)^2$ donne le facteur $(1-\chi(p)/p)^{-1}$ si $\chi(p)=1$, et
+$(1-\chi(p)/p)^{-1}(1-4/(p-1)^2)$ si $\chi(p)=-1$. Le second produit converge absolument. Le produit
+eulérien de $L(1,\chi)$ converge dans l'ordre croissant des premiers par le théorème de Mertens dans les
+progressions \cite{W} ; ainsi $\prod_{3<p\le y}(1-\chi(p)/p)^{-1}\to(1-\chi(2)/2)L(1,\chi)=\frac32\cdot
+\frac{\pi}{3\sqrt3}$. La valeur numérique provient du produit sur $p<3\cdot10^7$, dont la queue est
+inférieure à $10^{-7}$.
+\end{proof}
+
+La convergence est lente et non monotone : $K_T=0{,}72917$, $0{,}64167$, $0{,}69514$ pour
+$T=105,1155,15015$ (vérifié par énumération directe des roues), car le produit eulérien ordonné de
+$L(1,\chi)$ oscille. La proposition \ref{prop:trois} transforme l'encadrement de l'annexe \ref{app:C} en
+valeur exacte et explique pourquoi la constante $\Delta^*_6(2)$ de Myung ne fait intervenir que
+$L(1,\chi)$ et $L(0,\chi)=\frac13$ (proposition \ref{prop:myung}). C'est un énoncé sur les roues
+complètes ; l'énoncé correspondant sur les intervalles est le théorème de Myung, discuté à la section
+\ref{sec:related}.
+
+\section{Queues quantitatives, fonction caractéristique et moments}\label{sec:queues}
+
+Notons $S_Q=\sum_{q\le Q}Z_q$ la troncature du développement.
+
+\begin{proposition}\label{prop:queues}
+Pour tout $r\ge2$ et tout $\varepsilon>0$,
+\begin{equation}\label{eq:queue}
+  \|Z-S_Q\|_r\ \ll_{r,\varepsilon}\ Q^{-1/2+\varepsilon} .
+\end{equation}
+En particulier $Z\in L^r$ pour tout $r<\infty$, et les moments de $S_Q$ convergent vers ceux
+de $Z$.
+\end{proposition}
+
+\begin{proof}
+Pour $q>Q$, l'inversion de Möbius donne $\|f\|^2_{G_q}=\tfrac43(1+2\mu_M(q)/q)$ où $\mu_M$ est
+la fonction de Möbius restreinte aux diviseurs de $q$, et $\cot x\le1/x$ sur $(0,\pi/2)$ donne
+$\|H_q\|\le\tfrac34+\tfrac12\log q$. Avec $\|\Pi_q\|\le1$ et le lemme \ref{lem:correctif}, le
+terme de support $q$ est $\ll b(q)(\log q)^2/q^2$ avec
+$b(q)=\prod_{p\mid q}p^4/((p-1)^3(p-2))$, fonction multiplicative de moyenne bornée. La somme
+sur $q>Q$ est donc $\ll Q^{-1+\varepsilon}$ en norme quadratique au carré. Pour $r>2$, les
+$Z_q$ sont bornés en norme du supremum par $O(\alpha(q)\log 2q)$, et l'interpolation de
+Riesz--Thorin entre $L^2$ et $L^\infty$ donne \eqref{eq:queue}.
+\end{proof}
+
+\begin{lemma}[coût du produit correctif]\label{lem:correctif}
+Sur une valeur propre $z$ de $U_p$, de module $1$, avec $a=(p-1)^2$ et $x=1-\Re z$,
+\[
+  \Bigl|1-\frac{(1-z)^2}{a}\Bigr|^2=1+\frac{4x}a-\frac{4(a-1)x^2}{a^2}\le1+\frac1{p(p-2)} .
+\]
+Le produit des majorants sur tous les entiers impairs $\ge3$ vaut $\pi/2$ par la formule de
+Wallis. En retirant les facteurs de $q$, la norme au carré du produit est au plus
+$\tfrac{11}7\prod_{p\mid q}p(p-2)/(p-1)^2$.
+\end{lemma}
+
+\begin{proof}
+Pour $|z|=1$ et $x=1-\Re z$ on a $|1-z|^2=2x$ et
+$\Re(1-z)^2=(1-\Re z)^2-(\Im z)^2=x^2-(2x-x^2)=2x^2-2x$, d'où
+\[
+  \Bigl|1-\frac{(1-z)^2}a\Bigr|^2=1-\frac{2\Re(1-z)^2}a+\frac{|1-z|^4}{a^2}
+  =1+\frac{4x-4x^2}a+\frac{4x^2}{a^2},
+\]
+qui est la forme affichée. C'est une parabole concave en $x$, maximale en $x^*=a/(2(a-1))$,
+valeur licite puisque $a=(p-1)^2\ge4$ entraîne $x^*\le2$ ; sa valeur maximale vaut
+\[
+  1+\frac2{a-1}-\frac1{a-1}=1+\frac1{a-1}=1+\frac1{p(p-2)},
+\]
+de sorte que la majoration est une égalité. Avec $p=2k+1$ on a $p(p-2)=4k^2-1$, et la formule de
+Wallis donne $\prod_{k\ge1}4k^2/(4k^2-1)=\pi/2$. Retirer le facteur $p$ revient à multiplier par
+$p(p-2)/(p-1)^2$, et $11/7>\pi/2$.
+\end{proof}
+
+\subsection{Fonction caractéristique}
+Les supports étant orthogonaux mais non indépendants, la fonction caractéristique ne se factorise
+pas. Elle s'écrit en revanche comme une limite de moyennes finies :
+\[
+  \varphi_Z(t)=\lim_{Q\to\infty}\ \sum_{a\in G_{Q^\sharp}}d(a)\,e^{itS_Q(a)},
+\]
+où $Q^\sharp$ est le produit des premiers impairs au plus $Q$ et $d$ la masse correspondante. La
+proposition \ref{prop:queues} assure que l'erreur commise en tronquant est $O_r(Q^{-1/2+\varepsilon})$
+dans chaque $L^r$, donc $O(|t|Q^{-1/2+\varepsilon})$ sur la fonction caractéristique. Le
+quatrième moment admet l'expression
+\[
+  \Et Z^4=\sum_{q_1,\dots,q_4}\Et[Z_{q_1}Z_{q_2}Z_{q_3}Z_{q_4}],
+\]
+où seuls contribuent les quadruplets dont chaque premier apparaît dans un nombre pair de supports
+ou dans trois d'entre eux au moins, par annulation de la moyenne d'une coordonnée isolée.
+
+\section{Calculs finis}\label{sec:calculs}
+
+Les premiers supports se calculent exactement. Le tableau suivant donne, pour les plus petits
+$q$, la masse $d_u(q)=\varphi(q)/q$ sous la loi uniforme, la masse
+$d_\mu(q)=d_u(q)\prod_{p\mid q}(1-(p-1)^{-2})$ sous la loi des paires, et la contribution
+$d_\nu(q)\|Z_q\|^2$ à la variance.
+
+\begin{center}
+\begin{tabular}{rcccc}
+\toprule
+$q$ & $d_u(q)$ & $d_\mu(q)$ & contribution sous $u$ & contribution sous $\mu$\\
+\midrule
+$3$  & $0{,}6667$ & $0{,}5000$ & $0{,}4310$ & $0{,}3232$\\
+$5$  & $0{,}8000$ & $0{,}7500$ & $0{,}1377$ & $0{,}1291$\\
+$7$  & $0{,}8571$ & $0{,}8333$ & $0{,}0633$ & $0{,}0615$\\
+$11$ & $0{,}9091$ & $0{,}9000$ & $0{,}0215$ & $0{,}0213$\\
+$13$ & $0{,}9231$ & $0{,}9167$ & $0{,}0152$ & $0{,}0151$\\
+$15$ & $0{,}5333$ & $0{,}3750$ & $0{,}0294$ & $0{,}0207$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+La somme sur $3\le q\le7000$, soit $2\,833$ supports, vaut $0{,}786451947167$ sous la loi
+uniforme et $0{,}635074659107$ sous la loi des paires ; la queue au-delà est majorée par
+$0{,}025$ (annexe \ref{app:C}). Les valeurs correspondantes de la variance sont donc comprises
+entre $0{,}786$ et $0{,}812$, et entre $0{,}635$ et $0{,}661$.
+
+\subsection*{Statistiques des projections conditionnelles}
+Le tableau donne des encadrements certifiés du moment d'ordre deux, du moment d'ordre quatre et
+de la fonction caractéristique en $1$ et $2$ du profil $F_m=A_mR_m$ sous la loi des paires
+$\mu_m$, pour les cinq roues $m=3,15,105,1155,15015$. La partie finie est calculée en
+arithmétique entière (rangs des unités, coefficients cotangents sur des grilles de pas $10^{-15}$
+et $10^{-16}$, produits scalaires signés sur 128 bits) ; le produit correctif est appliqué pour
+$2<p\le2\cdot10^6$, et les premiers restants jusqu'à $10^8$, puis au-delà, sont majorés
+rigoureusement en norme d'opérateur.
+\begin{center}\small
+\begin{tabular}{@{}rcc@{}}
+\toprule
+$m$ & $\Et_{\mu_m}F_m^2$ & $\Et_{\mu_m}F_m^4$\\
+\midrule
+3 & $[0{,}1959978557\,;\,0{,}1959979888]$ & $[0{,}0768303190\,;\,0{,}0768304231]$\\
+15 & $[0{,}3830792428\,;\,0{,}3830795018]$ & $[0{,}6297529355\,;\,0{,}6297537843]$\\
+105 & $[0{,}5069663888\,;\,0{,}5069667311]$ & $[1{,}1514726599\,;\,1{,}1514742104]$\\
+1155 & $[0{,}5435978841\,;\,0{,}5435982510]$ & $[1{,}3238881238\,;\,1{,}3238899061]$\\
+15015 & $[0{,}5676062446\,;\,0{,}5676066276]$ & $[1{,}4407675214\,;\,1{,}4407694608]$\\
+\midrule
+$m$ & $\phi_m(1)$ & $\phi_m(2)$\\
+\midrule
+3 & $[0{,}9051606913\,;\,0{,}9051608416]$ & $[0{,}6566208365\,;\,0{,}6566211369]$\\
+15 & $[0{,}8327339799\,;\,0{,}8327341891]$ & $[0{,}5430801466\,;\,0{,}5430805650]$\\
+105 & $[0{,}7888804010\,;\,0{,}7888806414]$ & $[0{,}4670990956\,;\,0{,}4670995763]$\\
+1155 & $[0{,}7763155221\,;\,0{,}7763157710]$ & $[0{,}4457261677\,;\,0{,}4457266653]$\\
+15015 & $[0{,}7681188466\,;\,0{,}7681191008]$ & $[0{,}4305061552\,;\,0{,}4305066636]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Pour $m=15015$, le moment d'ordre quatre standardisé de la projection est dans
+$[4{,}4719711616\,;\,4{,}4719832153]$ ; il concerne la projection, non la loi complète. Par
+projection orthogonale, $\Var_\mu Z\ge0{,}5676062446$, en accord avec l'encadrement ci-dessus.
+Contre le reste effectif $V(2n)$ sur $32768<2n\le65536$ (produits eulériens jusqu'à $10^8$),
+l'erreur quadratique moyenne pondérée de $F_m$ vaut $0{,}428$, $0{,}241$, $0{,}118$, $0{,}082$,
+$0{,}058$ pour les cinq roues ; observations et prédicteurs partagent leur structure arithmétique,
+ce n'est donc pas un test statistique indépendant.
+
+\section{Le décompte exact et les grands produits}\label{sec:decompte}
+
+\subsection{Paramètres}
+Nous fixons une fois pour toutes
+\begin{equation}\label{eq:param}
+  y=X^2,\qquad U=X^{17/20},\qquad D_0=X^{1/5},
+\end{equation}
+et, pour $p>2$,
+\begin{equation}\label{eq:loc}
+  \lambda_p=\frac{p}{(p-1)(p-2)},\quad u_p=(p-3)\lambda_p,\quad
+  \eta_p=\frac{p}{(p-1)^2},\quad v_p=1-\frac1{(p-1)^2}.
+\end{equation}
+Ces quatre quantités vérifient les deux identités
+\begin{equation}\label{eq:masse}
+  u_p+\frac{2\lambda_p}{p}=1,\qquad v_p+\frac{\eta_p}{p}=1,
+\end{equation}
+qui expriment que la masse locale totale vaut $1$ et qui seront utilisées constamment.
+
+\subsection{Le tableau des poids}
+Pour $kth\mid T$, le poids $W=W_n(k,t,h)$ est le produit sur les premiers impairs des cases du
+tableau
+\begin{center}
+\begin{tabular}{c|cccc}
+\toprule
+ & $p\mid k$ & $p\mid t$ & $p\mid h$ & $p\nmid kth$\\
+\midrule
+$p\nmid n$ & $\lambda_p$ & $\lambda_p$ & $0$ & $u_p$\\
+$p\mid n$  & $0$ & $0$ & $\eta_p$ & $v_p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Un terme non nul impose donc $h\mid n$ et $(kt,n)=1$.
+
+\begin{lemma}[décompte]\label{lem:decompte}
+Avec $m=n/h$ et $N=N(k,t,m)=\#\{i,j\ge1:\ ki+tj=m\}$,
+\begin{equation}\label{eq:dec}
+  M_{1,y}-2n=2\sum_{k,t,h}W_n(k,t,h)\Bigl(N-\frac{m}{kt}\Bigr),
+\end{equation}
+la somme portant sur $kth\mid T$.
+\end{lemma}
+
+\begin{proof}
+Écrivons $j=2a$. Le quotient local en $j$ vaut, selon la ligne du tableau,
+$u_p+\lambda_p(\ind_{p\mid a}+\ind_{p\mid n-a})$ si $p\nmid n$, et $v_p+\eta_p\ind_{p\mid a}$
+si $p\mid n$ ; le facteur en $2$ élimine les $j$ impairs et double les autres. Développer le
+produit sur les premiers $p\le y$ revient à choisir, pour chaque $p$, l'un des termes : cela
+produit un triplet $(k,t,h)$ de diviseurs deux à deux premiers entre eux de $T$, où $k$ recueille
+les premiers pour lesquels on a choisi $\lambda_p\ind_{p\mid a}$, $t$ ceux pour lesquels on a
+choisi $\lambda_p\ind_{p\mid n-a}$, et $h$ ceux pour lesquels on a choisi $\eta_p\ind_{p\mid a}$
+avec $p\mid n$. Les conditions de divisibilité associées sont $hk\mid a$ et $ht\mid n-a$. En
+posant $a=hki$ et $n-a=htj$, elles équivalent à $ki+tj=m$ avec $i,j\ge1$, les valeurs $i=0$ et
+$j=0$ étant exclues parce que $0<j<2n$. Le terme constant du développement est le produit des
+$u_p$ et $v_p$, et les identités \eqref{eq:masse} montrent que la somme totale des masses vaut
+$1$, de sorte que le terme $(k,t,h)=(1,1,1)$ contribue $2\cdot m/(kt)\cdot 1=2n$, ce qui donne
+\eqref{eq:dec} après soustraction.
+\end{proof}
+
+\begin{lemma}[Popoviciu]\label{lem:popoviciu}
+Soit $\sw(x)=1-2\{x\}$ hors des entiers et $\sw(x)=0$ aux entiers. Si $(k,t)=1$ alors
+\begin{equation}\label{eq:pop}
+  2\Bigl(N-\frac{m}{kt}\Bigr)=\sw\Bigl(\frac{nh\bar k}{t}\Bigr)+\sw\Bigl(\frac{nh\bar t}{k}\Bigr)
+  -\ind_{k=1}-\ind_{t=1},
+\end{equation}
+les barres désignant les inverses modulo $t$ et modulo $k$ respectivement.
+\end{lemma}
+
+\begin{proof}
+Soient $i_0$ et $j_0$ les représentants positifs minimaux de $m\bar k$ modulo $t$ et de
+$m\bar t$ modulo $k$. Tout couple de solutions s'écrit $i=i_0+t\ell$, $j=j_0-k\ell$, et la
+condition $i,j\ge1$ donne $N=1+(m-ki_0-tj_0)/(kt)$, le quotient étant un entier $\ge-2$. En
+reportant $i_0/t=\{m\bar k/t\}$ et $j_0/k=\{m\bar t/k\}$, puis en remplaçant $m$ par $nh$ (ce qui
+ne change pas les classes, car $m=n/h$ et $h$ est inversible modulo $kt$), on obtient
+\eqref{eq:pop} ; les deux indicatrices corrigent le cas où un représentant minimal est nul,
+c'est-à-dire $k=1$ ou $t=1$.
+\end{proof}
+
+\begin{remark}[troncature]\label{rem:tronc}
+Omettre dans $M_1$ les facteurs locaux aux premiers $p>y$ modifie la somme de
+$O(X\log y/y)$ : chaque quotient local est au plus $p/(p-1)$, et le défaut local au-delà de $y$
+est $O(p^{-2})$. Avec $y=X^2$ cette erreur est $O(X^{-1}\log X)$, négligeable.
+\end{remark}
+
+\subsection{Suppression des grands produits}
+
+\begin{lemma}[suppression]\label{lem:supp}
+La somme de $\sum W_n(k,t,h)(N+m/(kt))$ étendue aux triplets avec $hkt>X^{21/20}$ est
+$O_\varepsilon(X^{-1/20+\varepsilon})$.
+\end{lemma}
+
+\begin{proof}
+Les masses locales et le théorème de Mertens donnent $\sum W\ll(\log X)^2$, ce qui traite le
+terme $m/(kt)$ après sommation partielle. Pour le terme $N$, observons que $N>0$ force
+$kth\le X$, et que $W\ll_\varepsilon X^\varepsilon/(kth)$ par les mêmes masses. Chaque entier
+$1\le a<n$ admet au plus $\tau(a)^2\tau(n-a)$ choix de $(h,k,t)$, puisque $h,k\mid a$ et
+$t\mid n-a$, et les indices $i,j$ sont alors déterminés. La borne classique
+$\tau(a)\ll_\varepsilon a^\varepsilon$ conclut après ajustement de $\varepsilon$.
+\end{proof}
+
+Hors du carré $k,t\le U$, il reste donc deux bandes symétriques disjointes,
+\[
+  t>U,\ kh\le D_0\qquad\text{et}\qquad k>U,\ th\le D_0,
+\]
+le complément négligé vérifiant l'hypothèse du lemme \ref{lem:supp} puisque
+$UD_0=X^{17/20+1/5}=X^{21/20}$. Les bandes peuvent contenir de grands produits ; on les y
+conserve.
+
+\section{Densité des progressions et terme de bord}\label{sec:densite}
+
+Dans cette section $k$ et $h$ sont fixés et admissibles, et l'on étend le tableau à tous les
+premiers impairs au moyen d'un poids $w(t)$ nul hors de son support. Écrivons
+$tw(t)=\sum_{d\mid t}a(d)$ pour la décomposition de Dirichlet associée.
+
+\begin{lemma}[norme et densité]\label{lem:norme}
+On a
+\begin{equation}\label{eq:norme}
+  \sum_d|a(d)|\,d^{-3/5}\ll_\varepsilon\frac{(khn)^\varepsilon}{kh},
+  \qquad
+  C_{kh}:=\sum_d\frac{a(d)}{d}=\tfrac12P_n(h)c(k),\qquad c(k)=\prod_{p\mid k}\frac1{p-2},
+\end{equation}
+où $P_n$ désigne la loi d'un diviseur aléatoire du radical impair de $n$, chaque premier $p\mid n$
+étant choisi indépendamment avec probabilité $1/(p-1)$.
+\end{lemma}
+
+\begin{proof}
+Si $b_0,b_1$ sont les facteurs locaux de $tw(t)$ aux exposants $0$ et $1$, ceux de $a$ sont
+$b_0$, $b_1-b_0$ et $-b_1$. Hors de $2khn$ on a $b_0=u_p$ et $b_1=p\lambda_p$, d'où une norme
+locale $1+O(p^{-6/5})$. Sur les premiers de $kh$ elle vaut $\lambda_p(1+p^{-3/5})$ ou
+$\eta_p(1+p^{-3/5})$, et sur les autres premiers de $n$ elle vaut $1+O(p^{-3/5})$ ; le produit
+donne \eqref{eq:norme}.
+
+Pour la seconde formule, le facteur de densité est $(1-1/p)(b_0+b_1/p)$, en $2$ et en $3$
+compris. Hors de $2khn$, ce facteur vaut
+\[
+  \Bigl(1-\frac1p\Bigr)\Bigl(u_p+\lambda_p\Bigr)
+  =\Bigl(1-\frac1p\Bigr)(p-2)\lambda_p
+  =\Bigl(1-\frac1p\Bigr)(p-2)\frac{p}{(p-1)(p-2)}=1
+\]
+exactement. Seuls subsistent donc les premiers de $kh$ et ceux de $n$, ce qui donne
+$\tfrac12P_n(h)c(k)$. Aucune de ces vérifications n'exige de division par $u_3$, qui s'annule.
+\end{proof}
+
+\begin{proposition}[progressions]\label{prop:prog}
+Pour $U<B\le X$, $(r,k)=1$ et $kh\le D_0$,
+\begin{equation}\label{eq:prog}
+  \sum_{\substack{U<t<B\\ t\equiv r\ (k)}}w(t)
+  =\frac{C_{kh}}{\varphi(k)}\log\frac BU+O_\varepsilon\Bigl(\frac{X^\varepsilon U^{-2/5}}{kh}\Bigr),
+  \qquad
+  \sum_{t>U}\frac{w(t)}{t}=\frac{C_{kh}}{U}
+  +O_\varepsilon\Bigl(\frac{X^\varepsilon U^{-7/5}}{kh}\Bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Écrire $t=dv$ impose $(d,k)=1$, et l'on obtient
+$k^{-1}\sum_{(d,k)=1}a(d)/d=C_{kh}/\varphi(k)$ pour le terme principal. Pour $d\le U$, la
+sommation partielle en $v$ donne par coefficient des erreurs $O(1/U)$ puis $O(1/U^2)$ ; pour
+$d>U$, les bornes $O(\log(2X)/d)$ et $O(1/(Ud))$ suffisent. Dans les deux cas la conclusion
+résulte de la norme \eqref{eq:norme} avec l'exposant $3/5$ : la perte $U^{-2/5}$ est exactement
+$U^{-1}\cdot U^{3/5}$.
+
+Il reste à comparer le poids infini au poids fini, tronqué à $y$. Jusqu'à $y$, les deux diffèrent
+d'un facteur commun $1+O(1/y)$. Au-delà, le poids fini est nul ou conserve ce rapport, et seul le
+terme en $1/t$ subsiste ; sa queue pondérée est $O_\varepsilon(X^\varepsilon/(khy))$, ce qui est
+absorbé.
+\end{proof}
+
+\begin{proposition}[les deux bandes]\label{prop:bandes}
+Posons $z=n/(hU)$ et
+\[
+  E_k(z)=\sum_{\substack{j<z\\ (j,k)=1}}\log\frac zj-\frac{z\varphi(k)}{k}.
+\]
+La contribution des deux bandes à \eqref{eq:dec} vaut
+\begin{equation}\label{eq:bandes}
+  4\sum_{kh\le D_0}\frac{C_{kh}}{\varphi(k)}E_k(z)+O_\varepsilon(X^{-19/100+\varepsilon}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Dans la bande $t>U$, $kh\le D_0$, comptons d'abord sur $j<z$ avec $(j,k)=1$ : la condition
+$ki+tj=m$ impose $t\equiv m\bar j\pmod k$ et $U<t<m/j$. La proposition \ref{prop:prog} appliquée
+à chaque $j$ donne le terme principal $\log(z/j)$, et la seconde estimation de \eqref{eq:prog}
+donne le terme soustractif $z\varphi(k)/k$. La bande symétrique donne la même chose, d'où le
+facteur $4$ au lieu de $2$.
+
+Pour les erreurs, $X^{3/20}U^{-2/5}=X^{3/20-17/50}=X^{-19/100}$, et $XU^{-7/5}$ a le même ordre,
+puisque $1-\tfrac{17}{20}\cdot\tfrac75=1-\tfrac{119}{100}=-\tfrac{19}{100}$. Les erreurs de
+remplacement sont plus petites, par $N\le1+X/U$ et la borne de masse.
+\end{proof}
+
+\section{Vérification du centrage}\label{sec:centrage}
+
+C'est ici que la constante $\gamma+\log(2\pi)$ de \eqref{eq:V} est produite. Posons
+\begin{equation}\label{eq:JK}
+  J_n=\sum_{p\mid n,\,p>2}\frac{\log p}{p-1},\qquad
+  K_n=\sum_{p>2,\,p\nmid n}\frac{\log p}{(p-1)(p-2)} .
+\end{equation}
+
+\begin{lemma}[la fonction $E_k$]\label{lem:Ek}
+Pour $x\ge1$ on a $E_1(x)=-\tfrac12\log(2\pi x)+O(x^{-1/4})$, et la même estimation vaut pour
+$0<x<1$, où $E_1(x)=-x$. De plus $E_k(z)=\sum_{d\mid k}\mu(d)E_1(z/d)$, de sorte que
+\[
+  E_k=\begin{cases}
+    -\tfrac12\log(2\pi z)+O(z^{-1/4}) & (k=1),\\[2pt]
+    -\tfrac12\log p+O(z^{-1/4}) & (k=p),\\[2pt]
+    O(z^{-1/4}) & (\omega(k)\ge2,\ k\ \text{sans carré}).
+  \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+L'inversion de Möbius sur la condition $(j,k)=1$ donne la formule pour $E_k$. Pour $k=1$,
+$\sum_{j<x}\log(x/j)=\lfloor x\rfloor\log x-\log\lfloor x\rfloor!$, et la formule de Stirling
+appliquée à $\lfloor x\rfloor!$ donne $-\tfrac12\log(2\pi x)+O(x^{-1/4})$ après soustraction de
+$x$ ; le terme éventuel $j=x$ est nul. Pour $k$ sans carré, la somme alternée
+$\sum_{d\mid k}\mu(d)\bigl(-\tfrac12\log(2\pi z/d)\bigr)$ vaut $\tfrac12\sum_{d\mid k}\mu(d)\log d$,
+qui est $0$ si $k=1$, $-\tfrac12\log p$ si $k=p$, et $0$ si $\omega(k)\ge2$ ; le logarithme
+$\log(2\pi z)$ disparaît dès que $k>1$ puisque $\sum_{d\mid k}\mu(d)=0$.
+\end{proof}
+
+\begin{proposition}[terme de bord]\label{prop:bord}
+La contribution \eqref{eq:bandes} des deux bandes vaut
+\begin{equation}\label{eq:bord}
+  -\log\frac nU-\log(2\pi)+J_n-K_n+O_\varepsilon(X^{-3/80+\varepsilon}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Reportons le lemme \ref{lem:Ek} dans \eqref{eq:bandes} avec $z=n/(hU)$. Le terme $k=1$ donne
+$-2\sum_h P_n(h)\log(2\pi n/(hU))$, et comme $\sum_h P_n(h)=1$ et
+$\sum_h P_n(h)\log h=J_n$ par définition de $P_n$, il vaut
+$-\log(2\pi)-\log(n/U)+J_n$. Les termes $k=p$ donnent
+$-\sum_p c(p)\varphi(p)^{-1}\log p=-K_n$ après sommation sur $h$, les premiers divisant $n$ étant
+exclus par la condition $(kt,n)=1$ ; les termes $\omega(k)\ge2$ ne contribuent qu'aux erreurs.
+
+Pour le reste, la série $\sum_k c(k)\varphi(k)^{-1}\sum_{d\mid k}d^{1/4}$ converge sur les
+impairs sans carré, par comparaison locale à $1+O(p^{-7/4})$. De plus
+\[
+  \sum_h P_n(h)h^{1/4}=\prod_{p\mid n,\,p>2}\Bigl(1+\frac{p^{1/4}-1}{p-1}\Bigr)\ll_\varepsilon X^\varepsilon,
+\]
+de sorte que le reste coûte $(U/X)^{1/4}X^\varepsilon=X^{-3/80+\varepsilon}$, puisque
+$\tfrac14(1-\tfrac{17}{20})=\tfrac3{80}$. Enfin, prolonger les termes principaux au-delà de
+$kh>D_0$ coûte $O_\varepsilon(D_0^{-1/4}X^\varepsilon)$ en insérant le facteur
+$(kh/D_0)^{1/4}$, les logarithmes étant absorbés.
+\end{proof}
+
+\subsection{L'axe du carré}
+Dans le carré $k,t\le U$ la contribution se décompose, d'après \eqref{eq:pop}, en
+\begin{equation}\label{eq:AB}
+  A_U-2B_U,\qquad
+  A_U=2\sum_{k,t\le U,\,h}W\sw\Bigl(\frac{nhk}{t}\Bigr),\qquad
+  B_U=\sum_{t\le U,\,h}W_n(1,t,h),
+\end{equation}
+les deux termes $\ind_{k=1}$ et $\ind_{t=1}$ de \eqref{eq:pop} donnant par symétrie deux
+copies de $B_U$. La somme $A_U$ est la fluctuation proprement dite ; $B_U$ est l'axe, et c'est
+lui qui va annuler les termes arithmétiques du bord.
+
+\begin{proposition}[l'axe]\label{prop:axe}
+On a
+\begin{equation}\label{eq:axe}
+  2B_U=\log U+\gamma+\log2+J_n-K_n+O_\varepsilon(X^\varepsilon U^{-2/5}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Pour $k=1$, la série des poids infinis sommés en $h$ vaut $\zeta(1+s)F_n(s)$ en la variable
+$t^{-s}$, où les facteurs de $F_n$ sont
+\[
+  1-2^{-1-s},\qquad
+  (1-p^{-1-s})\frac{p}{p-1}\ \ (2<p\mid n),\qquad
+  (1-p^{-1-s})(u_p+\lambda_p p^{-s})\ \ (p\nmid 2n).
+\]
+En $s=0$ le deuxième facteur vaut $1$ et le troisième vaut $(1-1/p)(u_p+\lambda_p)=1$ par le
+calcul du lemme \ref{lem:norme}, tandis que le premier vaut $1/2$ : donc $F_n(0)=1/2$. La
+dérivée logarithmique en $0$ se calcule facteur par facteur et donne
+$F_n'(0)/F_n(0)=\log2+J_n-K_n$.
+
+Écrivant $F_n(s)=\sum_d a^*(d)d^{-1-s}$, remplacer $\sum_{j\le U/d}1/j$ par $\log(U/d)+\gamma$
+coûte $O_\varepsilon(X^\varepsilon U^{-2/5})$ après sommation et prolongement, par la norme
+\eqref{eq:norme} sommée en $h$. Le pôle simple de $\zeta(1+s)$ de résidu $1$ produit alors
+$\log U+\gamma$ multiplié par $2F_n(0)=1$, et le terme suivant produit
+$F_n'(0)/F_n(0)$, d'où \eqref{eq:axe}.
+\end{proof}
+
+\begin{corollary}[centrage]\label{cor:centrage}
+Uniformément sur $n\in I$,
+\begin{equation}\label{eq:VAU}
+  V=A_U+O_\varepsilon(X^{-3/80+\varepsilon}).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Par les propositions \ref{prop:bord} et \ref{prop:axe}, le total vaut
+\[
+  A_U\;\underbrace{-\log\frac nU-\log(2\pi)+J_n-K_n}_{\text{bord}}
+  \;\underbrace{-\log U-\gamma-\log2-J_n+K_n}_{-2B_U}
+  =A_U-\log(2n)-\gamma-\log(2\pi),
+\]
+les termes arithmétiques $J_n-K_n$ et le paramètre $U$ disparaissant simultanément. En reportant
+dans \eqref{eq:V} et \eqref{eq:dec}, on obtient \eqref{eq:VAU}.
+\end{proof}
+
+\begin{remark}[où est la difficulté]\label{rem:diff}
+Le corollaire \ref{cor:centrage} est le point où le problème change de nature. Jusqu'ici tout
+était abélien : des sommes en progressions arithmétiques, une formule de Stirling, un pôle simple.
+À partir de maintenant il ne reste que $A_U$, une somme de dents de scie dont toutes les périodes
+divisent $T$. C'est une fonction de $n\bmod T$ : une variable aléatoire sur une roue finie, et
+non plus une quantité analytique. Tout le reste de l'article consiste à comparer la moyenne sur
+l'intervalle $I$ à la moyenne sur la roue.
+\end{remark}
+
+\section{Comparaison des intervalles et des roues}\label{sec:comparaison}
+
+Pour $2\le D\le U$, notons $P_D$ la somme $A_U$ limitée à $t\le D$. Ici $h$ parcourt toujours les
+choix du tableau, y compris lorsqu'on travaillera sur la roue. Le but de cette section est la
+première des deux relations qui relient l'intervalle à la roue :
+\begin{equation}\label{eq:un}
+  \|V-P_D\|_{2,I}\ll X^{-1/40}+(\log X)^C\sqrt{D^{-1/2}+U/X},
+\end{equation}
+avec $C$ absolue. Puisque $3/80>1/40$, le premier terme absorbe l'erreur de centrage
+\eqref{eq:VAU}, et tout le travail porte sur $A_U-P_D$, c'est-à-dire sur les blocs $t>D$.
+
+\subsection{Une estimation de corrélation}
+Posons $f_t(a)=\ind_{(a,t)=1}\sw(a/t)$.
+
+\begin{lemma}[corrélation]\label{lem:corr}
+Soient $t,b\ge1$ et $g=(t,b)$. Pour des rotations inversibles $r,s$,
+\begin{equation}\label{eq:corr}
+  \bigl|\Et_u f_t(rn)f_b(sn)\bigr|\ll\frac{g^2\tau(t)\tau(b)}{tb},
+\end{equation}
+la moyenne étant prise sur $n$ uniforme modulo $\mathrm{ppcm}(t,b)$.
+\end{lemma}
+
+\begin{proof}
+Conditionnons sur $n$ modulo $g$. Par le théorème chinois, les relèvements de $n$ modulo $t$ et
+modulo $b$ sont alors indépendants et uniformes. Si la classe de $n$ modulo $g$ n'est pas une
+unité, l'un au moins des deux facteurs est identiquement nul et la moyenne conditionnelle est
+nulle. Sur une classe unité, l'inversion de Möbius sur la condition $(a,t)=1$ écrit $f_t$ comme
+une combinaison, indexée par les diviseurs de $t/g$, de dents de scie évaluées sur des grilles
+régulières. Chacune de ces grilles a un pas constant, et $\sw$ est à variation bornée et
+d'intégrale nulle sur une période ; la somme sur une grille régulière est donc bornée par la
+variation totale divisée par le nombre de points, soit $O(g/t)$ pour chaque diviseur. Le nombre
+de diviseurs intervenant est $\tau(t/g)\le\tau(t)$, et de même pour $b$. En multipliant les deux
+estimations indépendantes on obtient \eqref{eq:corr}.
+\end{proof}
+
+\begin{remark}[la grille]\label{rem:grille}
+L'estimation utilisée ci-dessus mérite d'être isolée, car c'est elle qui sera reprise à la
+section \ref{sec:roues}. Si $g\mid t$ et si l'on moyenne $\sw(a/t)$ sur les unités $a$ modulo $t$
+relevant une unité fixée modulo $g$, le résultat est $O(\tau(t/g)/\varphi(t/g))$. En effet
+l'inversion de Möbius sur $(a,t)=1$ laisse, pour chaque diviseur $d$ de $t/g$, une progression
+arithmétique de raison $dg$ dans $[0,t)$ ; la moyenne de $\sw$ sur une telle progression de $m$
+termes est au plus $2/m$ en valeur absolue, par variation bornée. En sommant sur les diviseurs
+et en normalisant par $\varphi(t/g)$ on obtient une borne absolue $4\tau(t/g)/\varphi(t/g)$, la
+constante $4$ étant explicite.
+\end{remark}
+
+\subsection{Extraction du facteur commun}
+Fixons $k,h$ et séparons les cas $3\mid t$ et $3\nmid t$. Pour $p>3$ divisant $t$, la condition
+d'unité permet d'extraire le facteur $1/(p-3)$ du facteur libre $u_p=(p-3)\lambda_p$, les
+non-unités étant annulées par $f_t$ ; en $3$ on prend directement la case voulue du tableau, ce
+qui évite toute division par $u_3=0$. Le facteur commun dépendant de $n$ est alors majoré, à
+constante près, par $\prod_{p\mid k}\lambda_p\prod_{p\mid h}\eta_p$, dont la somme sur $k$ et $h$
+est polylogarithmique par Mertens. Les coefficients restants sur un bloc $B<t\le2B$ sont
+$\ll(\log 2B)^C/B$, par le même produit.
+
+\begin{lemma}[moyenne du carré d'un bloc]\label{lem:bloc}
+La moyenne complète du carré du bloc $B<t\le2B$, privé du facteur commun, est
+$\ll(\log 2B)^C/B$.
+\end{lemma}
+
+\begin{proof}
+Par le lemme \ref{lem:corr} il suffit de majorer $\sum_{t,b\le2B}(t,b)^2\tau(t)\tau(b)/(tb)$,
+donc, à un facteur $B^{-2}$ près, la somme $\sum_{t,b\le2B}(t,b)^2\tau(t)\tau(b)$. En écrivant
+$d=(t,b)$,
+\[
+  \sum_{t,b\le2B}(t,b)^2\tau(t)\tau(b)
+  \le\sum_{d\le2B}d^2\tau(d)^2\Bigl(\sum_{j\le2B/d}\tau(j)\Bigr)^2\ll B^3\log^5(2B),
+\]
+où l'on a utilisé $\tau(dj)\le\tau(d)\tau(j)$, puis $\tau^2\le\tau_4$ et la sommation des
+diviseurs. Il reste $\ll B\log^5(2B)$, et après normalisation par le nombre de termes du bloc on
+obtient la borne annoncée.
+\end{proof}
+
+\begin{proof}[Démonstration de \eqref{eq:un}]
+Après regroupement des fréquences additives égales, la formule de Parseval donne pour la somme
+des modules au carré la même borne que le lemme \ref{lem:bloc}. Les fréquences distinctes
+restantes sont espacées d'au moins $1/(4B^2)$, puisque deux fractions de dénominateurs
+$\le 2B$ distinctes diffèrent d'au moins $1/(4B^2)$. Les sommes géométriques hors diagonale,
+évaluées sur un intervalle de longueur $X/2$, ont donc une somme des modules par ligne
+$O(B^2\log(2B))$, en ordonnant les voisins par distance croissante. L'inégalité
+$2|uv|\le|u|^2+|v|^2$ montre alors que le passage de la moyenne complète à la moyenne sur $I$
+coûte un facteur $O(1+B^2\log(2B)/X)$.
+
+Le poids $\Sigma(2n)$ normalisé par sa moyenne est $O(\log X)$ uniformément, de sorte que la
+même estimation vaut pour $\|\cdot\|_{2,I}$. Pour un bloc dyadique $B$ on obtient donc
+\[
+  \|\text{bloc }B\|_{2,I}\ll(\log X)^C\Bigl(B^{-1/2}+\sqrt{B\log(2B)/X}\Bigr),
+\]
+et la sommation triangulaire sur les blocs $B=2^j$ avec $D<B\le U$ donne $\ll D^{-1/2}$ pour la
+première partie et $\ll\sqrt{U/X}$ pour la seconde, les logarithmes étant absorbés dans
+$(\log X)^C$. Avec $\|V-A_U\|_{\infty,I}\ll X^{-3/80+\varepsilon}\le X^{-1/40}$, cela donne
+\eqref{eq:un}.
+\end{proof}
+
+\section{Transfert des puissances et rotations}\label{sec:transfert}
+
+\subsection{La norme des coefficients}
+Pour une fonction des indicatrices $\ind_{p\mid n}$, prenons la somme des modules de ses
+coefficients dans la base $\{\ind_{d\mid n}:d\mid T\}$. Cette norme est sous-multiplicative,
+par le passage au plus petit commun multiple. Pour un facteur local prenant la valeur $a$ sur
+les unités et $b$ sur zéro, elle vaut $|a|+|b-a|$. La somme de ces normes sur les quatre choix
+locaux du tableau vaut $1+O(1/p)$, de sorte que
+\begin{equation}\label{eq:normeW}
+  \sum_{k,t,h}\|W_n(k,t,h)\|\ll(\log X)^C .
+\end{equation}
+Le poids
+\begin{equation}\label{eq:poids}
+  \prod_{p\mid T}\frac{p\,(p-\nu_p(\{0,n\}))}{(p-1)^2}
+\end{equation}
+admet la même borne, a pour moyenne complète $1$, et transforme la loi produit uniforme en
+$\mu$. Sur $I$ il est proportionnel à $\Sigma(2n)$ : c'est la vérification faite à la
+section \ref{sec:intro}.
+
+\begin{proposition}[transfert]\label{prop:transfert}
+Pour tout entier $j\ge1$,
+\begin{equation}\label{eq:deux}
+  \bigl|\langle P_D^j\rangle_X-\Et_\mu P_D^j\bigr|\le(C\log X)^{C(j+1)}\frac{D^j}{X}.
+\end{equation}
+La même estimation vaut, à facteur fixe près, en présence d'un test périodique borné de période
+impaire sans carré fixée. Sans poids on obtient la mesure uniforme à la place de $\mu$.
+\end{proposition}
+
+\begin{proof}
+Dans $P_D^j$, les dents ont une période commune au plus $D^j$. Sur chaque condition $d\mid n$ du
+développement, sommer en $n/d$ sur $I$ coûte au plus une période incomplète, soit $O(D^j)$
+termes, tandis que le terme principal est exactement la moyenne complète, puisque tous les
+modules divisent $T$. Le nombre de conditions et la taille des coefficients sont contrôlés par
+\eqref{eq:normeW} élevée à la puissance $j$, d'où le facteur $(C\log X)^{C(j+1)}$, l'exposant
+$j+1$ provenant du poids \eqref{eq:poids} qui s'ajoute aux $j$ copies de $P_D$. Enfin la
+normalisation de la masse introduit une erreur relative $O((\log X)^C/X)$, absorbée.
+\end{proof}
+
+\subsection{La roue}
+La somme de l'axe entier vaut $T/\varphi(T)$ d'après le tableau, ce qui explique le centrage de
+\eqref{eq:RT}. Posons
+\begin{equation}\label{eq:Yt}
+  Y_t(K)=\sum_{k\le K,\,h}W\sw\Bigl(\frac{nhk}{t}\Bigr),\qquad
+  R_T=2\sum_{t\mid T}Y_t(\infty),\qquad
+  P_D=2\sum_{t\mid T,\ t\le D}Y_t(U).
+\end{equation}
+Conditionnons sur l'ensemble aléatoire $S$ des premiers impairs où la coordonnée vaut zéro,
+c'est-à-dire sur la factorisation de $n$. Si $t$ rencontre $S$, alors $Y_t=0$. Sinon on applique
+à la dent sur les unités modulo $t$ le facteur $\lambda(t)=\prod_{p\mid t}\lambda_p$, puis les
+rotations
+\[
+  U_jF(a)=F(j^{-1}a)
+\]
+du tableau. Pour $p\in S$ jusqu'à $y$, le facteur en $h$ est $v_pI+\eta_pU_p$, de norme au plus
+$p/(p-1)$. Les autres premiers hors de $t$ donnent $u_pI+\lambda_pU_p$, avec restriction du
+produit des premiers sélectionnés à $k\le K$.
+
+\begin{lemma}[norme harmonique des rotations]\label{lem:harm}
+Sur les fonctions impaires, l'opérateur $\sum_{j\le M,\,(j,t)=1}U_j/j$ est de norme
+$O(\log(2t))$, uniformément en $M$.
+\end{lemma}
+
+\begin{proof}
+Les rotations $U_j$ pour $j$ parcourant une période complète des unités modulo $t$ ont une
+somme nulle sur les fonctions impaires, par appariement $j\leftrightarrow -j$. Découper
+$[1,M]$ en périodes complètes de longueur $\varphi(t)$ laisse un reste de longueur $<\varphi(t)$,
+et la sommation partielle au-delà de $t$ donne la borne $O(\log(2t))$.
+\end{proof}
+
+\section{Convergence sur les roues}\label{sec:roues}
+
+\subsection{Le produit harmonique tronqué}
+Pour $s=1+1/\log y$, la série complète des rotations pondérées par $j^{-s}$ est encore de norme
+$O(\log(2t))$. Retirer du produit les premiers $p>y$ coûte au plus
+$\exp\bigl(\sum_{p>y}p^{-s}\bigr)=O(1)$ par la borne de Chebyshev et sommation partielle, et
+revenir à $s=1$ sur les autres coûte au plus
+$\exp\bigl(2\sum_{p\le y}(\log p)/(p\log y)\bigr)=O(1)$ par Mertens.
+
+À $t$ fixé, la convergence en ordre premier résulte du théorème de Mertens en progressions
+arithmétiques \cite{W} appliqué aux caractères impairs, qui sont tous non principaux ; les
+termes logarithmiques d'ordre supérieur convergent absolument. La continuité d'Abel depuis
+$s>1$ identifie la limite à la série harmonique des rotations.
+
+\subsection{Le facteur correctif et la variable $\Jr$}
+Multiplier chaque facteur éligible par $I-U_p/p$ donne les coefficients $u_p$,
+$\lambda_p-u_p/p$ et $-\lambda_p/p$, c'est-à-dire $1+O(p^{-2})$, $O(p^{-2})$ et $O(p^{-2})$.
+Pour $p=2$ et pour les premiers de $S$ exclus du choix de $k$, le correctif est $I-U_p/p$ ; les
+premiers de $t$ sont omis. En couplant les coordonnées sur tous les premiers, posons
+\begin{equation}\label{eq:J}
+  \Jr=\prod_{p\in S}\Bigl(1-\frac1p\Bigr)^{-2}.
+\end{equation}
+Cette variable est finie presque sûrement, puisque $\sum_{p\in S}1/p<\infty$ presque sûrement :
+en effet $\Et\sum_{p\in S}1/p=\sum_p\mu_p(0)/p=\sum_p 1/(p(p-1))<\infty$. Les normes absolues
+des correctifs et des facteurs en $h$ ont ensemble un produit $\ll\Jr$.
+
+\begin{proposition}[convergence ponctuelle]\label{prop:Ytconv}
+Pour $K=U<y$ comme pour $K=\infty$, la variable $Y_t(K)$ converge presque sûrement, et les deux
+limites coïncident ; de plus
+\begin{equation}\label{eq:Ytbound}
+  |Y_t|\ll\Jr\,\lambda(t)\log(2t).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+La convolution exacte attache au coefficient correctif d'indice $d\le U$ la somme harmonique
+jusqu'à $U/d$. Les correctifs convergent en norme de somme absolue, puisque les écarts locaux à
+l'identité sont $O(p^{-2})$, donc sommables presque sûrement. À $t$ fixé, tronquer d'abord en
+$d$, puis utiliser le lemme \ref{lem:harm} sur la queue, donne la même limite pour $K=U$ et pour
+$K=\infty$. Le facteur en $h$ converge de même par sommabilité. La borne \eqref{eq:Ytbound}
+résulte du lemme \ref{lem:harm} et de la définition de $\Jr$.
+\end{proof}
+
+\subsection{Corrélation conditionnelle}
+
+\begin{proposition}[décorrélation]\label{prop:decorr}
+À $S$ fixé et pour $g\mid t$,
+\begin{equation}\label{eq:cond}
+  \bigl\|\Et[Y_t\mid S,\ n\bmod g]\bigr\|_\infty\ll_\varepsilon\Jr\,g\,t^{-2+\varepsilon},
+\end{equation}
+et par conséquent, pour $t,b$ quelconques,
+\begin{equation}\label{eq:corrcond}
+  \bigl|\Et[Y_tY_b\mid S]\bigr|\ll_\varepsilon\Jr^2(t,b)^2(tb)^{-2+\varepsilon}.
+\end{equation}
+La somme double $\sum_{t,b}(t,b)^2(tb)^{-2+\varepsilon}$ converge pour $\varepsilon<1/2$.
+\end{proposition}
+
+\begin{proof}
+La remarque \ref{rem:grille} donne $O(\tau(t/g)/\varphi(t/g))$ pour la moyenne de la dent sur les
+unités relevant une unité modulo $g$. Cette projection, relevée sur les unités modulo $t$,
+commute avec les rotations et préserve l'imparité ; en la combinant avec \eqref{eq:Ytbound} et
+avec $\lambda(t)\ll t^{-1+\varepsilon}$ on obtient \eqref{eq:cond}. Les unités hors de $S$ étant
+indépendantes, la corrélation conditionnelle de $Y_t$ et $Y_b$ se factorise au-dessus de
+$g=(t,b)$, ce qui donne \eqref{eq:corrcond} ; les indices absents sont prolongés par zéro.
+Enfin, en écrivant $t=ga$ et $b=gc$ avec $(a,c)=1$,
+\[
+  \sum_{t,b}\frac{(t,b)^2}{(tb)^{2-\varepsilon}}
+  \le\sum_g\frac{g^2}{g^{4-2\varepsilon}}\Bigl(\sum_a a^{-2+\varepsilon}\Bigr)^2
+  =\sum_g g^{-2+2\varepsilon}\Bigl(\sum_a a^{-2+\varepsilon}\Bigr)^2<\infty
+\]
+dès que $\varepsilon<1/2$.
+\end{proof}
+
+\section{Moments fixes et ordres croissants}\label{sec:moments}
+
+\begin{lemma}[moments de $\Jr$]\label{lem:Jr}
+Pour $r\ge2$, $\|\Jr\|_r\ll\log^2(2r)$ sous chacune des deux mesures.
+\end{lemma}
+
+\begin{proof}
+Jusqu'à $2r$, majorons chaque facteur par son maximum $(1-1/p)^{-2}$ ; le théorème de Mertens
+donne $\prod_{p\le2r}(1-1/p)^{-2}\ll\log^2(2r)$. Au-delà, comme $\Pr(p\in S)\le2/p$ et
+$2r/p<1$,
+\[
+  \Et\Bigl[(1-1/p)^{-2r\ind_{p\in S}}\Bigr]
+  =1+\Pr(p\in S)\bigl[(1-1/p)^{-2r}-1\bigr]=1+O\Bigl(\frac r{p^2}\Bigr),
+\]
+et $\prod_{p>2r}(1+O(r/p^2))=\exp\{O(r/(r\log r))\}=O(1)$. En prenant la racine $r$-ième on
+obtient la borne annoncée.
+\end{proof}
+
+\begin{proposition}[norme des sommes partielles]\label{prop:normes}
+Pour $r\ge2$,
+\begin{equation}\label{eq:trois}
+  \|P_D\|_r+\|R_T\|_r\ll\|\Jr\|_r\sum_{j\ge0}(1+j)2^{-j/(2r)}\ll r^2\log^2(2r).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Pour un bloc $B<t\le2B$ de $Y_t$, éventuellement partiel, la proposition \ref{prop:decorr} avec
+$\varepsilon=1/4$ donne, conditionnellement à $S$, une norme quadratique $\ll\Jr B^{-1/4}$ : en
+effet $\sum_{t,b\le2B}(t,b)^2\ll B^3$, d'où $B^3\cdot B^{-7/2}=B^{-1/2}$. Sa norme maximale est
+$\ll\Jr\log(2B)$, car $\sum_{B<t\le2B}\lambda(t)\ll1$ sur les impairs sans carré ; en effet
+$t\lambda(t)=\prod_{p\mid t}(1+O(1/p))$ a une moyenne bornée, par développement sur les
+diviseurs. L'interpolation $\|\cdot\|_r\le\|\cdot\|_2^{2/r}\|\cdot\|_\infty^{1-2/r}$ donne donc
+$\ll\Jr(1+j)2^{-j/(2r)}$ pour le bloc $B=2^j$, et la somme sur $j$ vaut
+$(1-2^{-1/(2r)})^{-2}\asymp(2r/\log2)^2$. Le lemme \ref{lem:Jr} conclut.
+\end{proof}
+
+Pour $r$ fixé, les queues de \eqref{eq:trois} sont uniformément petites. Combinée à la
+convergence à $t$ fixé de la proposition \ref{prop:Ytconv}, cette uniformité donne
+\begin{equation}\label{eq:PDZ}
+  P_D\longrightarrow Z,\qquad R_T\longrightarrow Z\qquad\text{dans }L^r(\mu),\ D\to\infty .
+\end{equation}
+
+\begin{proposition}[symétrie et non-constance]\label{prop:sym}
+La variable $Z$ est symétrique et non constante.
+\end{proposition}
+
+\begin{proof}
+La réflexion $a\leftrightarrow n-a$ échange les deux demi-extrémités, dont la contribution totale
+est $2T/\varphi(T)$, et change $\sw$ en $-\sw$ : écrite sous la forme
+$R_T=2\sum_{a\bmod T}\sw(a/T)\prod_pf_p(a,n)$, où $f_p$ est le quotient local de la
+section \ref{sec:decompte}, la variable $R_T$ est donc impaire, d'où la symétrie à la limite.
+
+Pour la non-constance, conditionnons $R_T$ modulo $3$. La moyenne locale du quotient à indice
+intérieur fixé vaut $v_p+\eta_p\ind_{p\mid a}$, puis la somme de la dent sur les relèvements
+redonne la dent initiale ; il reste la dent de valeurs $0,1,-1$ multipliée par
+\[
+  \prod_{3<p\le y}\bigl(v_p+\eta_p\chi_3(p)\bigr),
+\]
+où $\chi_3$ est le caractère non principal modulo $3$. Ces facteurs sont positifs et leurs
+logarithmes valent $\chi_3(p)/p+O(p^{-2})$ ; comme $\chi_3$ est non principal, la série
+$\sum_p\chi_3(p)/p$ converge \cite{W} et le produit a une limite non nulle. La variable
+conditionnelle n'est donc pas identiquement nulle, et $Z$ n'est pas constante.
+\end{proof}
+
+\begin{proposition}[comparaison en norme $L^r$]\label{prop:Lr}
+Pour $r$ pair, en posant $D=X^{1/(2r)}$,
+\begin{equation}\label{eq:VPD}
+  \|V-P_D\|_{r,I}\ll(C\log X)^C\exp\{-c\log X/r^2\}
+\end{equation}
+avec $c>0$ absolue. Pour $r$ fixé, \eqref{eq:deux} transfère les moments jusqu'à l'ordre $r$,
+puis l'inégalité de Hölder permet de remplacer $P_D$ par $V$.
+\end{proposition}
+
+\begin{proof}
+Avec $D=X^{1/(2r)}$, la relation \eqref{eq:un} donne
+$\|V-P_D\|_{2,I}\ll(\log X)^CX^{-1/(8r)}$, le terme $U/X=X^{-3/20}$ étant dominé. Comme
+$\|V-P_D\|_{\infty,I}\ll(\log X)^C$, l'interpolation
+$\|\cdot\|_r\le\|\cdot\|_2^{2/r}\|\cdot\|_\infty^{1-2/r}$ donne
+$\ll(\log X)^CX^{-1/(4r^2)}$, c'est-à-dire \eqref{eq:VPD} avec $c=1/4$.
+\end{proof}
+
+La partie du théorème \ref{th:main} concernant les moments s'ensuit : pour $j$ fixé, choisir
+$r$ pair $>j$, transférer par \eqref{eq:deux}, passer de $P_D$ à $V$ par \eqref{eq:VPD} et
+Hölder, et de $P_D$ à $Z$ par \eqref{eq:PDZ}.
+
+\section{Identification de la loi et exceptions}\label{sec:loi}
+
+\subsection{Convergence en loi}
+
+\begin{proposition}\label{prop:loi}
+Soit $F$ une fonction réelle bornée d'un nombre fini de coordonnées. Alors, avec $r=2$ et
+$D=X^{1/4}$,
+\begin{equation}\label{eq:FF}
+  \lim_{X\to\infty}\bigl\langle|V-F|^2\bigr\rangle_X=\Et_\mu|Z-F|^2 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Développons $|V-F|^2=V^2-2VF+F^2$ et remplaçons $V$ par $P_D$ au moyen de \eqref{eq:VPD} et de
+l'inégalité triangulaire, l'erreur étant $o(1)$ puisque $r=2$ est fixé. Les trois termes
+$P_D^2$, $P_DF$ et $F^2$ se transfèrent alors à la roue par \eqref{eq:deux}, étendue au test
+périodique borné $F$ selon la proposition \ref{prop:transfert} ; avec $D=X^{1/4}$, le majorant
+$D^2/X=X^{-1/2}$ est négligeable. On conclut par \eqref{eq:PDZ}.
+\end{proof}
+
+\begin{corollary}\label{cor:loi}
+$V\Rightarrow Z$ sous $\langle\cdot\rangle_X$, et de même sous la probabilité uniforme avec la
+limite correspondante.
+\end{corollary}
+
+\begin{proof}
+Prenons $F=R_{T_z}$ pour une coupure fixe $z$, où $T_z=\prod_{2<p\le z}p$ ; c'est bien une
+fonction bornée d'un nombre fini de coordonnées. La proposition \ref{prop:loi} borne alors
+$\limsup_X\langle|V-R_{T_z}|^2\rangle_X$ par $\Et_\mu|Z-R_{T_z}|^2$, qui tend vers zéro quand
+$z\to\infty$ par \eqref{eq:PDZ}. Les tests lipschitziens bornés passent donc à la limite, ce qui
+donne la convergence en loi. Cette démarche n'exige aucune détermination de la loi de $Z$ par ses
+moments, question que nous laissons de côté.
+\end{proof}
+
+\begin{proposition}[version non pondérée en moyenne dyadique]\label{prop:dyad}
+Sous la mesure uniforme,
+\[
+  \lim_{z\to\infty}\ \limsup_{N\to\infty}\ \frac1N\sum_{n\le N}\bigl|V(n)-R_{T_z}(n)\bigr|^2=0 .
+\]
+\end{proposition}
+
+\begin{proof}
+Une sommation dyadique ramène l'énoncé à la proposition \ref{prop:loi} sous la mesure uniforme :
+pour chaque $z$, les blocs $(N'/2,N']$ de borne supérieure assez grande ont une erreur moyenne
+arbitrairement proche de la limite, et les petits indices contribuent $o(1)$ au total.
+\end{proof}
+
+\begin{remark}[conditionnement à une classe ; un critère pondéré]\label{rem:classe}
+Le transfert de la proposition \ref{prop:transfert} s'applique à $F\cdot\ind_{n\equiv b\,(q)}$ pour
+tout $q$ impair sans facteur carré fixé et toute classe $b$, l'indicatrice étant un test périodique
+borné de période impaire sans carré. En divisant par la masse limite de la classe, qui est
+positive, on obtient les conclusions de la proposition \ref{prop:loi} et du corollaire
+\ref{cor:loi} conditionnellement à $n\equiv b\pmod q$, avec la loi limite de $Z$ conditionnée à la
+classe ; la symétrie de $Z$ n'est pas affirmée dans une classe particulière. Avec
+$F=S_L=\sum_{1<d\le L}F_d$, composantes limites de \cite{ZkikI}, la proposition
+\ref{prop:loi} sous la loi des paires donne $\lim_X\langle|V-S_L|^2\rangle_X=\Et_\mu|Z-S_L|^2$, qui tend
+vers zéro quand $L\to\infty$ car $S_L\to Z$ dans $L^2(\mu)$ : cela résulte de la convergence sous la loi
+uniforme \cite{ZkikI} et de l'orthogonalité des composantes sous les deux lois, le rapport des masses
+étant au plus $1$ sur chaque composante. C'est exactement le critère pondéré de \cite{ZkikI}, qui est
+donc réglé, sous réserve de la vérification du présent article.
+\end{remark}
+
+\subsection{Ordres variables et exceptions}
+
+\begin{proposition}[norme à ordre variable]\label{prop:ordrevar}
+Pour tout entier pair $2\le r\le(\log X)^{2/5}$,
+\begin{equation}\label{eq:normvar}
+  \|V\|_{r,I}\ll r^2\log^2(2r).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Avec $D=X^{1/(2r)}$, le majorant de \eqref{eq:VPD} vaut
+$\exp\{-\tfrac14\log X/r^2\}\le\exp\{-\tfrac14(\log X)^{1/5}\}=o(1)$ uniformément sur la plage
+considérée, et celui de \eqref{eq:deux} vaut au plus
+$X^{-1/2}(C\log X)^{C(r+1)}=o(1)$, puisque $r\log\log X\ll(\log X)^{2/5}\log\log X=o(\log X)$. La
+proposition \ref{prop:normes} donne alors \eqref{eq:normvar}.
+\end{proof}
+
+Il s'agit bien d'une borne de norme, sans assertion d'équivalence des moments à ordre variable.
+
+\begin{proof}[Démonstration du corollaire \ref{cor:exc}]
+Sur l'événement considéré, $|V|>\delta\log X/2$ pour $X$ assez grand, puisque $V$ et
+$M_1(2n)-2n+\log(2n)$ ne diffèrent que d'une constante. Choisissons pour $r$ le plus grand entier
+pair de la plage de la proposition \ref{prop:ordrevar}, soit $r\asymp(\log X)^{2/5}$. Le rapport
+de la norme au seuil vaut
+\[
+  \frac{\|V\|_{r,I}}{\delta\log X/2}
+  \ll_\delta\frac{(\log X)^{4/5}(\log\log X)^2}{\log X}
+  =O_\delta\bigl((\log X)^{-1/5}(\log\log X)^2\bigr),
+\]
+et l'inégalité de Markov à l'ordre $r$ élève ce rapport à la puissance $r$, ce qui donne
+$\exp\{-(\tfrac15+o(1))(\log X)^{2/5}\log\log X\}$.
+\end{proof}
+
+\begin{remark}[ce que le corollaire ne dit pas]\label{rem:isolee}
+Le majorant reste très supérieur à $1/X$, puisque $(\log X)^{2/5}\log\log X=o(\log X)$. Il ne
+contient donc aucune information sur un entier isolé : une exception unique dans $I$ est
+parfaitement compatible avec le corollaire \ref{cor:exc}, et le resterait avec n'importe quel
+majorant de la forme $\exp\{-(\log X)^{1-\epsilon}\}$. C'est pour cette raison que les résultats
+ponctuels \cite{Myung,ZkikV} procèdent par un chemin entièrement différent, sans moyenne sur $n$.
+\end{remark}
+
+\section{La loi limite n'est pas gaussienne}\label{sec:nongauss}
+
+Le théorème \ref{th:main} identifie $Z$ mais ne décrit pas sa forme. Nous établissons ici, par un
+calcul certifié, que $Z$ n'est gaussienne sous aucune des deux lois. L'argument est à expertiser
+indépendamment ; il repose sur la décomposition en supports orthogonaux du théorème \ref{th:limite},
+et n'utilise à aucune étape une estimation ponctuelle.
+
+\subsection{Le critère}
+
+\begin{theorem}[proposé, assisté par ordinateur]\label{th:nongauss}
+Notons $v_\nu=\Et_\nu Z^2$ et $m_{4,\nu}=\Et_\nu Z^4$ pour $\nu$ la loi uniforme $u$ ou la loi
+des paires $\mu$. Alors
+\[
+  \begin{array}{c|ccc}
+    \nu & v_\nu\le & m_{4,\nu}\ge & m_{4,\nu}-3v_\nu^2\ge\\\hline
+    u & 0{,}812 & 1{,}992 & 0{,}013968\\
+    \mu & 0{,}661 & 1{,}440 & 0{,}129237
+  \end{array}
+\]
+En particulier le quatrième cumulant de $Z$ est strictement positif sous les deux lois, et $Z$
+n'est pas gaussienne.
+\end{theorem}
+
+La limite est centrée par symétrie (proposition \ref{prop:sym}). Toute variable gaussienne
+centrée de variance $v$ a pour quatrième moment $3v^2$ exactement. Il suffit donc d'une
+\emph{majoration} de la variance et d'une \emph{minoration} du quatrième moment, chacune dans un
+seul sens : aucune estimation bilatérale n'est nécessaire, et en particulier aucune évaluation
+numérique du quatrième moment de la queue.
+
+\subsection{Minoration du quatrième moment}
+Pour $m=15015$, la projection $F_m=\Et_\nu[Z\mid n\bmod m]$ est la \emph{même} fonction sous les
+deux lois. En effet, pour $p\nmid i$ la moyenne du facteur local $f_p(i,n)$ sur les unités en $n$
+vaut $u_p+\lambda_p/(p-1)=v_p$, qui est aussi sa valeur en zéro ; et pour $p\mid i$ le facteur
+vaut $p/(p-1)$ dans tous les cas. L'opération qui élimine une coordonnée est donc identique sous
+les deux lois ; seule la pondération des valeurs change. L'inégalité de Jensen conditionnelle
+donne alors
+\begin{equation}\label{eq:jensen}
+  m_{4,\nu}\ \ge\ \sum_{a\bmod m}\nu_m(a)\,|F_m(a)|^4 .
+\end{equation}
+L'annexe \ref{app:C} fournit un vecteur entier $X_a$ à l'échelle $10^{15}$ avec une borne
+de queue $\eta$ explicite, d'où une erreur uniforme $|F_m(a)-X_a/10^{15}|<10^{-6}$. En
+remplaçant $|F_m(a)|$ par $(|X_a|/10^{15}-10^{-6})_+$ dans \eqref{eq:jensen}, les sommes
+rationnelles minorantes dépassent $1{,}99280629$ sous $u$ et $1{,}44076523$ sous $\mu$. La
+projection seule ne fournit pas la majoration de variance requise : c'est l'objet du paragraphe
+suivant.
+
+\subsection{Majoration de la variance par supports}
+Soit $q>1$ impair sans carré. Sur le groupe des unités $G_q$, posons $\psi(x)=\sw(x)/2$,
+$f(a)=4\psi(a/q)$, $\alpha(q)=\prod_{p\mid q}\lambda_p$ et $\Pi_q=\prod_{p\mid q}(I-P_p)$, où
+$P_p$ moyenne la coordonnée $p$ sur les unités. La masse de $G_q$ vaut
+$d_u(q)=\varphi(q)/q$ et $d_\mu(q)=d_u(q)\prod_{p\mid q}(1-(p-1)^{-2})$. D'après le
+théorème \ref{th:limite}, le terme de support $q$ s'annule hors des unités et vaut, sur celles-ci,
+\[
+  Z_q=\alpha(q)\prod_{p>2,\,p\nmid q}C_p\,\Pi_qH_qf,\qquad
+  C_p=I-\frac{(I-U_p)^2}{(p-1)^2},
+\]
+où $H_q$ représente $(I-U_2/2)L_q$ sur les fonctions impaires. Les supports distincts sont
+orthogonaux, puisque la moyenne d'une coordonnée présente dans un seul support s'annule. Donc
+$v_\nu=\sum_qd_\nu(q)\|Z_q\|_{G_q}^2$, et il suffit de majorer chaque terme.
+
+
+
+Pour $3\le q\le7000$, les $2\,833$ supports sont évalués en arithmétique entière à l'échelle
+$10^{11}$, avec encadrement de chaque coefficient cotangent, contraction de chaque $I-P_p$ en
+norme quadratique, et moins de $1000$ opérations ajoutant chacune au plus $10^{-11}$ ; l'écart au
+vecteur exact est inférieur à $10^{-6}$. La somme des majorants vaut $0{,}786451947167$ sous $u$
+et $0{,}635074659107$ sous $\mu$.
+
+\subsection{Majoration de la queue}
+Pour $q>Q=7000$, l'inversion de Möbius donne $\|f\|_{G_q}^2=\tfrac43(1+2\mu_M(q)/q)$, et
+$\cot x\le1/x$ sur $(0,\pi/2)$ donne $\|H_q\|\le L(q)$ avec
+\[
+  L(q)=\tfrac34+\tfrac12\log q-\ind_{3\mid q}\tfrac16\log(q/3).
+\]
+Avec $\|\Pi_q\|\le1$, $d_\mu(q)\le d_u(q)$ et le lemme \ref{lem:correctif}, il vient pour chacune
+des deux lois
+\[
+  \sum_{q>Q}\Et_\nu Z_q^2\le A\sum_{q>Q}\frac{b(q)L(q)^2}{q^2},\qquad
+  A=\frac{11}7\cdot\frac43\Bigl(1+\frac2Q\Bigr),\qquad
+  b(q)=\prod_{p\mid q}\frac{p^4}{(p-1)^3(p-2)} .
+\]
+Un crible entier sur $Q<q<2^{21}$, qui n'additionne que des majorants positifs arrondis par
+excès, donne au plus $0{,}018053479$. Pour la dernière tranche, le développement de
+$\prod_{p\mid q}(1+(b(p)-1))$ et la comparaison à la série des carrés inverses donnent
+$\sum_{q\le x}b(q)\le12x$, d'où, avec $N=2^{21}$ et $L(q)\le9+i$ sur $2^iN\le q<2^{i+1}N$,
+\[
+  \frac{24A}N\sum_{i\ge0}\frac{(9+i)^2}{2^i}=\frac{24A}N(162+36+6)<0{,}004892931 .
+\]
+Le total au-delà de $7000$ est donc inférieur à $0{,}025$. Ajouté aux sommes finies, cela donne
+les deux majorations de variance du théorème \ref{th:nongauss}, et les inégalités strictes
+\[
+  1{,}992-3(0{,}812)^2=0{,}013968>0,\qquad 1{,}440-3(0{,}661)^2=0{,}129237>0 .
+\]
+
+\subsection{Les ordres six et huit}
+Le même encadrement des projections à $m=15015$, appliqué aux puissances paires, donne des
+minorations de $\Et_\nu Z^6$ et $\Et_\nu Z^8$ par Jensen. Comparées aux moments gaussiens de même
+variance, elles excluent la gaussienne à deux ordres de plus :
+\[
+  \begin{array}{l|cc}
+    & u & \mu\\\hline
+    \Et Z^6\ \ge & 9{,}247735 & 6{,}451405\\
+    15(\Et Z^2)^3\ \le & 8{,}030810 & 4{,}332072\\
+    \Et Z^8\ \ge & 53{,}493335 & 36{,}803314\\
+    105(\Et Z^2)^4\ \le & 45{,}647124 & 20{,}044496
+  \end{array}
+\]
+Les trois comparaisons partagent les mêmes données et la même borne de variance ; elles
+n'établissent aucune inégalité de queues valable à tout seuil.
+
+\begin{remark}[ce que les cumulants supérieurs ne donnent pas]\label{rem:cumulants}
+Pour la projection $F=F_{15015}$ les cumulants d'ordres six et huit se calculent et sont négatifs
+sous les deux lois, dans $[-1{,}2537,-1{,}2534]$ et $[-7{,}5524,-7{,}5421]$ sous $u$, dans
+$[-0{,}3294,-0{,}3292]$ et $[-8{,}8211,-8{,}8158]$ sous $\mu$. Ces signes \emph{ne se
+transfèrent pas} à $Z$ : la convexité de $x\mapsto x^{2j}$ ne s'étend pas aux combinaisons
+signées $\kappa_6=m_6-15m_4m_2+30m_2^3$ et $\kappa_8=m_8-28m_6m_2-35m_4^2+420m_4m_2^2-630m_2^4$.
+Conclure au signe de $\kappa_6(Z)$ demanderait une \emph{majoration} effective de $m_6(Z)$, que
+nous n'avons pas. C'est la différence entre le quatrième cumulant, où une majoration de variance
+et une minoration de moment suffisent, et les ordres supérieurs, où elles ne suffisent plus.
+\end{remark}
+
+\section{Vérifications numériques}\label{sec:num}
+
+\begin{remark}[les deux variances]\label{rem:num}
+Le théorème \ref{th:main} donne deux variables limites distinctes selon la probabilité choisie
+sur $I$, et il est utile de savoir laquelle est mesurée. Sur $16\,000$ entiers pairs tirés
+uniformément dans $[6\cdot10^4,\ 1{,}31\cdot10^5]$, la troncature étant poussée assez loin pour
+que son effet soit négligeable devant la dispersion, on obtient pour $M_1(h)-h+\log h$ une
+moyenne $-2{,}424$ sans poids et $-2{,}425$ avec le poids $\Sigma(h)$, à comparer à
+$-\gamma-\log(2\pi)=-2{,}41509$, et des variances
+\[
+  0{,}779\ \text{(sans poids)},\qquad 0{,}627\ \text{(pondérée)},
+\]
+de rapport $0{,}805$. Trois échantillons indépendants de tailles $3\,000$, $4\,000$ et
+$16\,000$ donnent pour ce rapport $0{,}805$, $0{,}811$ et $0{,}805$. La variance $0{,}786$ rapportée dans \cite{ZkikI} est la
+variance non pondérée ; elle ne contredit pas la valeur pondérée, et le rapport des deux est
+stable d'un échantillon à l'autre. Les deux centrages, eux, coïncident, comme le prévoit la
+symétrie de la proposition \ref{prop:sym}.
+\end{remark}
+
+\begin{remark}[contrôles exacts]
+Le programme joint vérifie en fractions exactes les normalisations $\sum W/(kth)=1$ et
+$\sum_{t,h}W_n(1,t,h)=T/\varphi(T)$, l'imparité du reste de roue et la projection modulo $3$ sur
+toutes les classes des roues $T=3,15,105,1155$ ; pour $T\le105$, il compare la somme des produits
+locaux au développement en dents sur les $123$ classes correspondantes. Sur $T=105$ et $1155$, pour
+$1\le n\le120$ et $(U,D_0)=(3,2),(7,3),(15,5)$, il vérifie $720$ découpages exacts : la somme complète
+coïncide avec le carré centré, les deux bandes et le complément compté explicitement. Ces seuils
+sont indépendants des puissances asymptotiques du texte ; ils testent la décomposition, non la
+petitesse du complément ni la convergence en loi. Des valeurs exactes de $M_1(h)$ jusqu'à
+$h=223\,092\,870$ figurent dans \cite{ZkikVII}.
+\end{remark}
+
+\section{Travaux voisins}\label{sec:related}
+
+Myung \cite{Myung} travaille sur les mêmes objets par l'autre bout. Son
+antisymétrie miroir sur les primorielles finies, $W_P(h)+W_P(P-h)=0$ avec
+$\Sigma_{3,P}=\frac P{\varphi(P)}E_{\mathrm{joint}}$, est l'identité du paragraphe
+\ref{sec:objet} et l'imparité de $R_T$. Surtout, ses biais par classe coïncident avec nos profils.
+
+\begin{proposition}\label{prop:myung}
+Pour tout $m$ impair sans facteur carré et tout $a$, $F_m(a)=\Delta^*_{2m}(2a)$, où
+\[
+\Delta_M^*(r)=2\sum_{\substack{d\mid\mathrm{rad}_{\mathrm{impair}}(M),\ d>1\\(d,r)=1}}\omega(d)
+\sum_{\chi\bmod d\ \text{primitif impair}}\bar\chi(r)L(0,\chi)L(1,\chi)A_{d,\chi},
+\]
+$\omega(d)=\prod_{p\mid d}p/((p-1)^2(p-2))$ et $A_{d,\chi}=\prod_{q\nmid d}\bigl(1-(1-\chi(q))^2
+/(q-1)^2\bigr)$.
+\end{proposition}
+
+\begin{proof}
+Les deux membres sont des sommes, sur les diviseurs impairs sans carré $d>1$ de $m$, de
+développements en caractères impairs, que l'on compare caractère par caractère. Sur la
+composante $\chi$, l'opérateur $U_p$ agit par $\chi(p)$ ; la partie aux premiers impairs de $A_m$
+agit donc par $\prod_{p\nmid d}p(p-2+\chi(p))/(p-1)^2$, que l'identité
+$p(p-2+x)(1-x/p)=(p-1)^2-(1-x)^2$ transforme en
+$L(1,\chi)(1-\chi(2)/2)\prod_{2<q\nmid d}(1-(1-\chi(q))^2/(q-1)^2)$. Le coefficient de la dent est
+$-B_{1,\chi}=L(0,\chi)$ et les poids locaux donnent $\prod_{p\mid d}\alpha_p/\varphi(d)=\omega(d)$.
+Du côté de Myung, $\bar\chi(2)\bigl(2\chi(2)-\chi(2)^2\bigr)=2(1-\chi(2)/2)$ rend compte du facteur
+en $2$ et de $r=2a$. Les deux coefficients coïncident, $\chi$ et $\bar\chi$ étant échangés, ce qui
+ne change pas la somme réelle.
+\end{proof}
+
+À titre de contrôle, la formule de Myung donne $\Delta^*_6(2)=0{,}6260957$, l'encadrement de
+$\Et_{\mu_3}F_3^2$ ci-dessus donne $F_3(1)\in[0{,}6260956\,;\,0{,}6260958]$, et la proposition
+\ref{prop:trois} donne la valeur exacte $F_3(1)=K_\infty$. Le théorème principal de Myung affirme
+alors que les moyennes par classe du reste effectif $V$ sur les intervalles tendent vers
+$\Delta^*_M(r)$ avec une erreur $O_{M,\varepsilon}(X^{-1/2+\varepsilon})$ : nos profils sont les
+moyennes conditionnelles de $V$ sur les intervalles pour tout module fixé, cas du premier moment de
+la remarque \ref{rem:classe}. Son identité de Parseval est la version
+pour la loi uniforme de la proposition \ref{prop:strates}. Son travail ne construit ni la variable
+limite $Z$, ni son développement orthogonal, ni ses moments et ses queues, ni le transfert
+aux intervalles ; c'est, avec l'obstruction de parité et les statistiques certifiées des projections,
+l'apport du présent article. Nous n'avons pas vérifié ses démonstrations.
+
+\section{Statut et points à vérifier}\label{sec:statut}
+
+Ce travail est un projet soumis à vérification indépendante. Nous en précisons la portée.
+
+\emph{Ce qui est établi sous réserve de vérification.} Les sections \ref{sec:objet} à \ref{sec:queues} (la roue) n'utilisent que des identités exactes, le théorème de Mertens en progressions et des bornes de normes d'opérateurs. Les sections \ref{sec:decompte} à
+\ref{sec:centrage} ne contiennent que des identités exactes et des estimations classiques :
+décompte, formule de Popoviciu, sommes en progressions, formule de Stirling, pôle simple de
+$\zeta$. La vérification du centrage, c'est-à-dire l'annulation simultanée des termes
+arithmétiques $J_n-K_n$ et du paramètre $U$ entre le bord et l'axe, est une identité et non une
+estimation. Les sections \ref{sec:comparaison} à \ref{sec:loi} reposent sur l'estimation de
+corrélation du lemme \ref{lem:corr} et sur la décorrélation conditionnelle de la
+proposition \ref{prop:decorr}, dont les exposants ont été choisis avec une marge.
+
+\emph{La non-gaussianité.} Le théorème \ref{th:nongauss} est assisté par ordinateur. Les majorations de variance reposent sur la décomposition en supports orthogonaux du théorème \ref{th:limite} et sur des majorants rationnels arrondis par excès ; les minorations de moments reposent sur les enclos certifiés de l'annexe \ref{app:C} et sur Jensen. Un contrôle flottant indépendant, par une autre implémentation de l'identité d'opérateurs, donne un écart maximal de $4{,}63\cdot10^{-9}$ contre une marge de $10^{-6}$. La relecture externe devrait porter en priorité sur l'identité d'opérateurs, le facteur de masse $d_\nu(q)$ et la majoration de la queue.
+
+\emph{Travaux parallèles.} Myung \cite{Myung} démontre sans hypothèse que les moyennes de $V$ par
+classe sur les intervalles tendent vers des biais explicites en caractères impairs
+$\Delta^*_M(r)$, avec une erreur $O_{M,\varepsilon}(X^{-1/2+\varepsilon})$ ; d'après la
+proposition \ref{prop:myung}, ces biais sont les profils conditionnels de $Z$, de sorte que son théorème est le cas
+du premier moment de la remarque \ref{rem:classe}, avec un gain en puissance que notre transfert ne
+donne pas. Il démontre aussi $X^{-1}\#\{m\le X:|R(2m)|>V\}\le Ce^{-c\sqrt V}$ et
+$\|R\|_{2k,X}\le Ck^2$ pour son reste $R$, qui diffère de $V$ d'une constante. La borne de moments est
+du même ordre que la proposition \ref{prop:normes} ; la borne de queue, prise en $V=\delta\log X$,
+donne un ensemble exceptionnel $\ll X\exp(-c\sqrt{\delta\log X})$, plus petit que celui du corollaire
+\ref{cor:exc}, qui est donc dépassé. Enfin sa borne ponctuelle d'exposant $8/9$, et l'exposant
+$(1+4/\pi)/3$ proposé dans \cite{ZkikV}, ne laissent aucun ensemble exceptionnel. Ce qui
+reste propre au présent article est l'existence et l'identification de la loi limite, la
+convergence de tous les moments fixes, la non-gaussianité et la comparaison des deux lois. Nous
+n'avons pas vérifié ses démonstrations.
+
+\emph{Ce qui reste ouvert.} Un énoncé ponctuel obtenu par la méthode en moyenne du présent article,
+hors de portée comme le montre la remarque \ref{rem:isolee}. La détermination de la loi de $Z$ par ses moments, que la
+démonstration du corollaire \ref{cor:loi} contourne et que nous n'abordons pas. L'équivalence des moments à ordre variable, dont la proposition \ref{prop:ordrevar} ne donne que le volet « borne de norme ». Les signes des sixième et huitième cumulants de $Z$, comme l'explique la remarque \ref{rem:cumulants}. Enfin, des notes de travail proposent d'étendre la plage de
+\eqref{eq:normvar} à $r\le c\sqrt{\log X/\log\log X}$ et d'améliorer le majorant du
+corollaire \ref{cor:exc} en $\exp\{-(1-o(1))\sqrt{\log X\,\log\log X}\}$ ; ces améliorations ne
+sont pas incluses ici et n'ont pas été vérifiées.
+
+\emph{Antériorité.} Une étude d'antériorité reste à mener, en particulier sur le lien avec la
+famille dyadique de U\u{g}urdo\u{g}an \cite{U} et sur les travaux portant sur la répartition des
+sommes de séries singulières.
+
+\subsection*{Points à vérifier en priorité}
+\begin{enumerate}
+\item Les projections conditionnelles exactes et les limites d'opérateurs (théorème
+\ref{th:proj}, lemme \ref{lem:Aq}), y compris le passage à l'opérateur cotangente $L_q$.
+\item La vérification du centrage (section \ref{sec:centrage}) : l'annulation simultanée de
+$J_n-K_n$ et du paramètre $U$ entre le bord et l'axe.
+\item L'estimation de corrélation du lemme \ref{lem:corr} et la décorrélation conditionnelle de la
+proposition \ref{prop:decorr}, sur lesquelles repose la comparaison des intervalles et des roues.
+\item Le transfert des puissances (proposition \ref{prop:transfert}) et l'interpolation de la
+section \ref{sec:moments}.
+\item Pour le théorème \ref{th:nongauss} : l'identité d'opérateurs, le facteur de masse
+$d_\nu(q)$, la majoration de la queue et les enclos certifiés de l'annexe \ref{app:C}.
+\end{enumerate}
+
+\appendix
+
+\section{Deux lois sur une roue complète}\label{app:A}
+La loi uniforme attribue à chaque classe $a$ modulo $P$ la masse $1/\varphi(P)$ sur les unités.
+La loi des paires attribue à l'écart $2n$ la masse $\Sigma_{[P]}(2n)/(2T)$, puis choisit $a$
+uniformément parmi les positions de départ survivantes. Les deux coïncident sur les projections
+de la section \ref{sec:proj} — l'opération qui élimine une coordonnée est la même — mais diffèrent
+par la pondération : sous $\mu$, la masse de $G_q$ est multipliée par
+$\prod_{p\mid q}(1-(p-1)^{-2})$. Les deux sont symétriques, d'où le caractère centré de $Z$ dans
+les deux cas.
+
+\section{Enclos certifiés}\label{app:C}
+Les $2\,833$ supports $3\le q\le7000$ sont évalués en arithmétique entière à l'échelle
+$10^{11}$ : chaque coefficient cotangent est encadré, chaque $I-P_p$ est contracté en norme
+quadratique, et moins de $1000$ opérations ajoutent chacune au plus $10^{-11}$, d'où un écart au
+vecteur exact inférieur à $10^{-6}$. Pour $q>7000$, la majoration de queue du paragraphe
+\ref{sec:queues} est rendue effective par un crible entier sur $7000<q<2^{21}$, qui n'additionne
+que des majorants positifs arrondis par excès et donne au plus $0{,}018053479$, puis par la
+comparaison $\sum_{q\le x}b(q)\le12x$ sur la dernière tranche, qui donne au plus
+$0{,}004892931$. Le total au-delà de $7000$ est donc inférieur à $0{,}025$. Un contrôle flottant
+indépendant, par une autre implémentation de l'identité d'opérateurs, donne un écart maximal de
+$4{,}63\cdot10^{-9}$ contre une marge de $10^{-6}$.
+
+\begin{thebibliography}{99}
+
+\bibitem{DLMF} F.~W.~J. Olver \emph{et al.} (éd.), \emph{NIST Digital Library of Mathematical
+Functions}, \url{https://dlmf.nist.gov/}, \S4.22.
+
+\bibitem{HL} G.~H. Hardy et J.~E. Littlewood, \emph{Some problems of `Partitio numerorum'; III:
+On the expression of a number as a sum of primes}, Acta Math. \textbf{44} (1923), 1--70.
+
+\bibitem{K} E.~Kowalski, \emph{Averages of Euler products, distribution of singular series and the
+ubiquity of Poisson distribution}, Acta Arith. \textbf{148} (2011), 153--187.
+
+\bibitem{Myung} W.~Myung, \emph{Dirichlet $L$-function asymptotics and modular biases for conditional
+singular series}, prépublication, Zenodo, 2 décembre 2026,
+\href{https://doi.org/10.5281/zenodo.24746542}{doi:10.5281/zenodo.24746542}.
+
+\bibitem{U} B.~U\u{g}urdo\u{g}an, \emph{Fixed-endpoint triple singular series along a dyadic
+family}, prépublication, arXiv:2611.37224 (2026).
+
+\bibitem{W} K.~S. Williams, \emph{Mertens' theorem for arithmetic progressions}, J. Number Theory
+\textbf{6} (1974), 353--359.
+
+\bibitem{ZkikI} M.~Zkik, \emph{La série singulière du triplet à extrémités fixées, I : composantes de Fourier exactes}, manuscrit non publié, 2026.
+
+\bibitem{ZkikII} M.~Zkik, \emph{La série singulière du triplet à extrémités fixées, II : réduction de la variance à une seule estimation}, manuscrit non publié, 2026.
+
+\bibitem{ZkikV} M.~Zkik, \emph{Le terme logarithmique des séries singulières de triplets à extrémités fixées : l'exposant $(1+4/\pi)/3$}, prépublication, 2026.
+
+\bibitem{ZkikVII} M.~Zkik, \emph{La série singulière du triplet à extrémités fixées, VII : le coefficient $-1$ pour presque tout écart pair}, manuscrit non publié, 2026.
+
+\end{thebibliography}
+
+\end{document}
