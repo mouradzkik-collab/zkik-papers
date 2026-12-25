@@ -37,7 +37,7 @@
 \address{Bruxelles, Belgique}
 \email{mourad.zkik@gmail.com}
 
-\date{25 décembre 2026}
+\date{25 décembre 2026 (version 2)}
 
 \subjclass[2020]{11N05, 11L07, 11N37}
 \keywords{Série singulière de Hardy--Littlewood, écarts entre premiers, sommes d'exponentielles,
@@ -177,12 +177,23 @@ Supprimer $h>n^{0{,}01}$ coûte $\ll L^2n^{-1/400}\exp(CL^{1/4})=o(1)$, donc $m\
 
 \section{Modules courts et complétion}\label{sec:short}
 
-Pour $t\le Y^{10}$, la plage $k\le t$ coûte $O(V^2\ell^C)$ en valeur absolue. Pour $k>t$, développons
-$k=ij$ par \eqref{eq:beta} avec $a=nt$, en gardant $(ij,t)=1$. Sur $t/i<j\le t$ le coût harmonique
-est $O(1+\log i)$ ; au-delà de $t$ chaque période complète s'annule par réflexion, ce qui donne
-$O(1)$ par sommation partielle. Le total est $O(V\ell^C)$. La dent en $t=1$ est nulle. Dans chaque
-développement on impose $3\mid kt$ quand c'est requis, en restreignant la variable développée si
-l'autre est première à $3$.
+Pour $t\le Y^{10}$, nous distinguons $k\le t$ et $k>t$. Dans chaque développement ci-dessous, on impose $3\mid kt$ quand c'est requis, en restreignant la variable développée si l'autre est première à $3$ ; \eqref{eq:beta} le permet. La dent en $t=1$ est nulle.
+
+\emph{La plage $k\le t$.} Comme $|\rho|\le1$, $W\le C_nr(k)r(t)g(h)$ et $\sum_{b\le x}r(b)\ll\log(2x)$, cette plage contribue au plus
+\[
+\ll\sum_{h\mid n}g(h)\sum_{t\le Y^{10}}r(t)\log(2t)\ll\ell^C\,V\cdot V=V^2\ell^C ,
+\]
+puisque $\log t\le10V$ et que la masse en $r$ des $t\le Y^{10}$ est $O(V)$.
+
+\emph{La plage $k>t$.} Fixons $t\le Y^{10}$ et $h$. Développons $k\,r(k)\ind_{(k,nt)=1}=(1*\beta)(k)$ par \eqref{eq:beta} avec $a=nt$, de sorte que $r(k)\ind_{(k,nt)=1}=\sum_{ij=k}(\beta_i/i)(1/j)$. Pour $k$ tel que $(k,t)>1$, le poids total $\sum_{ij=k}\beta_i$ est nul ; on peut donc donner à la dent la valeur $0$ en ces points et se restreindre à $(ij,t)=1$ terme à terme. Avec $A=m\bar i\bmod t$, la contribution vaut
+\[
+\sum_{(i,t)=1}\frac{\beta_i}i\sum_{\substack{t/i<j\le n/i\\(j,t)=1}}\frac{\rho(A\bar j/t)}j .
+\]
+Sur $t/i<j\le t$, la somme intérieure est au plus $\sum_{t/i<j\le t}1/j\le1+\log i$. Pour $j>t$, la fonction $j\mapsto\ind_{(j,t)=1}\rho(A\bar j/t)$ est $t$-périodique et sa somme sur une période est nulle, car $\bar j$ parcourt les inversibles, $\rho$ est impaire et les inversibles sont symétriques par $x\mapsto-x$. Ses sommes partielles sont donc bornées par $t$ en module, et une sommation partielle contre $1/j$ à partir de $t$ donne $O(1)$. La somme intérieure est ainsi $O(1+\log i)$ uniformément et, avec $1+\log i\ll\ell\,i^{1/\ell}$ et \eqref{eq:beta},
+\[
+\ll\sum_{h\mid n}g(h)\sum_{t\le Y^{10}}r(t)\sum_i\frac{|\beta_i|(1+\log i)}i\ll\ell^C\,V .
+\]
+Le total pour $t\le Y^{10}$ est $O(V^2\ell^C)$.
 
 \begin{lemma}\label{lem:K4}
 Pour un premier $p$, soit $K_p(a,b)=\sum_{x\not\equiv0}e_p(ax+b\bar x)$. Alors
@@ -265,17 +276,30 @@ fréquence. Erdős--Turán et la variation bornée donnent $O(PL^{-9})$ sur chaq
 pour la dent ; la pondération par $1/t$ sur au plus $k$ classes coûte $O(L^{-9}/i)$ ; la somme sur les
 coefficients, sur $k$, $h$ et les blocs donne $o(1)$.
 
-\paragraph{Blocs avec $B\ge n^{0{,}51}$.} Utilisons tous les $i$ et remplaçons chaque progression par
-son intégrale de densité $1/(ik)$. Pour $z=mib\bmod k$ la variation de $x^{-1}\rho((m/x-z)/k)$ sur le
-bloc est $O((1+m/(kB))/B)$, de sorte que l'erreur sur les classes est
-$\ll\min(1/i,k/B+m/B^2)\le i^{-3/4}(k/B+m/B^2)^{1/4}$, de coût total $O(H_\beta n^{-0{,}005})$. Les
-décalages permutent les unités ; l'inversion de Möbius et $\sum_{z\bmod q}\rho((u-z)/q)=\rho(u)$
-donnent le terme principal
+\paragraph{Blocs avec $B\ge n^{0{,}51}$.} Fixons $k\le K$ et $h$, et développons $t=ij$ par \eqref{eq:beta} avec $a=nk$ ; les termes avec $(i,k)>1$ disparaissent comme au paragraphe~\ref{sec:short}, et l'on garde $(j,k)=1$. Pour $i$ fixé, les points $t=ij$ avec $j\equiv b\pmod k$, $(b,k)=1$, forment une progression arithmétique de raison $ik$, et $1/j=i/t$. Par réciprocité, pour $(t,k)=1$,
 \[
-\sum_{(i,k)=1}\frac{\beta_i}{i}\,\frac1k\sum_{b\mid k}\mu(b)\int_{I_B}\rho\Bigl(\frac m{bx}\Bigr)\frac{dx}x,
+\rho(m\bar k/t)=\rho\Bigl(\frac{m/t-z_b}{k}\Bigr),\qquad z_b\equiv m\,\overline{ib}\pmod k,
 \]
-et la substitution $u=m/(bx)$ avec la primitive bornée $\{u\}(1-\{u\})$ montre que chaque intégrale
-est $O(\min(1,bB/m))$. La somme sur $k,h$ et les blocs donne $O(\ell^C)$.
+de sorte que sur la progression le terme vaut $i\,\phi_b(t)$ avec $\phi_b(u)=u^{-1}\rho((m/u-z_b)/k)$.
+
+\emph{Des sommes aux intégrales.} Pour une fonction $\phi$ sur $I_B$ et une progression de raison $\delta$ dans $I_B$, la somme de $\phi$ sur la progression diffère de $\delta^{-1}\int_{I_B}\phi$ d'au plus la variation totale de $\phi$ plus $\sup|\phi|$. Sur $I_B$, l'argument $(m/u-z_b)/k$ est monotone et varie d'au plus $m/(kB)$ ; il traverse donc au plus $1+m/(kB)$ entiers. Comme $\rho$ est de pente $-2$ avec des sauts d'au plus $2$, la variation de $\rho((m/u-z_b)/k)$ est au plus $4(1+m/(kB))$. Puisque $u^{-1}\le1/B$ et que sa variation est au plus $1/B$, la variation de $\phi_b$ est $O((1+m/(kB))/B)$. Avec le facteur $i$ et au plus $k$ classes $b$, l'écart entre la somme en $j$ et $k^{-1}\sum_b\int_{I_B}\phi_b$ est $O(i(k/B+m/B^2))$. La somme en $j$ est aussi trivialement $O(1)$. Après multiplication par $\beta_i/i$, l'erreur est
+\[
+\ll|\beta_i|\min\Bigl(\frac1i,\ \frac kB+\frac m{B^2}\Bigr)\le|\beta_i|\,i^{-3/4}\Bigl(\frac kB+\frac m{B^2}\Bigr)^{1/4}.
+\]
+Comme $k\le B^{0{,}85}$, $B\ge n^{0{,}51}$ et $m\le n$, on a $k/B\le n^{-0{,}07}$ et $m/B^2\le n^{-0{,}02}$ ; cela coûte donc $O(H_\beta n^{-0{,}005})$ par bloc, et la somme sur $k$ (masse $O(L)$), sur $h$ et sur $O(L)$ blocs donne $O(H_\beta L^Cn^{-0{,}005})=o(1)$.
+
+\emph{Le terme principal.} Lorsque $b$ parcourt les inversibles modulo $k$, $z_b$ les parcourt aussi, puisque $(mi,k)=1$. Pour tout réel $v$,
+\[
+\sum_{(z,k)=1}\rho\Bigl(\frac{v-z}k\Bigr)=\sum_{e\mid k}\mu(e)\sum_{z'\bmod k/e}\rho\Bigl(\frac{v/e-z'}{k/e}\Bigr)=\sum_{e\mid k}\mu(e)\rho(v/e),
+\]
+par inversion de Möbius et l'identité $\sum_{z\bmod q}\rho((x-z)/q)=\rho(x)$, valable pour tout réel $x$ avec la convention $\rho=0$ aux entiers. Avec $v=m/u$, le terme principal est
+\[
+\sum_{(i,k)=1}\frac{\beta_i}{i}\,\frac1k\sum_{e\mid k}\mu(e)\int_{I_B}\rho\Bigl(\frac m{eu}\Bigr)\frac{du}u .
+\]
+La substitution $w=m/(eu)$ ramène chaque intégrale à $\int\rho(w)\,dw/w$ sur un intervalle contenu dans $[m/(2eB),\,m/(eB)]$. La primitive $\{w\}-\{w\}^2$ de $\rho$ est bornée par $1/4$, donc une intégration par parties borne l'intégrale par $O(eB/m)$, et trivialement par $\log2$. La somme de $\min(1,eB/m)$ sur les blocs dyadiques est $O(1+\log(eh))$, puisque $B\le n=hm$. Les termes principaux contribuent donc
+\[
+\ll\sum_{h\le n^{0{,}01}}g(h)\sum_kr(k)\frac{\tau(k)(1+\log k+\log h)}k\sum_i\frac{|\beta_i|}i\ll\ell^C .
+\]
 
 \section{Partition de la plage médiane}\label{sec:partition}
 
@@ -349,15 +373,17 @@ par Hölder pour la mesure $\mu_u$ et orthogonalité. Comme $(f,t)=(l,t)$, la de
 plus $tL^{30}J_u(t)J_v(t)\le\e^{-0{,}28w}$. Comme $js\le2{,}56w^2/(uv)$, on obtient $|Z|\le\e^{-0{,}02uv/w}$.
 \end{proof}
 
-\paragraph{Frontière mobile.} Restreignons-nous à des rectangles de premiers. Les conditions portant
-sur $n,t,d$, les seuils premiers et $q>P^+(d)$ se séparent. Remplaçons $r(p),r(q)$ par leurs bornes
-$O(\e^{-u}),O(\e^{-v})$ ; Erdős--Turán pondéré à l'ordre $\lfloor L^{30}\rfloor$ donne une somme de dents
-$O(L^{-30}/(uv))$ sur chaque rectangle. Pour $p$ fixé, les $q$ admissibles vérifient $q<p$ et
-$dpq\le K$ ; sur chaque morceau monotone, découpons les $p$ ordonnés en au plus $G_0=\lceil L^{12}\rceil$
-groupes et figeons chaque préfixe à une ligne par groupe. Les rectangles coûtent $O(G_0L^{-30}/(uv))$
-et les changements de préfixe $O((N_u/G_0+1)N_v\e^{-u-v})\ll L^{-12}/(uv)$. En sommant sur $d\le K$
-(masse $O(L)$), sur les classes ($\sum_{u,v\le R}1/(uv)\ll\ell^2$), sur $O(R)$ blocs et sur $h\mid n$, la
-contribution de la frontière mobile est $O(RL^{-11}\ell^C)=o(1)$.
+\paragraph{Frontière mobile.} Dans le premier cas, $k=dpq$ avec $p$ dans la classe $u$, $q$ dans la classe $v$, $q<p$, $q>P^+(d)$ et $dpq\le K$. Fixons $d,h$, un bloc et un bon module $t$. Les conditions portant sur $n,t,d$, les seuils des classes et $q>P^+(d)$ agissent séparément sur $p$ et sur $q$. Seules $q<p$ et $q\le K/(dp)$ les couplent : pour $p$ fixé, les $q$ admissibles forment un intervalle $[q_0,Q(p))$ avec $Q(p)=\min(p,K/(dp))$, et $Q$ est monotone sur chacun d'au plus deux morceaux de la plage des $p$.
+
+\emph{Rectangles.} Sur un morceau monotone, rangeons les $p$ admissibles par ordre croissant et découpons-les en $G_0=\lceil L^{12}\rceil$ groupes consécutifs $\mathcal G$ d'au plus $N_u/G_0+1$ premiers. Dans chaque groupe, remplaçons $Q(p)$ par sa valeur $Q_{\mathcal G}$ au premier premier du groupe. La somme obtenue porte sur $G_0$ rectangles $\{p\in\mathcal G\}\times\{q_0\le q<Q_{\mathcal G}\}$. Sur un rectangle, écrivons $r(p)=c\,\e^{-u}\alpha_p$, $r(q)=c\,\e^{-v}\beta_q$ avec $|\alpha_p|,|\beta_q|\le1$ et $c$ absolu, puisque $r(p)=1/(p-3)\asymp\e^{-u}$ sur la classe. Erdős--Turán pondéré à l'ordre $D_0=\lfloor L^{30}\rfloor$ borne la somme de dents par la masse divisée par $D_0$, plus $\sum_{l\le D_0}l^{-1}$ fois les sommes de fréquence. La masse est $O(\e^{-u-v}N_uN_v)=O(1/(uv))$. À la fréquence $l$, la somme vaut $c^2\e^{-u-v}N_uN_v\,Z$ avec $Z$ comme au lemme~\ref{lem:bilinear} pour les coefficients $\alpha,\beta$ restreints au rectangle ; elle est donc $O(L^{-100}/(uv))$. Chaque rectangle coûte ainsi $O(L^{-30}/(uv))$, et l'ensemble $O(G_0L^{-30}/(uv))$.
+
+\emph{Changements de préfixe.} L'erreur commise en figeant $Q$ concerne les paires avec $p\in\mathcal G$ et $q$ entre $Q(p)$ et $Q_{\mathcal G}$. Sur un morceau monotone, les images de $Q$ sur des groupes distincts sont disjointes à leurs extrémités près ; le nombre de tels $q$, sommé sur les groupes, est donc au plus $N_v+G_0$. Le nombre de paires est ainsi au plus $(N_u/G_0+1)(N_v+G_0)$ et, avec les poids $O(\e^{-u-v})$, le coût est
+\[
+\ll\Bigl(\frac{N_u}{G_0}+1\Bigr)N_v\e^{-u-v}+(N_u+G_0)\e^{-u-v}\ll\frac{L^{-12}}{uv}+\frac{\e^{-v}}u+G_0\e^{-u-v}\ll\frac{L^{-12}}{uv},
+\]
+puisque $u,v\ge\ell^3/2$ rend $\e^{-v}$ et $G_0\e^{-u}$ plus petits que toute puissance de $L^{-1}$.
+
+\emph{Sommation.} En sommant sur $d\le K$ (masse $O(L)$), sur les classes ($\sum_{u,v\le R}1/(uv)\ll\ell^2$), sur les modules $t$ de $O(R)$ blocs (masse $O(1)$ chacun) et sur $h\mid n$, la contribution de la frontière mobile est $O(RL^{-11}\ell^C)=o(1)$.
 
 \section{Déplacer les extrémités avant de regrouper}\label{sec:endpoints}
 
@@ -783,6 +809,8 @@ La démonstration n'a pas été relue par un spécialiste. Voici ses étapes, pa
 \item \emph{La comptabilité} (paragraphe~\ref{sec:summation}). Les seuils adaptatifs $H_0,H_i^*$ et la sommation qui donne le facteur $\ell^{2\alpha}$.
 \item \emph{Les parties élémentaires} (paragraphes~\ref{sec:reduction} à~\ref{sec:long} et~\ref{sec:exceptional}). Classiques, mais le rapport local, la formule de comptage de $2N$ et la décomposition \eqref{eq:decomp} sont à refaire.
 \end{enumerate}
+
+\paragraph{Version 2.} Par rapport à la version 1, le traitement de $k>t$ pour les modules courts (paragraphe~\ref{sec:short}), les blocs $B\ge n^{0{,}51}$ (paragraphe~\ref{sec:long}) et la frontière mobile de l'argument à deux premiers (paragraphe~\ref{sec:bilinear}) sont rédigés en entier. Les énoncés, l'exposant et les autres paragraphes sont inchangés. Une vérification interne, ligne par ligne, des paragraphes~\ref{sec:reduction} à~\ref{sec:summation} n'a trouvé aucune lacune ; elle ne remplace pas une expertise. En plus des contrôles ci-dessous, l'identité des diviseurs complets du paragraphe~\ref{sec:factor} a été testée sur $3\,000$ configurations aléatoires, le moment d'ordre quatre du lemme~\ref{lem:K4} pour $p\le23$, et $B_p(l)-4/\pi\approx-0{,}727/p$ pour $p\le10^4$.
 
 \paragraph{Contrôles numériques mentionnés dans le texte.} Le lemme~\ref{lem:sylvester} et la formule de comptage du paragraphe~\ref{sec:reduction}, en arithmétique exacte pour tous les $2\le k,t\le24$ premiers entre eux ; les valeurs de $H(q)$ et des sommes $\sum e(F/x)$ citées au paragraphe~\ref{sec:limits} ; la constante $\|1+e\|_{3/2}$ du paragraphe~\ref{sec:threequarter}, par arithmétique rationnelle exacte. Ces contrôles testent des identités et des ordres de grandeur, non les estimations asymptotiques ; aucune valeur numérique de $M(2n)$ n'est utilisée ni affirmée.
 

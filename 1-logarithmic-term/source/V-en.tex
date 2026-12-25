@@ -33,7 +33,7 @@
 \address{Brussels, Belgium}
 \email{mourad.zkik@gmail.com}
 
-\date{25 December 2026}
+\date{25 December 2026 (version 2)}
 
 \subjclass[2020]{11N05, 11L07, 11N37}
 \keywords{Hardy--Littlewood singular series, prime gaps, exponential sums, Kloosterman sums,
@@ -127,7 +127,23 @@ the tail being controlled by $\sum|\beta'_i|(1+\log i)/i\ll\ell^C$. It remains t
 
 \section{Short moduli and completion}\label{sec:short}
 
-For $t\le Y^{10}$, the range $k\le t$ costs $O(V^2\ell^C)$ absolutely. For $k>t$ expand $k=ij$ by \eqref{eq:beta} with $a=nt$, keeping $(ij,t)=1$. On $t/i<j\le t$ the harmonic cost is $O(1+\log i)$; above $t$ each complete period cancels by reflection, giving $O(1)$ by partial summation. The total is $O(V\ell^C)$. The tooth at $t=1$ vanishes. In every expansion we impose $3\mid kt$ when required, by restricting the expanded variable if the other is prime to $3$.
+For $t\le Y^{10}$ we split according to $k\le t$ and $k>t$. In every expansion below we impose $3\mid kt$ when it is required, by restricting the expanded variable if the other one is prime to $3$; this is allowed by \eqref{eq:beta}. The tooth at $t=1$ vanishes.
+
+\emph{The range $k\le t$.} Since $|\rho|\le1$, $W\le C_nr(k)r(t)g(h)$ and $\sum_{b\le x}r(b)\ll\log(2x)$, this range contributes at most
+\[
+\ll\sum_{h\mid n}g(h)\sum_{t\le Y^{10}}r(t)\log(2t)\ll\ell^C\,V\cdot V=V^2\ell^C ,
+\]
+because $\log t\le10V$ and the $r$-mass of $t\le Y^{10}$ is $O(V)$.
+
+\emph{The range $k>t$.} Fix $t\le Y^{10}$ and $h$. Expand $k\,r(k)\ind_{(k,nt)=1}=(1*\beta)(k)$ by \eqref{eq:beta} with $a=nt$, so that $r(k)\ind_{(k,nt)=1}=\sum_{ij=k}(\beta_i/i)(1/j)$. For $k$ with $(k,t)>1$ the total weight $\sum_{ij=k}\beta_i$ vanishes, so we may assign the value $0$ to the tooth there and restrict to $(ij,t)=1$ term by term. With $A=m\bar i\bmod t$, the contribution is
+\[
+\sum_{(i,t)=1}\frac{\beta_i}i\sum_{\substack{t/i<j\le n/i\\(j,t)=1}}\frac{\rho(A\bar j/t)}j .
+\]
+On $t/i<j\le t$ the inner sum is at most $\sum_{t/i<j\le t}1/j\le1+\log i$. For $j>t$ the function $j\mapsto\ind_{(j,t)=1}\rho(A\bar j/t)$ is $t$-periodic and its sum over a period vanishes, because $\bar j$ runs over the units and $\rho$ is odd while the units are symmetric under $x\mapsto-x$. Its partial sums are therefore bounded by $t$ in modulus, and partial summation against $1/j$ from $t$ gives $O(1)$. Hence the inner sum is $O(1+\log i)$ uniformly, and using $1+\log i\ll\ell\,i^{1/\ell}$ and \eqref{eq:beta},
+\[
+\ll\sum_{h\mid n}g(h)\sum_{t\le Y^{10}}r(t)\sum_i\frac{|\beta_i|(1+\log i)}i\ll\ell^C\,V .
+\]
+The total for $t\le Y^{10}$ is $O(V^2\ell^C)$.
 
 \begin{lemma}\label{lem:K4}
 For a prime $p$ let $K_p(a,b)=\sum_{x\not\equiv0}e_p(ax+b\bar x)$. Then $\sum_{a,b\bmod p}|K_p(a,b)|^4\le3p^4$. Consequently, for squarefree $t$, $|K_t(a,b)|\ll_\varepsilon t^{3/4+\varepsilon}(a,b,t)^{1/4}$, and for $(A,t)=1$ and any interval $J$,
@@ -181,11 +197,30 @@ P=B/(ik)\ge B^{0.13},\qquad F=lm/(ik^2),\qquad P/F\le n^{-0.0465},\qquad\log F\l
 \]
 Choose $C_0$ so that $c(0.13C_0)^3/4>15$; Lemma~\ref{lem:recip} gives $O(PL^{-12})$ per frequency. Erdős--Turán and bounded variation give $O(PL^{-9})$ on each partial progression for the tooth; weighting by $1/t$ over at most $k$ classes costs $O(L^{-9}/i)$; summing over coefficients, $k$, $h$ and blocks gives $o(1)$.
 
-\paragraph{Blocks with $B\ge n^{0.51}$.} Use all $i$ and replace each progression by its integral with density $1/(ik)$. For $z=mib\bmod k$ the variation of $x^{-1}\rho((m/x-z)/k)$ on the block is $O((1+m/(kB))/B)$, so the error over classes is $\ll\min(1/i,k/B+m/B^2)\le i^{-3/4}(k/B+m/B^2)^{1/4}$, of total cost $O(H_\beta n^{-0.005})$. The shifts permute the units; Möbius inversion and $\sum_{z\bmod q}\rho((u-z)/q)=\rho(u)$ give the main term
+\paragraph{Blocks with $B\ge n^{0.51}$.} Fix $k\le K$ and $h$, and expand $t=ij$ by \eqref{eq:beta} with $a=nk$; terms with $(i,k)>1$ vanish as in Section~\ref{sec:short}, and we keep $(j,k)=1$. For fixed $i$ the points $t=ij$ with $j\equiv b\pmod k$, $(b,k)=1$, form an arithmetic progression of step $ik$, and $1/j=i/t$. By reciprocity, for $(t,k)=1$,
 \[
-\sum_{(i,k)=1}\frac{\beta_i}{i}\,\frac1k\sum_{b\mid k}\mu(b)\int_{I_B}\rho\Bigl(\frac m{bx}\Bigr)\frac{dx}x,
+\rho(m\bar k/t)=\rho\Bigl(\frac{m/t-z_b}{k}\Bigr),\qquad z_b\equiv m\,\overline{ib}\pmod k,
 \]
-and the substitution $u=m/(bx)$ with the bounded primitive $\{u\}(1-\{u\})$ shows that each integral is $O(\min(1,bB/m))$. Summing over $k,h$ and blocks gives $O(\ell^C)$.
+so on the progression the summand is $i\,\phi_b(t)$ with $\phi_b(u)=u^{-1}\rho((m/u-z_b)/k)$.
+
+\emph{From sums to integrals.} For a function $\phi$ on $I_B$ and a progression of step $\delta$ in $I_B$, the sum of $\phi$ over the progression differs from $\delta^{-1}\int_{I_B}\phi$ by at most the total variation of $\phi$ plus $\sup|\phi|$. On $I_B$ the argument $(m/u-z_b)/k$ is monotone and changes by at most $m/(kB)$, so it crosses at most $1+m/(kB)$ integers; $\rho$ has slope $-2$ and jumps of size at most $2$, hence the variation of $\rho((m/u-z_b)/k)$ is at most $4(1+m/(kB))$. Since $u^{-1}\le1/B$ and its variation is at most $1/B$, the variation of $\phi_b$ is $O((1+m/(kB))/B)$. With the factor $i$ and at most $k$ classes $b$, the difference between the sum over $j$ and $k^{-1}\sum_b\int_{I_B}\phi_b$ is $O(i(k/B+m/B^2))$. The sum over $j$ is also trivially $O(1)$. After multiplication by $\beta_i/i$ the error is
+\[
+\ll|\beta_i|\min\Bigl(\frac1i,\ \frac kB+\frac m{B^2}\Bigr)\le|\beta_i|\,i^{-3/4}\Bigl(\frac kB+\frac m{B^2}\Bigr)^{1/4}.
+\]
+Since $k\le B^{0.85}$, $B\ge n^{0.51}$ and $m\le n$, we have $k/B\le n^{-0.07}$ and $m/B^2\le n^{-0.02}$, so this costs $O(H_\beta n^{-0.005})$ per block; summing over $k$ (mass $O(L)$), $h$ and $O(L)$ blocks gives $O(H_\beta L^Cn^{-0.005})=o(1)$.
+
+\emph{The main term.} As $b$ runs over the units modulo $k$, so does $z_b$, since $(mi,k)=1$. For every real $v$,
+\[
+\sum_{(z,k)=1}\rho\Bigl(\frac{v-z}k\Bigr)=\sum_{e\mid k}\mu(e)\sum_{z'\bmod k/e}\rho\Bigl(\frac{v/e-z'}{k/e}\Bigr)=\sum_{e\mid k}\mu(e)\rho(v/e),
+\]
+by Möbius inversion and the identity $\sum_{z\bmod q}\rho((x-z)/q)=\rho(x)$, valid for all real $x$ with the convention $\rho=0$ on the integers. With $v=m/u$ the main term is
+\[
+\sum_{(i,k)=1}\frac{\beta_i}{i}\,\frac1k\sum_{e\mid k}\mu(e)\int_{I_B}\rho\Bigl(\frac m{eu}\Bigr)\frac{du}u .
+\]
+The substitution $w=m/(eu)$ turns each integral into $\int\rho(w)\,dw/w$ over an interval contained in $[m/(2eB),\,m/(eB)]$. The primitive $\{w\}-\{w\}^2$ of $\rho$ is bounded by $1/4$, so integration by parts bounds the integral by $O(eB/m)$, and trivially by $\log2$. Summing $\min(1,eB/m)$ over the dyadic blocks gives $O(1+\log(eh))$, since $B\le n=hm$. Hence the main terms contribute
+\[
+\ll\sum_{h\le n^{0.01}}g(h)\sum_kr(k)\frac{\tau(k)(1+\log k+\log h)}k\sum_i\frac{|\beta_i|}i\ll\ell^C .
+\]
 
 \section{Partition of the middle range}\label{sec:partition}
 
@@ -229,7 +264,17 @@ Let $\mu_u(x)$ count differences of two $j$-term sums of inverses equal to $x$ m
 by Hölder with the measure $\mu_u$ and orthogonality. Since $(f,t)=(l,t)$ the last expression is at most $tL^{30}J_u(t)J_v(t)\le\e^{-0.28w}$. As $js\le2.56w^2/(uv)$, we get $|Z|\le\e^{-0.28w/(4\cdot2.56w^2/(uv))}\le\e^{-0.02uv/w}$.
 \end{proof}
 
-\paragraph{Moving boundary.} Restrict to rectangles of primes. The conditions involving $n,t,d$, the prime thresholds and $q>P^+(d)$ separate. Scale $r(p),r(q)$ by their bounds $O(\e^{-u}),O(\e^{-v})$; weighted Erdős--Turán at order $\lfloor L^{30}\rfloor$ gives a tooth sum $O(L^{-30}/(uv))$ on every rectangle. For fixed $p$ the admissible $q$ satisfy $q<p$ and $dpq\le K$; on each monotone piece split the ordered $p$ into at most $G_0=\lceil L^{12}\rceil$ groups and freeze each prefix at one row per group. The rectangles cost $O(G_0L^{-30}/(uv))$ and the changes of prefix cost $O((N_u/G_0+1)N_v\e^{-u-v})\ll L^{-12}/(uv)$. Summing over $d\le K$ (mass $O(L)$), classes ($\sum_{u,v\le R}1/(uv)\ll\ell^2$), $O(R)$ blocks and $h\mid n$, the moving-boundary contribution is $O(RL^{-11}\ell^C)=o(1)$.
+\paragraph{Moving boundary.} In the first case $k=dpq$ with $p$ in class $u$, $q$ in class $v$, $q<p$, $q>P^+(d)$ and $dpq\le K$. Fix $d,h$, a block and a good modulus $t$. The conditions involving $n,t,d$, the class thresholds and $q>P^+(d)$ act on $p$ and $q$ separately. Only $q<p$ and $q\le K/(dp)$ couple them: for fixed $p$ the admissible $q$ form an interval $[q_0,Q(p))$ with $Q(p)=\min(p,K/(dp))$, and $Q$ is monotone on each of at most two pieces of the $p$-range.
+
+\emph{Rectangles.} On one monotone piece order the admissible $p$ increasingly and cut them into $G_0=\lceil L^{12}\rceil$ consecutive groups $\mathcal G$ of at most $N_u/G_0+1$ primes. In each group replace $Q(p)$ by its value $Q_{\mathcal G}$ at the first prime of the group. The resulting sum is a sum over $G_0$ rectangles $\{p\in\mathcal G\}\times\{q_0\le q<Q_{\mathcal G}\}$. On a rectangle write $r(p)=c\,\e^{-u}\alpha_p$, $r(q)=c\,\e^{-v}\beta_q$ with $|\alpha_p|,|\beta_q|\le1$ and an absolute $c$, since $r(p)=1/(p-3)\asymp\e^{-u}$ on the class. Weighted Erdős--Turán at order $D_0=\lfloor L^{30}\rfloor$ bounds the tooth sum by the mass divided by $D_0$ plus $\sum_{l\le D_0}l^{-1}$ times the frequency sums. The mass is $O(\e^{-u-v}N_uN_v)=O(1/(uv))$. At frequency $l$ the sum equals $c^2\e^{-u-v}N_uN_v\,Z$ with $Z$ as in Lemma~\ref{lem:bilinear} for the coefficients $\alpha,\beta$ restricted to the rectangle, so it is $O(L^{-100}/(uv))$. Each rectangle therefore costs $O(L^{-30}/(uv))$, and all of them $O(G_0L^{-30}/(uv))$.
+
+\emph{Changes of prefix.} The error made by freezing $Q$ concerns the pairs with $p\in\mathcal G$ and $q$ between $Q(p)$ and $Q_{\mathcal G}$. On a monotone piece, the ranges of $Q$ over distinct groups are disjoint apart from their endpoints, so the number of such $q$, summed over the groups, is at most $N_v+G_0$. The number of pairs is thus at most $(N_u/G_0+1)(N_v+G_0)$, and with the weights $O(\e^{-u-v})$ the cost is
+\[
+\ll\Bigl(\frac{N_u}{G_0}+1\Bigr)N_v\e^{-u-v}+(N_u+G_0)\e^{-u-v}\ll\frac{L^{-12}}{uv}+\frac{\e^{-v}}u+G_0\e^{-u-v}\ll\frac{L^{-12}}{uv},
+\]
+since $u,v\ge\ell^3/2$ makes $\e^{-v}$ and $G_0\e^{-u}$ smaller than any power of $L^{-1}$.
+
+\emph{Summation.} Summing over $d\le K$ (mass $O(L)$), the classes ($\sum_{u,v\le R}1/(uv)\ll\ell^2$), the moduli $t$ of $O(R)$ blocks (mass $O(1)$ each) and $h\mid n$, the moving-boundary contribution is $O(RL^{-11}\ell^C)=o(1)$.
 
 \section{Moving the endpoints before regrouping}\label{sec:endpoints}
 
@@ -516,6 +561,8 @@ The proof has not been read by a specialist. We list its steps by decreasing nee
 \item \emph{Bookkeeping} (Section~\ref{sec:summation}). The adaptive thresholds $H_0,H_i^*$ and the summation giving the factor $\ell^{2\alpha}$.
 \item \emph{Elementary parts} (Sections~\ref{sec:reduction}--\ref{sec:long} and \ref{sec:exceptional}). Standard, but the local ratio, the counting formula for $2N$ and the decomposition \eqref{eq:decomp} should be re-derived.
 \end{enumerate}
+
+\paragraph{Version 2.} Compared with version 1, the treatment of $k>t$ for short moduli (Section~\ref{sec:short}), the blocks $B\ge n^{0.51}$ (Section~\ref{sec:long}) and the moving boundary of the two-prime argument (Section~\ref{sec:bilinear}) are written out in full. The statements, the exponent and the other sections are unchanged. An internal line-by-line check of Sections~\ref{sec:reduction}--\ref{sec:summation} found no gap; it is not a substitute for refereeing. In addition to the checks below, the complete divisor identity of Section~\ref{sec:factor} was tested on $3\,000$ random configurations, the fourth moment of Lemma~\ref{lem:K4} for $p\le23$, and $B_p(l)-4/\pi\approx-0.727/p$ for $p\le10^4$.
 
 \paragraph{Numerical checks reported in the text.} Lemma~\ref{lem:sylvester} and the counting formula of Section~\ref{sec:reduction}, in exact arithmetic for all coprime $2\le k,t\le24$; the values of $H(q)$ and of the sums $\sum e(F/x)$ quoted in Section~\ref{sec:limits}; the constant $\|1+e\|_{3/2}$ of Section~\ref{sec:threequarter}, by exact rational arithmetic. These checks test identities and orders of magnitude, not the asymptotic estimates; no numerical value of $M(2n)$ is used or claimed.
 

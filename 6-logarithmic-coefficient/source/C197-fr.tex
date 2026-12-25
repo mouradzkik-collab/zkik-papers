@@ -1,0 +1,488 @@
+\documentclass[11pt]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Théorème}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemme}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remarque}
+\renewcommand{\proofname}{Démonstration}
+\renewcommand{\abstractname}{Résumé}
+\renewcommand{\refname}{Références}
+\makeatletter\renewcommand{\keywordsname}{Mots-clés}\makeatother
+
+\newcommand{\fS}{\mathfrak S}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\bj}{\mathbf j}
+
+\title{Le coefficient logarithmique des séries singulières de triplets à extrémités fixées}
+\author{Mourad Zkik}
+\address{Bruxelles, Belgique}
+\email{mourad.zkik@gmail.com}
+\date{Prépublication, 25 décembre 2026 (révision d'une version de travail du 23 décembre 2026)}
+\subjclass[2020]{11N05, 11L07, 11L40}
+\keywords{Séries singulières, triplets de nombres premiers, sommes d'exponentielles, diviseurs}
+
+\begin{document}
+
+\begin{abstract}
+Pour un entier pair $H$, nous étudions la somme des séries singulières de Hardy--Littlewood des triplets $\{0,j,H\}$, normalisée par la série singulière de la paire d'extrémités $\{0,H\}$. Nous proposons une démonstration de la formule asymptotique $H-\log H+o(\log H)$ lorsque $H$ parcourt les entiers pairs, de sorte que le coefficient logarithmique vaut $-1$. Le terme logarithmique provient de deux axes dans un comptage de décompositions additives. Pour majorer le reste, nous regroupons les diviseurs d'un même produit selon leurs facteurs premiers hors d'une bande prescrite. L'élévation au carré d'un seul mode de Fourier élimine alors la coordonnée commune de deux phases. Une seconde estimation, fondée sur des translations et des sommes de puissances, traite les grands facteurs. Le même coefficient a été obtenu auparavant par Myung, par un argument différent et plus long ; la présente démonstration est indépendante et autonome, et aucune priorité n'est revendiquée. Elle est soumise à l'examen.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Pour un ensemble fini $\mathcal H$ d'entiers distincts, notons $\nu_p(\mathcal H)$ le nombre de classes de résidus qu'il occupe modulo le premier $p$. La série singulière de Hardy--Littlewood \cite{HL} est
+\[
+\fS(\mathcal H)=\prod_p\frac{1-\nu_p(\mathcal H)/p}{(1-1/p)^{|\mathcal H|}}.
+\]
+Pour $H$ pair positif, le facteur de paire $\Sigma(H)=\fS(\{0,H\})$ est positif. Posons
+\[
+A_3(H)=\sum_{1\le j<H}\fS(\{0,j,H\}),\qquad M_1(H)=A_3(H)/\Sigma(H).
+\]
+Le terme principal $M_1(H)\sim H$ figure chez Odlyzko, Rubinstein et Wolf \cite[Theorem 3]{ORW} et chez Goldston et Ledoan \cite[Lemma 2]{GL}. Pour $H=3\cdot2^k$, Uğurdoğan \cite[Theorem 1.1]{Ug} obtient $M_1(H)=H-\log H+O_\varepsilon((\log H)^{8/9+\varepsilon})$, à l'aide de sommes réciproques et d'un second moment sur des produits de diviseurs. Myung \cite[Theorem 2.11(2)]{My} a étendu ce résultat à tout entier pair $H\ge4$ avec le reste $O((\log 3H)^{8/9}(1+\log\log 3H)^B)$, dans une prépublication de 151 pages non encore relue par des pairs. Dans une prépublication voisine \cite{ZkV}, nous proposons le reste $O((\log H)^{0{,}7578})$.
+
+La présente note donne une voie plus courte et autonome vers le seul coefficient logarithmique. Nous considérons des facteurs premiers de $H$ sans restriction et acceptons un terme d'erreur plus faible. L'argument a été écrit indépendamment de \cite{My} ; il en diffère par le traitement des petits facteurs (regroupement par produit, section~\ref{sec:moment}) et des grands facteurs (sommes de puissances, section~\ref{sec:large}).
+
+\begin{theorem}[résultat proposé]\label{thm:main}
+Posons $a_0=0{,}16+0{,}92\sqrt2=1{,}4611\ldots$ Lorsque $H$ tend vers l'infini parmi les entiers pairs,
+\[
+M_1(H)=H-\log H+O\Bigl((\log H)^{2a_0/3}(\log\log H)^{1+a_0/2}\Bigr).
+\]
+En particulier,
+\[
+C_{ZM}:=\lim_{2\mid H,\ H\to\infty}\frac{M_1(H)-H}{\log H}=-1.
+\]
+\end{theorem}
+
+La notation $C_{ZM}$ ne désigne que cette limite. L'inégalité stricte $2a_0/3=0{,}9741\ldots<1$ est essentielle. L'énoncé porte sur les densités locales elles-mêmes. Il ne donne pas de comptage asymptotique des triplets de nombres premiers.
+
+\paragraph{Stratégie.} Un centrage exact fournit une contribution axiale et deux termes de bord. Nous évaluons les axes par une convolution harmonique. Pour les termes de bord, la principale difficulté, lorsque les deux facteurs sont petits, est d'obtenir une compensation à extrémité fixée. La proposition~\ref{prop:moment} prend les valeurs absolues après regroupement par produit. Le domaine restant possède un facteur supérieur à $X^{1/10}$ et se traite par un moment translaté d'ordre fixé.
+
+\paragraph{Notations.} Écrivons $H=2n$, $X<n\le2X$ et posons
+\begin{equation}\label{eq:param}
+\begin{gathered}
+L=\log X,\quad \ell=\log L,\quad y=X/L^{3/2},\quad Q=\prod_{3\le p\le y}p,\\
+T=L^{2/5},\quad B=\exp T,\quad R=\exp(100\ell^2),\quad K=L^{2/3}\ell^{1/2},\quad Y=X^{1/10},\quad Z=XL^4.
+\end{gathered}
+\end{equation}
+Toutes les estimations sont uniformes en $n$ sur cet intervalle. Notons $\omega(d)$ le nombre de facteurs premiers distincts, $\tau(d)$ le nombre de diviseurs positifs, $\e(x)=\exp(2\pi ix)$, $\e_b(x)=\e(x/b)$ et $\bar x$ l'inverse modulo le dénominateur indiqué. Posons $\rho(x)=1-2\{x\}$ hors des entiers et $\rho(x)=0$ aux entiers. La lettre $C$ peut désigner des constantes absolues différentes. Nous utilisons les estimations de Mertens et de Tchebychev \cite{Ko}, en particulier $\sum_{p\le z}1/p=\log\log z+O(1)$ et $\sum_{p>z}p^{-2}\ll1/(z\log z)$.
+
+\section{Centrage exact}\label{sec:centering}
+
+Notons $M_{1,y}$ la somme des rapports dont les deux produits eulériens sont restreints à $p\le y$. La parité impose $j=2A$ et fournit un facteur $2$. En un premier impair, le rapport local vaut
+\[
+\frac{p\,(p-\nu_p(\{0,A,n\}))}{(p-1)(p-\nu_p(\{0,n\}))}.
+\]
+Définissons
+\[
+\lambda_p=\frac{p}{(p-1)(p-2)},\qquad u_p=(p-3)\lambda_p,\qquad\eta_p=\frac{p}{(p-1)^2},\qquad v_p=1-(p-1)^{-2}.
+\]
+Le rapport vaut $u_p+\lambda_p(\ind_{p\mid A}+\ind_{p\mid n-A})$ si $p\nmid n$, et $v_p+\eta_p\ind_{p\mid A}$ sinon. En particulier $u_3=0$. Prolongeons $\lambda,\eta$ par produits aux entiers impairs sans facteur carré. Pour $kth\mid Q$, soit $W=W_n(k,t,h)$ le produit, sur $p\mid Q$, des entrées suivantes.
+\[
+\begin{array}{c|cccc}
+ & p\mid k & p\mid t & p\mid h & p\nmid kth\\\hline
+p\nmid n & \lambda_p & \lambda_p & 0 & u_p\\
+p\mid n & 0 & 0 & \eta_p & v_p
+\end{array}
+\]
+Omettons les termes de poids nul. Sur le support, $(kt,n)=1$ et $h\mid n$. Posons $m=n/h$ et $N_{k,t}(m)=\#\{i,j\ge1:ki+tj=m\}$. Les conditions sur $A$ sont $hk\mid A$ et $ht\mid n-A$. Le développement et la multiplication locale donnent
+\[
+M_{1,y}(2n)=2\sum W\,N_{k,t}(m),\qquad\sum W/(hkt)=1,
+\]
+puisque $u_p+2\lambda_p/p=v_p+\eta_p/p=1$. Les sommes non qualifiées portent sur $kth\mid Q$.
+
+Pour $1<k<t$, soient $i_0,j_0$ les plus petits représentants positifs de $m\bar k\bmod t$ et de $m\bar t\bmod k$. Le quotient $(m-ki_0-tj_0)/(kt)$ est un entier au moins égal à $-1$. En ajoutant $1$ on obtient $N_{k,t}(m)$, d'où cette forme de la formule de Popoviciu \cite[Chapter 1]{BR} :
+\begin{equation}\label{eq:pop}
+2\bigl(N_{k,t}(m)-m/(kt)\bigr)=\rho(m\bar k/t)+\rho(m\bar t/k).
+\end{equation}
+Écrivons
+\[
+S_*=\sum_{1<k<t,\,h}W\bigl(N_{k,t}(m)-m/(kt)\bigr),\qquad A_*=\sum_{k=1<t,\,h}W\rho(m/t),\qquad M=\prod_{p\mid Q}\frac p{p-1}.
+\]
+Pour $k=1<t$, l'écart vaut $-\{m/t\}$ puisque $(m,t)=1$. Pour $k=t=1$, il vaut $-1$. La masse de $k=1$, origine comprise, est $M$. Les deux ordres de facteurs distincts ont le même poids. Ainsi
+\begin{equation}\label{eq:center}
+M_{1,y}(2n)-2n=4S_*+2A_*-2M.
+\end{equation}
+Retirer la troncature coûte
+\begin{equation}\label{eq:trunc}
+|M_1(2n)-M_{1,y}(2n)|\ll X(1+\ell)/(y\log y)\ll\sqrt L\,(1+\ell).
+\end{equation}
+En effet, chaque produit partiel impair est au plus $\prod_{p\mid A(n-A)}p/(p-1)\ll1+\ell$, en coupant à $L^2$. Pour $p>y$, le facteur diffère de $1$ de $O(1/p)$ sur les $O(X/p)$ indices tels que $p\mid A(n-A)$, et de $O(p^{-2})$ ailleurs. On télescope les produits, en conservant les facteurs nuls, puis on somme sur les indices et les premiers.
+
+\begin{remark}
+Les identités de cette section (les rapports locaux, la normalisation $\sum W/(hkt)=1$, la formule \eqref{eq:pop} et la décomposition \eqref{eq:center}) ont été vérifiées en arithmétique rationnelle exacte pour $y\in\{7,11\}$ et $2\le n\le60$, sans aucun écart.
+\end{remark}
+
+\section{Estimations auxiliaires}\label{sec:aux}
+
+\begin{lemma}[encadrement des sauts]\label{lem:bracket}
+Pour $0<\varepsilon<1/4$ et $D\ge2$ entier, deux polynômes trigonométriques de degré inférieur à $D$ encadrent $\rho$ sur tout le cercle. Leurs moyennes sont $O(\varepsilon+\log(2D)/(D\varepsilon))$ et leurs coefficients d'indice $j\ne0$ sont $O(1/|j|)$.
+\end{lemma}
+
+\begin{proof}
+Prolongeons $1-2x$ depuis $[0,1-\varepsilon]$ par un segment aboutissant à la hauteur $1$ en $1$. Ce majorant périodique $r$ a pour moyenne $\varepsilon$, une variation au plus $4$ et une constante de Lipschitz $O(1/\varepsilon)$. Le minorant est $-r(-x)$. Le noyau de Fejér $D^{-1}|\sum_{j=0}^{D-1}\e(jx)|^2$ est d'intégrale $1$ et borné par $\min(D,1/(4D\|x\|^2))$, où $\|x\|$ désigne la distance à l'entier le plus proche. Son premier moment est $O(\log(2D)/D)$. On convole les deux rampes et on les décale de l'erreur uniforme dans les directions convenables. Une intégration par parties borne les coefficients en fonction de la variation.
+\end{proof}
+
+Sauf mention contraire, prenons $\varepsilon=L^{-5}$ et $D=\lfloor L^{12}\rfloor$. La masse $\sum W$ est $O(L^2)$ d'après les facteurs locaux $1+2/p+O(p^{-2})$ ou $p/(p-1)$. Les termes constants coûtent donc $O(L^{-3})$. L'encadrement précède tout développement en poids signés.
+
+\begin{lemma}[phases réciproques]\label{lem:recip}
+Soient $U$ grand, $0\le\xi<1$, $f(x)=A/(x+\xi)$ et $D=|A|/U$. Sur tout sous-intervalle de $U\le x+\xi\le2U$, la somme de $\e(f(x))$ sur les entiers, divisée par $U$, vérifie les bornes suivantes.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item Si $\alpha=\log D/\log U\ge8$, la borne est $O(\exp(-c(\log U)^3/(\log D)^2))$ pour un $c>0$ absolu.
+\item Si $U^\delta\le D\le U^C$ pour $0<\delta<1/2<C$ fixés, la borne est $O_{\delta,C}(U^{-\nu})$ pour un $\nu>0$.
+\item Si $D/U=o(1)$ et $D\ge1$, la borne est $O(1/D)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Dans toute la démonstration, la somme porte sur les entiers $x$ tels que $x+\xi$ appartienne à un sous-intervalle de $[U,2U]$. Pour $j\ge1$,
+\begin{equation}\label{eq:derivs}
+\frac{|f^{(j)}(x)|}{j!}=\frac{|A|}{(x+\xi)^{j+1}}\in\Bigl[\frac{D}{2^{j+1}U^{j}},\ \frac{D}{U^{j}}\Bigr],
+\end{equation}
+et $f^{(j)}$ est de signe constant. Nous utilisons trois estimations publiées.
+
+\emph{Partie (1).} Nous appliquons le lemme de Karatsuba \cite[Theorem 1]{Ka} sous la forme de \cite[Lemma 1 et Remark 7]{Su} : soient $k\ge1$, $P\ge1$, $f$ de classe $C^{k+1}$ sur $[X,X+P]$, et $0<c_0<1$, $0<c_3\le c_2<c_1<1$. Supposons $|f^{(k+1)}|/(k+1)!\le P^{-c_1(k+1)}$ sur $[X,X+P]$ et, pour $r\ge c_0k$ entiers $1\le j_1<\dots<j_r\le k$, $P^{-c_2j}\le|f^{(j)}|/j!\le P^{-c_3j}$ sur ce même intervalle. Alors $\sum_{X<n\le X+P_1}\e(f(n))\ll P^{1-\gamma/k^2}$ uniformément pour $P_1\le P$, où $\gamma\in(0,1]$ et la constante implicite ne dépendent que de $c_0,\dots,c_3$.
+
+Prenons $X=U-\xi$, $P=U$, $D=U^\alpha$ avec $\alpha\ge8$, $k=\lceil6\alpha\rceil$ et
+\[
+c_0=\tfrac1{10},\qquad c_1=\tfrac45,\qquad c_2=\tfrac34,\qquad c_3=\tfrac25 .
+\]
+Ces valeurs vérifient $0<c_3\le c_2<c_1<1$. D'après \eqref{eq:derivs} à l'ordre $k+1$, $|f^{(k+1)}|/(k+1)!\le U^{\alpha-k-1}\le U^{-\frac45(k+1)}$, puisque $k+1\ge5\alpha$. Pour les entiers $j\in[2\alpha,3\alpha]$, la borne supérieure $U^{\alpha-j}\le U^{-\frac25j}$ vaut puisque $j\ge\frac53\alpha$. La borne inférieure $2^{-j-1}U^{\alpha-j}\ge U^{-\frac34j}$ équivaut à $(\alpha-\frac j4)\log U\ge(j+1)\log2$. Comme $j\le3\alpha$, le membre de gauche est au moins $\frac\alpha4\log U$, et comme $\alpha\ge8$, celui de droite est au plus $3{,}2\,\alpha\log2$ ; la borne vaut donc dès que $\log U\ge9$. Il y a au moins $\alpha-1$ tels entiers, et $\alpha-1\ge\frac1{10}(6\alpha+1)\ge c_0k$ puisque $\alpha\ge\frac{11}4$. Tous sont au plus $3\alpha\le k$. Le lemme de Karatsuba s'applique donc sur tout sous-intervalle et, avec $k\le6\alpha+1\le7\alpha$,
+\[
+U^{-1}\Bigl|\sum\e(f(x))\Bigr|\ll U^{-\gamma/k^2}\le\exp\Bigl(-\frac{\gamma}{49}\,\frac{\log U}{\alpha^2}\Bigr)=\exp\Bigl(-\frac{\gamma}{49}\,\frac{(\log U)^3}{(\log D)^2}\Bigr).
+\]
+
+\emph{Partie (3).} Ici $f'$ est monotone et, d'après \eqref{eq:derivs}, $D/(4U)\le|f'|\le D/U=o(1)$. L'inégalité de Kusmin--Landau \cite[Theorem 2.1]{GK} (voir aussi \cite[Lemma 2]{Su}) donne une somme $\ll U/D$, soit $O(1/D)$ après division par $U$.
+
+\emph{Partie (2).} Écrivons $D=U^\theta$ avec $\delta\le\theta\le C$. Si $\theta\le\frac12$, alors $D/U\le U^{-1/2}$ et la partie (3) donne $O(U^{-\theta})\le O(U^{-\delta})$. Si $\theta>\frac12$, posons $k=\lfloor\theta+\frac12\rfloor+1$, de sorte que $k\ge2$, $k\le C+\frac32$ et $\frac12<k-\theta\le\frac32$. Nous utilisons l'estimation de van der Corput à la dérivée $k$-ième \cite[Theorems 5.9, 5.11 et 5.13]{Ti}, sous la forme rappelée dans \cite[(1)]{HB} : si $\lambda\le|f^{(k)}|\le h\lambda$ sur un intervalle de longueur au plus $N$, alors, avec $K=2^{k-1}$,
+\[
+\sum\e(f(x))\ll h^{2/K}N\lambda^{1/(2K-2)}+N^{1-2/K}\lambda^{-1/(2K-2)},
+\]
+avec une constante implicite absolue. D'après \eqref{eq:derivs}, on peut prendre $N=U$, $h=2^{k+1}$ et $\lambda=k!\,2^{-k-1}U^{\theta-k}$. Après division par $U$, les deux termes sont
+\[
+\ll_kU^{-(k-\theta)/(2K-2)}+U^{-\frac2K+\frac{k-\theta}{2K-2}}\le U^{-\frac1{2(2K-2)}}+U^{-\frac{5K-8}{4K(K-1)}},
+\]
+car $\frac2K-\frac{3}{2(2K-2)}=\frac{5K-8}{4K(K-1)}>0$ pour $K\ge2$. Comme $k$ ne prend qu'un nombre fini de valeurs pour $\theta\in[\delta,C]$, on obtient $O_{\delta,C}(U^{-\nu})$ avec
+\[
+\nu=\min\Bigl(\delta,\ \min_{2\le k\le C+3/2}\min\Bigl(\frac1{4(2^{k-1}-1)},\ \frac{5\cdot2^{k-1}-8}{2^{k+1}(2^{k-1}-1)}\Bigr)\Bigr)>0.
+\]
+\end{proof}
+
+Par sommation partielle, les mêmes gains valent pour les sommes pondérées par $1/(x+\xi)$, sans division par $U$.
+
+\begin{lemma}[convolution]\label{lem:conv}
+Posons $\sigma=1/\ell$. Soit $D_1$ un entier positif avec $\log(2D_1)=O(L)$. Soit $f$ multiplicative, portée par les entiers sans facteur carré, nulle sur les premiers divisant $6D_1$, avec $f(p)=1/(p-3)$ ailleurs. Alors
+\[
+f(v)=\sum_{au=v}g(a)/u,\qquad g(p)=f(p)-1/p,\quad g(p^2)=-f(p)/p,\qquad\sum_a|g(a)|a^\sigma\ll\ell^C,
+\]
+où $g$ est multiplicative et nulle sur les puissances supérieures des premiers.
+\end{lemma}
+
+\begin{proof}
+On multiplie chaque facteur formel $1+f(p)Z_p$ par $1-Z_p/p$. Hors de $6D_1$, les deux coefficients non constants sont $O(p^{-2})$. Sur les premiers exclus, $\sum p^{-1+\sigma}\ll1+\log\ell$ en coupant à $L^2$, puisque $p^\sigma\le\e^2$ en dessous de ce point et qu'il y a $O(L)$ premiers exclus au-dessus. On multiplie les normes locales.
+\end{proof}
+
+Nous utilisons aussi une variante pour $J\ge4T$, $\delta=J^{-0{,}93}$. On peut multiplier $f(p)$ par $1/\sqrt2$ dans la bande $\e^{J^{0{,}01}}<p\le\e^{J^{0{,}93}}$. Alors $\sum|g(a)|a^\delta\ll J^C$. En effet, dans la bande $p^\delta\le\e$ et la somme des coûts supplémentaires est $O(\log J)$, tandis que $(L^2)^\delta\le2$ pour $X$ assez grand.
+
+\paragraph{Sommes complètes.} Nous utilisons la borne de Weil additive telle que présentée dans \cite[(1.7)--(1.9)]{CP}. Pour un premier $p$, une phase rationnelle $\gamma x+\sum_{i=1}^r\alpha_i/(x-b_i)$, avec $r\ge1$, des pôles distincts et des résidus non nuls modulo $p$, donne une somme sur les non-pôles de module au plus $2r\sqrt p$. Un pôle simple exclut la forme $G^p-G+\text{constante}$. Chaque point supprimé supplémentaire coûte au plus $1$.
+
+\section{La contribution axiale}\label{sec:axis}
+
+\begin{proposition}\label{prop:axis}
+Uniformément pour $X<n\le2X$, on a $2(A_*-M)=-\log(2n)+O(K)$.
+\end{proposition}
+
+\begin{proof}
+Sur $k=1$, posons $r=ht$. Alors $h=(r,n)$ et $t=r/h$. Pour $p\mid Q$, les poids locaux d'absence et de présence dans $r$ sont $(U_p,V_p)=(u_p,\lambda_p)$ si $p\nmid n$ et $(v_p,\eta_p)$ sinon. Soit $a_n(r)$ le produit correspondant, nul hors des diviseurs de $Q$. Ainsi
+\[
+A_*=\sum_ra_n(r)\rho(n/r),\qquad\sum_ra_n(r)=M.
+\]
+Le cas $t=1$ ne change pas $A_*$ puisque $\rho(n/h)=0$. Définissons $g_n(s)$ comme le coefficient de $\prod_pZ_p^{v_p(s)}$ dans
+\[
+(1-Z_2/2)\prod_{p\mid Q}(U_p+V_pZ_p)(1-Z_p/p),
+\]
+où $v_p(s)$ désigne ici la valuation. Pour $r\le y$, $a_n(r)=\sum_{su=r}g_n(s)/u$. En $Z_p=1$, chaque facteur impair vaut $1$. Par l'argument du lemme~\ref{lem:conv}, en utilisant $\lambda_p-u_p/p=3\lambda_p/p$, on a
+\[
+\sum_sg_n(s)=\tfrac12,\qquad\sum_s|g_n(s)|s^\sigma\ll\ell^C.
+\]
+Il s'ensuit, pour $2\le z\le y$,
+\[
+\sum_{r\le z}a_n(r)=\tfrac12\log z+O(\ell^{C+1}).
+\]
+En effet, on somme $1/u$ jusqu'à $z/s$ et on utilise $\log s\ll\ell s^\sigma$, y compris pour les termes omis $s>z$.
+
+Sur tout bloc $D<r\le2D$, même au-delà de $y$, la masse est $O(\ell)$. La majoration des facteurs locaux donne $a_n(r)\ll\ell(r/\varphi(r))^4/r$, puisque $\prod_{p\mid n}p/(p-1)\ll\ell$. La moyenne de $(r/\varphi(r))^4$ est bornée, en développant le produit en somme de diviseurs à coefficients locaux $O(1/p)$ et en comptant les multiples. Ainsi le domaine $y<r\le n$ coûte $O(\ell^2)$, et $r>n$ coûte $O(\ell)$ dans $M-A_*$ puisque $1-\rho(n/r)=2n/r$.
+
+Il reste à estimer la somme signée jusqu'à $y$. Retirer $r\le\e^K$ et $r>X/L^{40}$ coûte $O(K+\ell^{C+1})$. On applique le lemme~\ref{lem:bracket} avant la convolution. Les termes avec $s>R$ coûtent au plus $O(L^{13}\ell^CR^{-\sigma})$ sur l'ensemble des modes. Pour $V<r\le2V$, $s\le R$, on a $u\asymp U=V/s$ et l'amplitude $D=|q|n/V$ pour le mode $q\ne0$. On recommence des blocs dyadiques à chacun des seuils suivants.
+\begin{enumerate}[label=\textup{\arabic*.}]
+\item Pour $\e^K\le V\le X^{1/10}$, $\log U\ge K/2$ et $\log D/\log U\ge8$. Le lemme~\ref{lem:recip}(1) fait gagner un facteur $\exp(-c\ell^{3/2})$.
+\item Pour $X^{1/10}\le V\le X^{0{,}9}$, la partie (2) s'applique avec $\delta=0{,}05$ et $C=20$.
+\item Pour $X^{0{,}9}\le V\le X/L^{40}$, $D/U=o(1)$ et $D\ge L^{40}$. La partie (3) donne $O(L^{-40})$.
+\end{enumerate}
+Les $O(L)$ blocs, les modes et la norme des coefficients laissent une erreur $o(1)$. Ainsi $M-A_*=\frac12\log y+O(K)$, ce qui suffit puisque $\log y=\log(2n)+O(\ell)$.
+\end{proof}
+
+\section{Réduction à deux domaines de facteurs}\label{sec:reduce}
+
+Dans $S_*$, les termes $kt>Z$ coûtent $O(\ell^9/L)$. En effet, $W\le\lambda(k)\lambda(t)\eta(h)$ et $\sum_{h\mid(n,Q)}\eta(h)\ll\ell$. La masse de $\lambda$ sur un bloc dyadique est bornée puisque $\lambda(d)\le(d/\varphi(d))^4/d$. La partie continue coûte $O(\ell X(1+\log Z)/Z)$ en sommant sur des blocs de produits. Pour la partie entière, toute solution impose $k,t\le2X$, donc $\lambda(k)\lambda(t)\ll\ell^8/Z$. Or
+\[
+\sum_{k,t\ge1}N_{k,t}(m)=\sum_{0<v<m}\tau(v)\tau(m-v)\le\sum_{v\le2X}\tau(v)^2\ll XL^3.
+\]
+La dernière borne découle de $\tau^2\le\tau_4$, où $\tau_4$ compte les factorisations ordonnées en quatre facteurs, en sommant trois séries harmoniques.
+
+L'écart est au plus $1$ en module d'après \eqref{eq:pop}. Pour $kt\le Z$ et $t>y$, on a $k\le L^{11/2}$ et $t\le Z$, d'où un coût $O(\ell^3)$ par blocs. Pour $t\le B^4$, le coût est $O(\ell T^2)$. Nous conservons donc
+\begin{equation}\label{eq:retain}
+1<k<t,\qquad B^4<t\le y,\qquad kt\le Z.
+\end{equation}
+
+\subsection{Sommation à un facteur fixé}\label{sec:fixed}
+Fixons l'un des deux facteurs, noté $b$, premier à $n$ et divisant $Q$. Notons $c$ le facteur variable. On peut écarter $h>\exp(L^{1/4})$ pour un coût total $o(1)$ pour des fonctions bornées. En effet, la masse avec poids $h^\sigma$ est $O(L^2\ell^C)$ par la coupure aux premiers divisant $n$ du lemme~\ref{lem:conv}. On peut même tronquer en $R$ pour un coût $O(L^{-98}\ell^C)$.
+
+Pour $b,h$ compatibles, écrivons $c=c_0v$, où $c_0=3$ si $3\nmid bn$ et $c_0=1$ sinon. Ceci est imposé par $u_3=0$. Pour $c\le y$, le poids vaut exactement
+\[
+C_{n,b,h}\,f(v),\qquad0\le C_{n,b,h}\le2\lambda(b)\eta(h),
+\]
+avec $f$ donnée par le lemme~\ref{lem:conv} pour $D_1=bn$. En effet, les premiers éligibles $p>3$ ont un rapport présence/absence égal à $1/(p-3)$, les facteurs d'absence sont au plus $1$, et le facteur $3$ est traité à part. Écrivons $v=au$ et écartons $a>R$ pour un coût total $O(L^{14}\ell^CR^{-\sigma})=o(1)$, même pour $O(L^{12})$ modes bornés. On utilise $\sum_{b\mid Q}\lambda(b)\ll L$ et la somme harmonique en $u$.
+
+Si la phase exige $(c,b)=1$, on l'impose avant la convolution et on conserve $(au,b)=1$ après le développement. Les autres zéros de $f$ ne doivent pas être réimposés sur $u$. Sur $V<c\le2V$, il reste une somme pondérée par $1/u$ à l'échelle $U=V/(c_0a)$. Les sous-intervalles sont permis. Les partitions dépendant de $b,h,V$ précèdent la convolution.
+
+\subsection{Le rectangle}
+Supposons $t\le Y$. Alors $kt\le Z$ est automatique. Le terme de bord de module $k<B$ est de moyenne nulle sur une période en $u$, par imparité, après prolongement par zéro hors des inversibles. Sa somme harmonique coûte $O(k/U)\ll R/B^3$, négligeable après sommation. La combinaison des deux orientations de \eqref{eq:pop} laisse
+\begin{equation}\label{eq:rect}
+F_0=\sum_{\substack{B\le b\le Y,\ R_b<c\le Y\\ bch\mid Q}}W_n(b,c,h)\,\rho\bigl(n\overline{ch}/b\bigr),\qquad R_b=\begin{cases}B^4,&b\le B^4,\\1,&b>B^4.\end{cases}
+\end{equation}
+Chaque orientation conservée apparaît une fois, et $b=c>1$ est impossible.
+
+\section{Les deux domaines extérieurs du rectangle}\label{sec:outer}
+
+\subsection{Complément long, $c\ge R^4\sqrt b$}
+On applique les lemmes~\ref{lem:bracket} et~\ref{lem:conv} comme à la section~\ref{sec:fixed}. Sur les blocs commençant au seuil ou au-delà, $U\ge R^3\sqrt b/3$. Pour $0<|q|\le L^{12}$, il faut sommer
+\[
+z(u)=\ind_{(u,b)=1}\,\e_b(A\bar u),\qquad A=qm\overline{c_0a}\pmod b,\qquad(A,b)=(q,b).
+\]
+Les transformées complètes $\sum_{u\bmod b}z(u)\e_b(ju)$ sont de module au plus $C^{\omega(b)}\sqrt{b(q,b)}$. En effet, pour $p\mid b$ ne divisant pas $q$, la phase locale a un pôle simple et un terme linéaire. Pour $p\mid q$, on utilise la borne triviale $p$, puis on multiplie par le théorème chinois. Sur un intervalle de longueur au plus $U$, les périodes complètes et la complétion du segment final donnent, après division par $U$,
+\[
+\ll C^{\omega(b)}L^7\Bigl(\frac{\sqrt b}U+\frac1{\sqrt b}\Bigr).
+\]
+La perte logarithmique provient de la somme des coefficients de Fourier normalisés absolus d'un intervalle, bornés par $1$ en zéro et par $1/(2|j|)$ pour $0<|j|\le b/2$. La sommation partielle donne le même coût pour $1/u$. Puisque $B^{-1/2}\le R^{-3}$ et $\sum_{b\mid Q}\lambda(b)C^{\omega(b)}\ll L^C$, toutes les pertes sont absorbées. Cette partie est $o(1)$.
+
+\subsection{Grand module, $b>\e^K$ et $c<R^4\sqrt b$}
+Fixons maintenant $c,h$ et appliquons la section~\ref{sec:fixed} en échangeant les rôles. Tronquons en $h\le R$. Écrivons $b=c_0au$, $(b,c)=1$. La réciprocité sur le support, avant la convolution, donne la phase
+\[
+\e\Bigl(\frac{qm}{cb}-\frac{qm\bar b}{c}\Bigr).
+\]
+Pour $P<b\le2P$, $J=\log P$, le second terme est constant sur les classes inversibles $u=cz+r$. La variable $z+r/c$ est à l'échelle $U=P/(c_0ac)$ et l'amplitude est $D=|q|m/(cP)$. On a $K-\log2\le J\le L/10$ et $c<R^4\sqrt{2P}$, donc
+\[
+\log U\ge J/2-5\log R-O(1)\ge J/3,\qquad\log D\ge L-3J/2-5\log R-O(1)\ge0{,}84L.
+\]
+Ainsi $\log D/\log U\ge8{,}4$ et $\log D\le2L$. Le lemme~\ref{lem:recip} fait gagner un facteur $\exp(-c_1\ell^{3/2})$. Les longueurs de référence totalisent au plus $cU=P/(c_0a)$, compensé par le poids $1/u$. L'inégalité $b>(c/R^4)^2$ préserve un intervalle. Toutes les pertes sont polynomiales en $L$, donc cette partie est $o(1)$.
+
+\section{Un second moment à produit fixé}\label{sec:moment}
+
+La partie restante de \eqref{eq:rect} est donnée par
+\begin{equation}\label{eq:remain}
+B^4<b\le\e^K,\qquad1<c<R^4\sqrt b.
+\end{equation}
+En effet, $b\le B^4$ implique $c>B^4>R^4\sqrt b$, et $R^4\e^{K/2}<Y$. Pour distinguer le produit de $m=n/h$, écrivons $l=bc$ et notons $\cB_l$ l'ensemble des $b\mid l$ vérifiant \eqref{eq:remain} avec $c=l/b$. Le poids $w_n(l,h)=W_n(b,c,h)$ est constant pour $l,h$ fixés. Pour $s\mid l$, posons
+\[
+\theta_s=\frac{m\,\overline{(l/s)}}{s}\bmod1,\qquad\theta_1=0.
+\]
+Par le théorème chinois, $\theta_{s_1s_2}=\theta_{s_1}+\theta_{s_2}\bmod1$ pour des diviseurs premiers entre eux. L'argument dans \eqref{eq:rect} est $\theta_b$.
+
+\begin{proposition}\label{prop:moment}
+Uniformément sur le bloc $X<n\le2X$,
+\[
+\cU=\sum_{lh\mid Q}w_n(l,h)\Bigl|\sum_{b\in\cB_l}\rho(\theta_b)\Bigr|\ll K^{a_0}\log K.
+\]
+\end{proposition}
+
+Comme précédemment, les phases n'ont besoin d'être définies que sur les termes de poids non nul.
+
+\subsection{Séparation des premiers hors d'une bande}
+On a $4T<\log l<3K/2+4\log R<2K$. Découpons $\log l$ en domaines $J\le\log l<2J$ avec $J=4T\cdot2^i$, $i\ge0$, $J<2K$. Posons
+\[
+t_l=\prod_{\substack{p\mid l\\ \exp(J^{0{,}01})<p\le\exp(J^{0{,}93})}}p,\qquad r_l=l/t_l,\qquad G_g=\{b\in\cB_l:(b,r_l)=g\}\quad(g\mid r_l).
+\]
+Pour $c_1,c_2\ge1$ fixés, la somme positive sur le domaine vérifie
+\begin{equation}\label{eq:band}
+\sum_{l,h}w_n(l,h)\,c_1^{\omega(r_l)}c_2^{\omega(t_l)}\ll_{c_1,c_2}J^{0{,}08c_1+0{,}92c_2}.
+\end{equation}
+En effet, on remplace $l<\e^{2J}$ par la condition que tous les facteurs premiers soient au plus $\e^{2J}$. Chaque facteur local est au plus $1+c_i/p+O_{c_i}(p^{-2})$, puisqu'aux premiers divisant $n$ il vaut $p/(p-1)$. Au-delà de $\e^{2J}$, seuls les premiers divisant $n$ peuvent augmenter le produit, pour un coût logarithmique total $O(L\e^{-2J})$. La bande contribue $0{,}92\log J+O(1)$ à la somme des inverses des premiers. Ceci prouve \eqref{eq:band}.
+
+Écarter les $l$ avec $\omega(l)>10\log J$ coûte $O(J^{4-10\log2})$ dans $\cU$ d'après \eqref{eq:band} avec $c_1=c_2=4$, puisque $|\cB_l|\le2^{\omega(l)}$. Pour le reste de ce domaine, conservons $\omega(l)\le10\log J$ et définissons
+\[
+\|F\|_J^2=\sum_{l,h}\frac{w_n(l,h)}{\sqrt{\tau(t_l)}}\sum_{g\mid r_l}|F_{l,h,g}|^2,\qquad A_J=\sum_{l,h}w_n(l,h)\,\tau(r_l)\sqrt{\tau(t_l)}.
+\]
+Nous omettons $l,h$ en indice. Posons $N_g=|G_g|$, $F_g=\sum_{b\in G_g}\rho(\theta_b)$ et $S_{k,g}=\sum_{b\in G_g}\e(k\theta_b)$. Par l'inégalité triangulaire suivie de l'inégalité de Cauchy, la contribution conservée est au plus $A_J^{1/2}\|F\|_J$. Puisque $N_g\le\tau(t_l)$, \eqref{eq:band} donne
+\begin{equation}\label{eq:AJ}
+A_J\ll J^{a_0},\qquad\|N\|_J^2\ll J^{0{,}16+1{,}84\sqrt2}.
+\end{equation}
+
+\subsection{Élévation au carré d'un seul mode}
+
+\begin{lemma}\label{lem:mode}
+Uniformément pour tout entier $1\le|k|\le J^8$,
+\[
+\|S_k\|_J^2=\sum_{l,h}\frac{w_n(l,h)}{\sqrt{\tau(t_l)}}\sum_{g\mid r_l}N_g+O(J^{-2{,}69})\ll J^{a_0}.
+\]
+\end{lemma}
+
+\begin{proof}
+Le terme affiché est la diagonale, au plus $A_J$. Pour deux diviseurs distincts d'un même groupe, écrivons
+\[
+d=(b,b'),\qquad b=du,\qquad b'=dv,\qquad l=duvw,\qquad q=uv.
+\]
+Ces quatre facteurs sont deux à deux premiers entre eux. Après sommation sur les groupes, la condition de groupe est exactement $q\mid t_l$. La différence de phases est $\theta_u-\theta_v$ et
+\begin{equation}\label{eq:q}
+J^{0{,}01}<\log q\le10J^{0{,}93}\log J=o(J).
+\end{equation}
+Chaque premier divisant $q$ dépasse $J^8$ pour $X$ assez grand. Donc $(k,q)=1$, même lorsqu'un seul premier change.
+
+\emph{Suppression de la coupure sur le nombre de facteurs.} Conservons explicitement \eqref{eq:q} et abandonnons provisoirement $\omega(l)\le10\log J$. Chaque premier de $r_l$ a deux positions possibles, dans $d$ ou dans $w$. Chaque premier de $t_l$ en a quatre, avec le poids $1/\sqrt2$. Sur les termes ajoutés, on majore $1$ par $3^{\omega(l)}J^{-10\log3}$. D'après \eqref{eq:band}, le coût absolu est
+\[
+\ll J^{0{,}08\cdot6+0{,}92\cdot6\sqrt2-10\log3}\ll J^{-2{,}69}.
+\]
+
+\emph{Choix de la variable libre.} Si $w\ge\e^{J/10}$, prenons $y_1=w$, $z=d$. Pour $u,v,z,h$ fixés, les modules sont fixés et les compléments sont $vw$ et $uw$. Les inégalités \eqref{eq:remain} et la condition de domaine donnent un intervalle en $w$. Sinon, prenons $y_1=d$, $z=w$. Les compléments sont fixés et les contraintes de taille donnent un intervalle en $d$, avec $\log d\ge0{,}9J-o(J)$. Dans les deux cas, $\e^{J/10}\le y_1\le\e^{2J}$. Les conditions arithmétiques sur $y_1$ seront traitées par convolution.
+
+Puisque $l=qzy_1$, la phase d'un terme croisé est
+\[
+k(\theta_u-\theta_v)=\frac{A\,\overline{y_1}}q\bmod1,\qquad A=km\bigl(v\,\overline{zv}^{(u)}-u\,\overline{zu}^{(v)}\bigr),
+\]
+où le module de chaque inverse figure entre parenthèses et l'inverse modulo $1$ est pris égal à zéro. Ainsi $(A,q)=1$. Le coefficient $A$ reste fixé puisque $h$ est fixé.
+
+\emph{Convolution sur l'intervalle.} Écrivons $y_1=3^\epsilon V$, $\epsilon\in\{0,1\}$, $(V,3)=1$, en écartant les choix incompatibles. Le facteur local en $3$ devient constant et l'inverse de $3^\epsilon$ est absorbé dans $A$. Pour $p>3$ éligible, le rapport local d'inclusion dans $V$ est $1/(p-3)$, multiplié par $1/\sqrt2$ dans la bande. Tous les premiers jusqu'à $\e^{2J}$ sont sous la coupure $y$ puisque $J<2K=o(L)$. On applique la variante du lemme~\ref{lem:conv} avec $D_1=qzhn$. Le coefficient fixé est majoré par $2\lambda(u)\lambda(v)\lambda(z)\eta(h)$, puisque les absences coûtent au plus $1$ et que la normalisation n'augmente pas le poids. Les valeurs interdites de $V$ sont éliminées par la convolution, et on prolonge l'exponentielle par zéro sur les non-inversibles modulo $q$.
+
+Écrivons $V=aj$. La queue $a>\e^{J/30}$ coûte $O(J^{C+1}\e^{-J^{0{,}07}/30})$ avant multiplication par le coefficient fixé. Sinon $j\ge\e^{J/20}$ puisque $V\ge\e^{J/11}$. Si $(a,q)>1$, l'exponentielle prolongée est nulle. Sinon, $\e_q(A\,\overline{aj})$ prolongée par zéro a pour moyenne $\mu(q)/q$ sur une période, par permutation des inversibles et inclusion--exclusion. Après soustraction de cette moyenne, les sommes partielles coûtent $O(q)$. La pondération par $1/j$ et la sommation sur $a$ donnent
+\[
+\ll J^C\bigl(J/q+q\e^{-J/20}\bigr).
+\]
+D'après \eqref{eq:q}, les deux erreurs sont $O_D(J^{-D})$ pour tout $D$ fixé. Les coefficients fixés totalisent $O(J^3L)$ par les estimations de Mertens, et $L\le J^3$. La seule perte restante provient du rétablissement de la coupure sur $\omega(l)$. Ceci prouve le lemme.
+\end{proof}
+
+\begin{proof}[Démonstration de la proposition~\ref{prop:moment}]
+On applique le lemme~\ref{lem:bracket} avec $\varepsilon=J^{-2}$ et $D=\lfloor J^8\rfloor$. Chaque polynôme a pour moyenne $O(J^{-2})$. L'encadrement dans chaque groupe donne
+\[
+|F_g|\ll J^{-2}N_g+\sum_{1\le k<D}\frac{|S_{k,g}|}k.
+\]
+Par l'inégalité triangulaire dans la norme, \eqref{eq:AJ} et le lemme~\ref{lem:mode},
+\[
+\|F\|_J\ll J^{-2+(0{,}16+1{,}84\sqrt2)/2}+J^{a_0/2}\log J\ll J^{a_0/2}\log J,
+\]
+puisque $-2+(0{,}16+1{,}84\sqrt2)/2=-0{,}619\ldots$ Chaque domaine coûte donc $O(J^{a_0}\log J)$, plus la queue sommable des produits écartés. La sommation sur la progression géométrique des $J$ prouve l'assertion.
+\end{proof}
+
+Nous avons prouvé, pour le rectangle \eqref{eq:rect},
+\begin{equation}\label{eq:F0}
+|F_0|\ll K^{a_0}\log K.
+\end{equation}
+Le lemme~\ref{lem:mode} somme les termes complexes dans la variable libre avant de prendre les valeurs absolues. Une sélection supplémentaire dépendant des signes pourrait détruire la structure d'intervalle utilisée dans la démonstration.
+
+\section{Le domaine $t>Y$}\label{sec:large}
+
+Revenons à \eqref{eq:retain}. Fixons $k$ et appliquons la section~\ref{sec:fixed} à $t=c_0au$ avec $h\le\exp(L^{1/4})$, $a\le R$. Pour $V<t\le2V$, $U=V/(c_0a)$, la réciprocité donne, pourvu que $(c_0au,k)=1$,
+\begin{equation}\label{eq:recipr}
+\rho(m\bar k/t)=\rho\bigl(m/(kt)-m\bar t/k\bigr).
+\end{equation}
+On applique cette identité avant d'ouvrir la convolution, puis on utilise le membre de droite sur tout son domaine de définition. Les coupures $t>k$ et $t\le Z/k$ tronquent simplement les blocs.
+
+\subsection{Petit module $k<X^{1/100}$}
+On a $H_0=U/k\ge X^{0{,}08}$ pour $X$ assez grand. Le terme de bord $\rho(m\bar t/k)$ coûte $O(1/H_0)$ par périodicité et moyenne nulle en $u$. Pour \eqref{eq:recipr}, le décalage est constant sur une classe de $u$ modulo $k$. Posons $D=m/(kV)$. Lorsque $k\le B$, retirer d'abord $t>X\e^{-3T}$ coûte $O(\ell T^2)$ par la masse dyadique des deux facteurs et celle de $h$. On conserve alors $\log D\ge2T-L^{1/4}\ge T$. On choisit les régimes selon $k,h,V$ avant la convolution.
+
+Si $D\ge X^{0{,}01}$, chaque mode non nul d'indice $|q|\le L^{12}$ du lemme~\ref{lem:bracket} a une amplitude $|q|D$ comprise entre $H_0^{0{,}005}$ et $H_0^{20}$. Sur les classes $u=kz+r$, le lemme~\ref{lem:recip} donne un gain en puissance uniforme. La sommation sur les classes coûte au plus $kH_0=U$ avant pondération. Si $D<X^{0{,}01}$ et $k\le B$, alors $|q|D/H_0=o(1)$ et la troisième partie du lemme~\ref{lem:recip} donne $O(1/(|q|D))$ après pondération. Le gain absorbe les modes et les blocs.
+
+Si $D<X^{0{,}01}$ et $k>B$, on travaille directement avec la fonction en dents de scie. On remplace chaque somme sur une classe inversible par l'intégrale correspondante divisée par $k$. La variation de la dent de scie sur l'intervalle est $O(1+D)$, sauts compris. Avec le poids $1/u$, l'erreur totale est $O(k(1+D)/U)$. Les décalages $-m\overline{c_0ar}\bmod k$ parcourent les inversibles puisque $(mc_0a,k)=1$. Pour tout réel $z$, la somme de $\rho(z+j/k)$ sur les inversibles est au plus $\tau(k)$ en valeur absolue, par inclusion--exclusion et l'identité $\sum_{j=0}^{v-1}\rho(z+j/v)=\rho(vz)$, obtenue en sommant les parties fractionnaires, y compris au saut. Les intégrales coûtent donc $O(\tau(k)/k)$. Au total, cela donne
+\[
+O\bigl((1+D)/H_0+\tau(k)/k\bigr)=o(L^{-A})
+\]
+pour tout $A$ fixé, puisque $\tau(k)\le2\sqrt k$.
+
+\subsection{Grand module $k\ge X^{1/100}$}
+Nous regroupons par sommes de puissances, dans l'esprit des méthodes de Bourgain et Garaev pour les sommes de Kloosterman \cite{BG}. Le degré est ici une constante absolue. Après encadrement et convolution, les deux phases sont de la forme
+\[
+\e(A/u)\,z(u),\qquad z(u)=\ind_{(u,k)=1}\,\e_k(C\bar u).
+\]
+Pour le premier terme de bord, $A=0$, $C=qm\overline{c_0a}$. Pour le second, $A=qm/(kc_0a)$, $C=-qm\overline{c_0a}$. Ainsi $(C,k)=(q,k)$, $0<|q|\le L^{12}$ et $|A|/U\le2XL^{12}$. Tout bloc non vide vérifie $U\ge k/(6R)$ et $U\ge X^{0{,}009}$. Posons
+\[
+d=300,\qquad s=2d(d+1),\qquad P=\lfloor\exp(\ell^3)\rfloor.
+\]
+Pour $I\subset[U,2U]$, on translate de $1\le j\le P$ et on moyenne. Dans la somme divisée par $U$, les extrémités coûtent $O(P/U)$. Le développement de $A/(x+j)$ en $j$ à l'ordre $d$ coûte $O(XL^{12}(P/U)^{d+1})=O(X^{-1})$. Pour le polynôme $P_x$ obtenu, il reste à majorer
+\[
+U^{-1}\sum_{x\in I}T_x,\qquad T_x=P^{-1}\sum_{j=1}^P\e(P_x(j))\,z(x+j).
+\]
+Ces deux erreurs ont été séparées avant l'élévation aux puissances.
+
+Regroupons les vecteurs $\bj\in[1,P]^s\cap\mathbb Z^s$ selon leurs sommes de puissances d'ordres $1$ à $d$. Le nombre de groupes est au plus $N=(s+1)^dP^{d(d+1)/2}=(s+1)^dP^{s/4}$. Dans un groupe $G$, la somme des phases polynomiales est constante. Le développement de $T_x^s$ et l'inégalité de Cauchy donnent
+\[
+|T_x|^{2s}\le NP^{-2s}\sum_G\Bigl|\sum_{\bj\in G}\prod_{i=1}^sz(x+j_i)\Bigr|^2.
+\]
+Le majorant est positif et périodique modulo $k$. Après application de l'inégalité de Hölder sur $I$, la complétion du majorant coûte $O_s(1+k/U)=O_s(R)$ relativement à sa moyenne sur une période.
+
+Au plus $s!P^s$ paires de vecteurs coïncident à une permutation près. Pour toutes les autres paires, une translation a une multiplicité nette non nulle de module au plus $s$. Pour tout premier $p\mid k$ avec $p>P>2s+|q|$, des translations distinctes restent distinctes modulo $p$ et le pôle correspondant a un résidu non nul. Il reste au plus $2s$ pôles simples. La borne de Weil rappelée plus haut, avec au plus $2s$ points supplémentaires exclus pour les pôles annulés, donne $8s\sqrt p$. Aux petits premiers, on utilise la borne triviale. Par le théorème chinois, en posant
+\[
+b(k)=\prod_{\substack{p\mid k\\p>P}}\min(1,8s/\sqrt p),
+\]
+on obtient
+\begin{equation}\label{eq:power}
+\Bigl|U^{-1}\sum_{x\in I}T_x\Bigr|^{2s}\ll_sRN\bigl(s!P^{-s}+b(k)\bigr).
+\end{equation}
+Ceci vaut uniformément sur les sous-intervalles, donc s'applique avant la sommation partielle. Pour $\delta=1/(10\ell^2)$,
+\[
+\sum_{\substack{k\mid Q\\k\ge X^{0{,}01}}}\lambda(k)b(k)\le X^{-0{,}01\delta}\prod_{p\mid Q}\bigl(1+\lambda_pp^\delta b(p)\bigr)\le X^{-0{,}01\delta}\exp\bigl(O(\ell P^\delta+s)\bigr).
+\]
+En effet, jusqu'à $P$ on utilise $p^\delta\le P^\delta\le L^{1/10}$, et au-delà on somme $O(sp^{-3/2+\delta})$. Par l'inégalité de Hölder avec $\sum_{k\mid Q}\lambda(k)\ll L$, après extraction de la racine d'ordre $2s$, le terme en $b(k)$ de \eqref{eq:power} coûte moins que toute puissance négative de $L$ dans la somme pondérée. Le terme négatif $-0{,}01\delta L$ domine $\log(RN)=O_s(\ell^3)$ et $\ell P^\delta$. Les permutations coûtent $O_s(LR^{1/(2s)}P^{-3/8})$. Les modes, les blocs et les coefficients de convolution apportent au plus un facteur supplémentaire $O(L^{13}\ell^C)$. Cette partie est $o(1)$.
+
+\section{Conclusion}
+
+\begin{proof}[Démonstration du théorème~\ref{thm:main}]
+D'après \eqref{eq:pop}, les deux termes en dents de scie totalisent le double de l'écart de comptage. Le rectangle \eqref{eq:rect} contient chaque orientation conservée une fois. En tenant compte des troncatures, du terme périodique de petit module et du domaine $t>Y$, on obtient
+\[
+4S_*=2F_0+O(\ell T^2+\ell^3+\ell^9/L+1).
+\]
+On applique \eqref{eq:center}, \eqref{eq:trunc}, la proposition~\ref{prop:axis} et \eqref{eq:F0}. Uniformément en $n$,
+\[
+|M_1(2n)-2n+\log(2n)|\ll K+\sqrt L(1+\ell)+\ell L^{4/5}+K^{a_0}\log K\ll K^{a_0}\log K.
+\]
+Puisque $\log(2n)=L+O(1)$, la substitution de \eqref{eq:param} donne la borne annoncée.
+\end{proof}
+
+\section*{Statut et points à vérifier}
+
+Ce texte est une prépublication non relue par des pairs. Le seuil au-delà duquel tout premier de la bande dépasse $J^8$ est très grand, et la démonstration n'en donne aucune valeur numérique utile. Les étapes qui demandent le plus un examen indépendant sont :
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item le choix d'une variable de sommation libre dans le lemme~\ref{lem:mode}, en particulier le fait que les contraintes \eqref{eq:remain} et la condition de domaine laissent un intervalle en $y_1$ ;
+\item la complétion du majorant positif dans \eqref{eq:power} et la moyenne sur $k$ ;
+\item les entrées extérieures, toutes publiées : le lemme de Karatsuba \cite{Ka,Su}, l'inégalité de Kusmin--Landau \cite{GK}, l'estimation de van der Corput à la dérivée $k$-ième \cite{Ti,HB} et la borne de Weil sous la forme de \cite{CP}. La démonstration du lemme~\ref{lem:recip} vérifie explicitement leurs hypothèses.
+\end{enumerate}
+Une vérification interne, ligne par ligne, de toutes les sections n'a trouvé aucune lacune, mais elle ne remplace pas une expertise. L'argument ne donne aucune formule pour les moments supérieurs. La recherche, les calculs et la rédaction ont été menés avec l'aide d'outils d'intelligence artificielle.
+
+\begin{thebibliography}{99}
+\bibitem{BR} M.~Beck et S.~Robins, \emph{Computing the Continuous Discretely}, 2e éd., Springer, 2015.
+\bibitem{BG} J.~Bourgain et M.~Z.~Garaev, Kloosterman sums in residue rings, \emph{Acta Arith.} \textbf{164} (2014), 43--64, doi:10.4064/aa164-1-4.
+\bibitem{CP} T.~Cochrane et C.~Pinner, Using Stepanov's method for exponential sums involving rational functions, \emph{J. Number Theory} \textbf{116} (2006), 270--292.
+\bibitem{GK} S.~W.~Graham et G.~Kolesnik, \emph{Van der Corput's Method of Exponential Sums}, London Math. Soc. Lecture Note Series 126, Cambridge University Press, 1991.
+\bibitem{GL} D.~A.~Goldston et A.~H.~Ledoan, The jumping champion conjecture, \emph{Mathematika} \textbf{61} (2015), 719--740, arXiv:1102.4879.
+\bibitem{HB} D.~R.~Heath-Brown, A new $k$-th derivative estimate for exponential sums via Vinogradov's mean value, arXiv:1601.04493.
+\bibitem{HL} G.~H.~Hardy et J.~E.~Littlewood, Some problems of `Partitio numerorum'; III: On the expression of a number as a sum of primes, \emph{Acta Math.} \textbf{44} (1923), 1--70.
+\bibitem{Ka} A.~A.~Karatsuba, Estimates for trigonometric sums by Vinogradov's method and some applications, \emph{Trudy Mat. Inst. Steklov.} \textbf{112} (1971), 241--255.
+\bibitem{Ko} D.~Koukoulopoulos, \emph{The Distribution of Prime Numbers}, Graduate Studies in Mathematics 203, American Mathematical Society, 2019.
+\bibitem{My} W.~Myung, Dirichlet $L$-function asymptotics and modular biases for conditional singular series, prépublication, Zenodo, 2 décembre 2026, doi:10.5281/zenodo.24746542.
+\bibitem{ORW} A.~Odlyzko, M.~Rubinstein et M.~Wolf, Jumping champions, \emph{Experiment. Math.} \textbf{8} (1999), 107--118.
+\bibitem{Su} Y.~Suzuki, On error term estimates à la Walfisz for mean values of arithmetic functions, arXiv:1811.02556v2.
+\bibitem{Ti} E.~C.~Titchmarsh, \emph{The Theory of the Riemann Zeta-Function}, 2e éd., révisée par D.~R.~Heath-Brown, Oxford University Press, 1986.
+\bibitem{Ug} B.~Uğurdoğan, Fixed-endpoint triple singular series along a dyadic family, arXiv:2611.37224v1.
+\bibitem{ZkV} M.~Zkik, Le terme logarithmique des séries singulières de triplets à extrémités fixées : l'exposant $(1+4/\pi)/3$, prépublication, Zenodo, 2026, doi:10.5281/zenodo.25632812.
+\end{thebibliography}
+
+\end{document}

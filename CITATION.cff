@@ -19,7 +19,7 @@ keywords:
   - rough numbers
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.25632812
+    value: 10.5281/zenodo.25632811
     description: "The logarithmic term of fixed-endpoint triple singular series: the exponent (1+4/π)/3"
   - type: doi
     value: 10.5281/zenodo.25629867
@@ -33,3 +33,6 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25632527
     description: "Class bias of consecutive rough numbers"
+  - type: doi
+    value: 10.5281/zenodo.25641978
+    description: "The logarithmic coefficient of fixed-endpoint triple singular series"
